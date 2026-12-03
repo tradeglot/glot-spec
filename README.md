@@ -1,4 +1,20 @@
+<!-- tradeglot:header -->
+<div align="center">
+
 # Glot Language Specification
+
+**The specification and grammar of the Glot language for trading indicators, strategies and automated trading programs.**
+
+[![Status](https://img.shields.io/badge/status-draft%200.3-lightgrey)](#status)
+[![License](https://img.shields.io/badge/license-CC%20BY%204.0-blue)](LICENSE)
+[![Part of TradeGlot](https://img.shields.io/badge/part%20of-TradeGlot-0b1f3a)](https://github.com/tradeglot)
+
+[All repositories](https://github.com/tradeglot) · [tradeglot.com](https://tradeglot.com)
+
+</div>
+<!-- /tradeglot:header -->
+
+<a id="status"></a>
 
 **Status: draft, in development. No implementation is available yet.** Every syntax form, function name and error code in this repository is a proposal and may change before Glot 1.0. Current draft: **0.3** (grammar frozen for 1.0; the standard library documents were written for 0.2 and apply to 0.3 unchanged).
 
@@ -52,3 +68,29 @@ plot(ta.ema(close, slow), "Slow")
 - Contributions require a signed [Contributor License Agreement](CLA.md).
 
 TradingView and Pine Script are trademarks of TradingView, Inc. MetaTrader, MQL4 and MQL5 are trademarks of MetaQuotes Ltd. TradeGlot is not affiliated with, endorsed by or sponsored by these companies; they are named only to describe compatibility.
+
+<!-- tradeglot:footer -->
+## Part of the Glot language project
+
+Glot is a trading language by [TradeGlot](https://tradeglot.com) that brings Pine Script and MQL ideas into one deterministic, AI-friendly language. Everything here is in development and may change before 1.0.
+
+<details>
+<summary>All open repositories</summary>
+
+| Area | Repository | What it is |
+| --- | --- | --- |
+| Language and standards | **glot-spec** (this repository) | The language specification and grammar |
+|  | [tgs](https://github.com/tradeglot/tgs) | TradeGlot Standards and conformance suites |
+| Formats and protocols | [glot-engine-protocol](https://github.com/tradeglot/glot-engine-protocol) | Front end to engine protocol and TypeScript client |
+|  | [glot-report-schema](https://github.com/tradeglot/glot-report-schema) | Backtest report format and validator |
+|  | [glot-candle-format](https://github.com/tradeglot/glot-candle-format) | Market data format and Python library |
+| Building blocks | [glot-charts](https://github.com/tradeglot/glot-charts) | Financial chart library for the web |
+|  | [glot-extension-api](https://github.com/tradeglot/glot-extension-api) | API for Glot Studio extensions |
+|  | [glot-extension-samples](https://github.com/tradeglot/glot-extension-samples) | Sample extensions |
+| AI and learning | [glot-mcp](https://github.com/tradeglot/glot-mcp) | MCP server interface for AI assistants |
+|  | [glot-skills](https://github.com/tradeglot/glot-skills) | Agent Skills for writing Glot |
+|  | [glot-examples](https://github.com/tradeglot/glot-examples) | Sample indicators and strategies |
+|  | [vscode-glot](https://github.com/tradeglot/vscode-glot) | VS Code extension |
+
+</details>
+<!-- /tradeglot:footer -->
