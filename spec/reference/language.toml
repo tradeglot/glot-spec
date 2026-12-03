@@ -1,0 +1,580 @@
+# Hand-written reference entries for the parts of Glot that are not library functions:
+# keywords, operators and basic types. scripts/build_reference.py merges them with the entries it
+# extracts from spec/stdlib/ into glot-reference.json. Every `example` must parse with the grammar.
+# Sources: spec/glot-spec-0.3.md (§2 lexicon, §4 types, §5 variables, §6 expressions) and
+# spec/stdlib/core/01-operators-and-type-rules.md.
+
+# ---------------------------------------------------------------- keywords: program and files
+
+[[keyword]]
+name = "glot"
+section = "Files and versions"
+source = "spec/glot-spec-0.3.md#1-files-and-versions"
+summary = "First line of every file: the language version the file is written for."
+example = """glot 0.3
+
+indicator "My indicator" (overlay = true)
+plot(close)"""
+pine = ["//@version=6"]
+
+[[keyword]]
+name = "indicator"
+section = "Four program kinds"
+source = "spec/glot-spec-0.3.md#3-four-program-kinds"
+summary = "Declares a program that computes and draws values bar by bar. An indicator cannot place orders."
+example = """indicator "Double EMA" (overlay = true)"""
+pine = ["indicator()"]
+mql5 = ["#property indicator_chart_window", "OnCalculate"]
+
+[[keyword]]
+name = "strategy"
+section = "Four program kinds"
+source = "spec/glot-spec-0.3.md#3-four-program-kinds"
+summary = "Declares a bar-by-bar program that may place orders with trade.* and can be backtested."
+example = """strategy "EMA pullback" (overlay = true)"""
+pine = ["strategy()"]
+
+[[keyword]]
+name = "expert"
+section = "Four program kinds"
+source = "spec/glot-spec-0.3.md#3-four-program-kinds"
+summary = "Declares an event-driven program (on_init, on_tick, on_bar, on_trade, on_timer), like an MQL5 expert advisor."
+example = """expert "EMA cross M15" (account = netting)"""
+mql5 = ["OnInit / OnTick / OnTrade (expert advisor)"]
+
+[[keyword]]
+name = "library"
+section = "Libraries, modules, compatibility"
+source = "spec/glot-spec-0.3.md#11-libraries-modules-compatibility"
+summary = "Declares a reusable library with a version number; other programs import its exported functions and types."
+example = """library "ema_tools" version 1.2.0"""
+pine = ["library()"]
+mql5 = [".mqh include file"]
+
+[[keyword]]
+name = "import"
+section = "Libraries, modules, compatibility"
+source = "spec/glot-spec-0.3.md#11-libraries-modules-compatibility"
+summary = "Imports a published library at a pinned version, under a short alias."
+example = """import "lananh/ema_tools" @1.2 as et"""
+pine = ["import"]
+mql5 = ["#include"]
+
+[[keyword]]
+name = "export"
+section = "Libraries, modules, compatibility"
+source = "spec/glot-spec-0.3.md#11-libraries-modules-compatibility"
+summary = "Marks a function or type of a library as visible to programs that import it."
+example = """export fn half(x: float) = x / 2"""
+pine = ["export"]
+
+[[keyword]]
+name = "use"
+section = "Libraries, modules, compatibility"
+source = "spec/glot-spec-0.3.md#11-libraries-modules-compatibility"
+summary = "Brings a module into scope, for example the compatibility layers compat.pine and compat.mql5 used by converted code."
+example = """use compat.pine"""
+
+[[keyword]]
+name = "input"
+section = "User inputs"
+source = "spec/glot-spec-0.3.md#8-user-inputs"
+summary = "Declares a setting the user can change in the program's settings panel; its type comes from the default value."
+example = """input fast = 12 (title = "Fast EMA", min = 1)"""
+pine = ["input.int", "input.float", "input.source"]
+mql5 = ["input"]
+
+# ---------------------------------------------------------------- keywords: declarations
+
+[[keyword]]
+name = "let"
+section = "Variables and lifetime"
+source = "spec/glot-spec-0.3.md#5-variables-and-lifetime"
+summary = "Declares a name that cannot be reassigned; it is recomputed on every bar."
+example = """let range = high - low"""
+pine = ["x = ..."]
+
+[[keyword]]
+name = "mut"
+section = "Variables and lifetime"
+source = "spec/glot-spec-0.3.md#5-variables-and-lifetime"
+summary = "Declares a variable that can be reassigned within the current bar; it starts again on the next bar."
+example = """mut stop = low
+if close < open { stop = high }"""
+pine = [":="]
+
+[[keyword]]
+name = "var"
+section = "Variables and lifetime"
+source = "spec/glot-spec-0.3.md#5-variables-and-lifetime"
+summary = "Declares a variable that is initialized once and keeps its value across bars; on an unclosed bar it rolls back on each tick."
+example = """var count = 0
+if close crosses_over ta.ema(close, 20) { count += 1 }"""
+pine = ["var"]
+mql5 = ["static", "global variable"]
+
+[[keyword]]
+name = "varip"
+section = "Variables and lifetime"
+source = "spec/glot-spec-0.3.md#5-variables-and-lifetime"
+summary = "Like var, but keeps changes made on every tick of an unclosed bar (no roll-back)."
+example = """varip ticks = 0
+ticks += 1"""
+pine = ["varip"]
+
+[[keyword]]
+name = "const"
+section = "Variables and lifetime"
+source = "spec/glot-spec-0.3.md#5-variables-and-lifetime"
+summary = "Declares a value known when the program loads, such as a constant or a bundled model."
+example = """const max_spread = 30"""
+mql5 = ["const", "#define"]
+
+[[keyword]]
+name = "fn"
+section = "Functions"
+source = "spec/glot-spec-0.3.md#7-functions"
+summary = "Declares a function, with a block body or a single expression after =."
+example = """fn half(x: float) = x / 2"""
+pine = ["f(x) =>"]
+
+[[keyword]]
+name = "return"
+section = "Functions"
+source = "spec/glot-spec-0.3.md#7-functions"
+summary = "Leaves a function early with a value. The last expression of a block is returned without it."
+example = """fn safe_ratio(a: float, b: float) -> float {
+    if b == 0 { return 0 }
+    a / b
+}"""
+mql5 = ["return"]
+
+[[keyword]]
+name = "struct"
+section = "Composite types"
+source = "spec/glot-spec-0.3.md#45-composite-types"
+summary = "Declares a record type that is copied by value."
+example = """struct Zone { top: float, bottom: float, born: time }"""
+pine = ["type (user-defined type)"]
+mql5 = ["struct"]
+
+[[keyword]]
+name = "enum"
+section = "Composite types"
+source = "spec/glot-spec-0.3.md#45-composite-types"
+summary = "Declares a type with a fixed list of named values."
+example = """enum Trend { up, down, flat }"""
+pine = ["enum"]
+mql5 = ["enum"]
+
+[[keyword]]
+name = "class"
+section = "Composite types"
+source = "spec/glot-spec-0.3.md#45-composite-types"
+summary = "Declares a reference type with fields and methods; copies share the same object."
+example = """class Counter { n: int }"""
+mql5 = ["class"]
+
+[[keyword]]
+name = "interface"
+section = "Composite types"
+source = "spec/glot-spec-0.3.md#45-composite-types"
+summary = "Declares a set of methods that a class promises to provide."
+example = """interface Signal { fn score(self) -> float }"""
+mql5 = ["interface"]
+
+[[keyword]]
+name = "impl"
+section = "Composite types"
+source = "spec/glot-spec-0.3.md#45-composite-types"
+summary = "States that a class provides an interface."
+example = """class Breakout impl Signal { level: float }"""
+
+# ---------------------------------------------------------------- keywords: control flow
+
+[[keyword]]
+name = "if"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Runs a block when a condition is true. Stateful functions such as ta.ema must be computed outside the branch."
+example = """let r = ta.rsi(close, 14)
+if r < 30 { alert("RSI below 30") }"""
+pine = ["if"]
+mql5 = ["if"]
+
+[[keyword]]
+name = "else"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "The branch of an if that runs when the condition is false."
+example = """mut c = color.neutral
+if close > open { c = color.up } else { c = color.down }"""
+pine = ["else"]
+mql5 = ["else"]
+
+[[keyword]]
+name = "match"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Chooses the first arm whose condition is true; _ catches everything else."
+example = """let trend = match {
+    ta.ema(close, 20) > ta.ema(close, 50) => Trend.up,
+    _ => Trend.flat,
+}"""
+pine = ["switch"]
+mql5 = ["switch"]
+
+[[keyword]]
+name = "for"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Loops over a range (0..n excludes n, 0..=n includes it) or over the items of an array or map."
+example = """mut total = 0.0
+for i in 0..10 { total += close[i] }"""
+pine = ["for i = 0 to n", "for x in array"]
+mql5 = ["for"]
+
+[[keyword]]
+name = "in"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Separates the loop variable from the range or collection in for and each."
+example = """for i in 0..=3 { log.info("step") }"""
+
+[[keyword]]
+name = "while"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Repeats a block while a condition holds. Every loop is bounded by the VM step limit."
+example = """mut n = 0
+while n < 5 { n += 1 }"""
+pine = ["while"]
+mql5 = ["while"]
+
+[[keyword]]
+name = "break"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Leaves the innermost loop."
+example = """for i in 0..50 {
+    if close[i] < low { break }
+}"""
+pine = ["break"]
+mql5 = ["break"]
+
+[[keyword]]
+name = "continue"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Skips to the next pass of the innermost loop."
+example = """for i in 0..10 {
+    if na(close[i]) { continue }
+}"""
+pine = ["continue"]
+mql5 = ["continue"]
+
+[[keyword]]
+name = "each"
+section = "Multi-symbol portfolios"
+source = "spec/glot-spec-0.3.md#97-multi-symbol-portfolios-each"
+summary = "Runs a block once per symbol of the program's universe, with separate indicator state per symbol."
+example = """each s in universe {
+    let e = ta.ema(close, 20)
+}"""
+
+[[keyword]]
+name = "test"
+section = "In-language testing"
+source = "spec/glot-spec-0.3.md#16-in-language-testing"
+summary = "Declares a unit test that runs the program on fixture data and checks the result."
+example = """test "no entries outside the session" {
+    let r = run(fixture.random_walk(5_000, seed = 7))
+}"""
+
+# ---------------------------------------------------------------- keywords: values and logic
+
+[[keyword]]
+name = "and"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Logical and; the right side is evaluated only when the left side is true."
+example = """let up = close > open and close > close[1]"""
+pine = ["and"]
+mql5 = ["&&"]
+
+[[keyword]]
+name = "or"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Logical or; the right side is evaluated only when the left side is false."
+example = """let wide = high - low > ta.atr(14) or volume > ta.sma(volume, 20)"""
+pine = ["or"]
+mql5 = ["||"]
+
+[[keyword]]
+name = "not"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Logical negation."
+example = """let down_bar = not (close > open)"""
+pine = ["not"]
+mql5 = ["!"]
+
+[[keyword]]
+name = "na"
+section = "Missing value na"
+source = "spec/glot-spec-0.3.md#43-missing-value-na"
+summary = "The missing value. Most operations on na give na; a type that may hold it is written T?."
+example = """let prev = close[1] ?? close"""
+pine = ["na"]
+mql5 = ["EMPTY_VALUE"]
+
+[[keyword]]
+name = "true"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "The bool value true."
+example = """var armed = true"""
+pine = ["true"]
+mql5 = ["true"]
+
+[[keyword]]
+name = "false"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "The bool value false."
+example = """var armed = false"""
+pine = ["false"]
+mql5 = ["false"]
+
+# ---------------------------------------------------------------- operators
+
+[[operator]]
+name = "crosses_over"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "True on the bar where a moves from at or below b to above it: a[1] <= b[1] and a > b."
+example = """let buy_signal = ta.ema(close, 12) crosses_over ta.ema(close, 26)"""
+pine = ["ta.crossover"]
+mql5 = ["a[1] <= b[1] && a[0] > b[0]"]
+
+[[operator]]
+name = "crosses_under"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "True on the bar where a moves from at or above b to below it."
+example = """let sell_signal = close crosses_under ta.sma(close, 50)"""
+pine = ["ta.crossunder"]
+
+[[operator]]
+name = "crosses"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "True when a crosses b in either direction."
+example = """let touched = close crosses ta.vwap()"""
+pine = ["ta.cross"]
+
+[[operator]]
+name = "is"
+section = "Operators and type rules"
+source = "spec/stdlib/core/01-operators-and-type-rules.md"
+summary = "Tests whether a value is of a type or enum variant."
+example = """let flat = position.side is flat"""
+
+[[operator]]
+name = "+ - * /"
+section = "Arithmetic operators"
+source = "spec/stdlib/core/01-operators-and-type-rules.md#12-arithmetic-operators"
+summary = "Arithmetic. Units are checked: price minus price is a distance, price plus distance is a price, price plus price is error GLT-E0801. int / int gives a float."
+example = """let body = close - open
+let target = close + body * 2"""
+pine = ["+ - * /"]
+mql5 = ["+ - * /"]
+
+[[operator]]
+name = "%"
+section = "Arithmetic operators"
+source = "spec/stdlib/core/01-operators-and-type-rules.md#12-arithmetic-operators"
+summary = "Remainder; for int the sign follows the dividend, for float it is the exact IEEE fmod."
+example = """let every_fifth = bar_index % 5 == 0"""
+pine = ["%"]
+mql5 = ["%", "MathMod"]
+
+[[operator]]
+name = "== != < > <= >="
+section = "Operators and type rules"
+source = "spec/stdlib/core/01-operators-and-type-rules.md"
+summary = "Comparisons; both sides must have the same type and unit label."
+example = """let higher_close = close > close[1]"""
+pine = ["== != < > <= >="]
+mql5 = ["== != < > <= >="]
+
+[[operator]]
+name = "?:"
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Conditional expression: cond ? a : b."
+example = """let c = close > open ? color.up : color.down"""
+pine = ["?:"]
+mql5 = ["?:"]
+
+[[operator]]
+name = "??"
+section = "Missing value na"
+source = "spec/glot-spec-0.3.md#43-missing-value-na"
+summary = "Gives the left side unless it is na, otherwise the right side."
+example = """let prev = close[1] ?? open"""
+pine = ["nz(x, y)"]
+
+[[operator]]
+name = "[ ]"
+section = "Time series"
+source = "spec/glot-spec-0.3.md#42-time-series-seriest"
+summary = "History index on a series: close[1] is the previous bar's close. Beyond the available history the value is na. Also indexes arrays from 0."
+example = """let change = close - close[1]"""
+pine = ["close[1]"]
+mql5 = ["iClose(_Symbol, _Period, 1)"]
+
+[[operator]]
+name = ".. ..="
+section = "Expressions and control flow"
+source = "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+summary = "Ranges: a..b excludes b, a..=b includes b."
+example = """for i in 0..=3 { log.info("pass") }"""
+pine = ["for i = 0 to n"]
+
+[[operator]]
+name = "= += -= *= /="
+section = "Variables and lifetime"
+source = "spec/glot-spec-0.3.md#5-variables-and-lifetime"
+summary = "Assignment and compound assignment to a mut, var or varip variable."
+example = """var hits = 0
+hits += 1"""
+pine = [":=", "+="]
+mql5 = ["=", "+="]
+
+# ---------------------------------------------------------------- basic types
+
+[[type]]
+name = "int"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "64-bit integer. Overflow is a run-time error, never a silent wrap."
+example = """let n: int = 14"""
+pine = ["int"]
+mql5 = ["int", "long"]
+
+[[type]]
+name = "float"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "64-bit IEEE number with deterministic math. It may carry a unit label: float<px> (price level), float<dist> (distance), float<pct>."
+example = """let ratio: float = 0.5"""
+pine = ["float"]
+mql5 = ["double"]
+
+[[type]]
+name = "bool"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "true or false."
+example = """let up: bool = close > open"""
+pine = ["bool"]
+mql5 = ["bool"]
+
+[[type]]
+name = "string"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "Immutable UTF-8 text; supports interpolation such as \"Price {close:.2f}\"."
+example = """let msg = "Price {close:.2f}\""""
+pine = ["string"]
+mql5 = ["string"]
+
+[[type]]
+name = "time"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "A moment as Unix milliseconds, UTC."
+example = """let opened: time = time"""
+pine = ["int (UNIX ms)"]
+mql5 = ["datetime"]
+
+[[type]]
+name = "duration"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "A length of time written 30s, 5m, 2h or 1d. Never converted to a number implicitly."
+example = """let cooldown = 15m"""
+
+[[type]]
+name = "timeframe"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "A bar period: M1 M3 M5 M15 M30 H1 H4 D1 W1 MN1, or tf(\"90m\")."
+example = """let h4 = data.series(symbol, H4)"""
+pine = ["\"240\" (timeframe string)"]
+mql5 = ["ENUM_TIMEFRAMES"]
+
+[[type]]
+name = "color"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "A color written #3D8BFF or #3D8BFF80 (with alpha), or a named constant such as color.up."
+example = """plot(close, "Close", color = #3D8BFF)"""
+pine = ["color"]
+mql5 = ["color"]
+
+[[type]]
+name = "symbol"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "A canonical instrument name such as TG:FX:XAUUSD."
+example = """let dxy = data.series("TG:IX:DXY", timeframe)"""
+pine = ["syminfo.tickerid"]
+mql5 = ["_Symbol"]
+
+[[type]]
+name = "price"
+section = "Units and fixed-point decimals"
+source = "spec/glot-spec-0.3.md#44-units-and-fixed-point-decimals"
+summary = "Exact fixed-point price on the symbol's price step, used for order prices and positions."
+example = """let entry = position.avg_price"""
+mql5 = ["NormalizeDouble(x, _Digits)"]
+
+[[type]]
+name = "money"
+section = "Units and fixed-point decimals"
+source = "spec/glot-spec-0.3.md#44-units-and-fixed-point-decimals"
+summary = "Exact fixed-point amount in a currency's smallest unit, for example account.equity."
+example = """let eq = account.equity"""
+mql5 = ["AccountInfoDouble(ACCOUNT_EQUITY)"]
+
+[[type]]
+name = "qty"
+section = "Units and fixed-point decimals"
+source = "spec/glot-spec-0.3.md#44-units-and-fixed-point-decimals"
+summary = "Exact order volume (lots, contracts, coins) on the symbol's volume step."
+example = """let size = position.size"""
+mql5 = ["double lots"]
+
+[[type]]
+name = "bytes"
+section = "Basic types"
+source = "spec/glot-spec-0.3.md#41-basic-types"
+summary = "Immutable byte sequence, used for binary output such as a PDF report."
+
+[[type]]
+name = "series<T>"
+section = "Time series"
+source = "spec/glot-spec-0.3.md#42-time-series-seriest"
+summary = "A value per bar, read back in time with [n]. Built-in prices such as close are series<float<px>>."
+example = """let ema: series<float> = ta.ema(close, 20)"""
+pine = ["series"]
+mql5 = ["indicator buffer, double[]"]
+
+[[type]]
+name = "T?"
+section = "Missing value na"
+source = "spec/glot-spec-0.3.md#43-missing-value-na"
+summary = "A type that may hold na, for example price? for an optional stop loss."
