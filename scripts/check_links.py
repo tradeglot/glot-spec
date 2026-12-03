@@ -22,7 +22,7 @@ PRIVATE_RE = re.compile(r"docs/(adr|plan|integrations|architecture|glot-spec)/|g
 def main() -> int:
     problems = []
     for md in sorted(ROOT.rglob("*.md")):
-        if ".git" in md.parts:
+        if ".git" in md.parts or ".venv" in md.parts:
             continue
         text = md.read_text(encoding="utf-8")
         for n, line in enumerate(text.splitlines(), 1):

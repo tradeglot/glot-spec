@@ -29,9 +29,9 @@ The specification is a **draft in development**. No implementation is available 
 - Every ```` ```glot ```` example must parse. Run the checks before you push:
 
   ```bash
-  pip install lark==1.3.1
-  python3 scripts/check_grammar.py
-  python3 scripts/check_links.py
+  python3 -m venv .venv && .venv/bin/python -m pip install lark==1.3.1
+  .venv/bin/python scripts/check_grammar.py
+  .venv/bin/python scripts/check_links.py
   ```
 
 - Keep one topic per pull request. Large stdlib modules are split into an index file (`spec/stdlib/<module>.md`) and section files (`spec/stdlib/<module>/NN-<name>.md`); a new section is a new file plus one line in the module index.
