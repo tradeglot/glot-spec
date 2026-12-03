@@ -1,0 +1,148 @@
+(* Glot 0.3 grammar (frozen for Glot 1.0; changes from 0.2 are listed in glot-spec-0.3.md §21) · ISO/IEC 14977 EBNF, with extensions:
+   x?  = zero or one;  x*  = zero or more;  x+ = one or more;
+   "…" = literal text;  /…/ = regular expression for a token.
+   NL is a significant newline (ends a statement). A newline is ignored when:
+   inside ( ) [ ], after a binary operator, after a comma, after "=" or "=>", before "." *)
+
+(* ---------- File ---------- *)
+file            = NL* version_decl NL+ program_decl NL+ (top_item NL+)* EOF ;
+version_decl    = "glot" FLOAT_LIT ;                           (* glot 0.3 *)
+program_decl    = program_kind STRING_LIT library_version? decl_args? ;   (* library_version only for library *)
+program_kind    = "indicator" | "strategy" | "expert" | "library" ;
+decl_args       = "(" (named_arg ("," named_arg)* ","?)? ")" ;
+library_version = "version" SEMVER ;                           (* only after library "…" *)
+
+top_item        = import_stmt | use_stmt | input_decl | const_decl
+                | type_decl | fn_decl | risk_block | event_block
+                | each_block | test_block | statement ;
+
+(* ---------- Modules ---------- *)
+import_stmt     = "import" STRING_LIT ("@" VERSION_REQ)? ("as" IDENT)? ;
+use_stmt        = "use" qualified_name ;                        (* use compat.pine *)
+export_mod      = "export" ;
+
+(* ---------- Declarations ---------- *)
+input_decl      = "input" IDENT (":" type)? "=" expr input_opts? ;
+input_opts      = "(" named_arg ("," named_arg)* ","? ")" ;
+const_decl      = export_mod? "const" IDENT (":" type)? "=" expr ;
+var_decl        = ("let" | "mut" | "var" | "varip") IDENT (":" type)? "=" expr ;
+
+type_decl       = export_mod? (struct_decl | enum_decl | interface_decl | class_decl) ;
+struct_decl     = "struct" IDENT generics? "{" NL* (field (sep field)*)? sep? "}" ;
+field           = IDENT ":" type ("=" expr)? ;
+enum_decl       = "enum" IDENT "{" NL* IDENT (sep IDENT)* sep? "}" ;
+interface_decl  = "interface" IDENT generics? "{" NL* (fn_sig (sep fn_sig)*)? sep? "}" ;
+class_decl      = "class" IDENT generics? ("impl" type_ref ("," type_ref)*)?
+                  "{" NL* ((field | fn_decl) NL+)* "}" ;
+sep             = "," NL* | NL+ ;
+
+fn_decl         = attribute* export_mod? fn_sig (block | "=" expr) ;
+fn_sig          = "fn" IDENT generics? "(" params? ")" ("->" type)? ;
+params          = param ("," param)* ","? ;
+param           = ("self" | IDENT ":" type ("=" expr)?) ;
+generics        = "<" generic_param ("," generic_param)* ">" ;
+generic_param   = IDENT (":" type_ref ("+" type_ref)*)? ;
+attribute       = "@" IDENT ("(" (named_arg ("," named_arg)*)? ")")? NL* ;
+
+(* ---------- Types ---------- *)
+type            = base_type "?"? ;
+base_type       = "series" "<" type ">"
+                | "float" ("<" unit ">")?
+                | type_ref
+                | "[" type "]"                                  (* constant array *)
+                | "fn" "(" (type ("," type)*)? ")" "->" type ;
+type_ref        = qualified_name ("<" type ("," type)* ">")? ;
+unit            = "px" | "dist" | "pct" | "money" | "qty" | IDENT ;
+
+(* ---------- Special blocks ---------- *)
+risk_block      = "risk" "{" NL* (named_assign NL+)* "}" ;
+named_assign    = IDENT "=" expr ;
+event_block     = event_name ("(" (expr | named_arg) ("," (expr | named_arg))* ")")? block ;
+event_name      = "on_init" | "on_tick" | "on_bar" | "on_timer" | "on_trade" | "on_deinit" ;
+each_block      = "each" IDENT "in" expr block ;
+test_block      = "test" STRING_LIT decl_args? block ;          (* test "name" (timeout = 5s, tags = ["session"]) { ... } *)
+forall_stmt     = "forall" "(" forall_bind ("," forall_bind)* ")" block ;   (* only inside test; forall(seed in 1..=100) { ... } *)
+forall_bind     = IDENT "in" expr ;
+
+(* ---------- Statements ---------- *)
+block           = "{" NL* (statement NL+)* statement? NL* "}" ;
+statement       = var_decl | assign_stmt | if_stmt | for_stmt | while_stmt
+                | match_stmt | each_block | forall_stmt | return_stmt | "break" | "continue"
+                | expr ;
+assign_stmt     = place assign_op expr ;
+assign_op       = "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
+place           = IDENT ( "." IDENT | "[" expr "]" )* ;
+if_stmt         = "if" expr block ("else" (if_stmt | block))? ;
+for_stmt        = "for" IDENT ("," IDENT)? "in" expr block ;     (* for i, x in arr *)
+while_stmt      = "while" expr block ;
+match_stmt      = "match" expr? "{" NL* (match_arm sep)* match_arm? sep? "}" ;
+match_arm       = pattern ("if" expr)? "=>" (expr | block) ;
+pattern         = "_" | literal | qualified_name | range_expr | expr ;  (* match without an argument: each arm is a condition *)
+return_stmt     = "return" expr? ;
+
+(* ---------- Expressions (precedence from low to high) ---------- *)
+expr            = ternary ;
+ternary         = coalesce ("?" expr ":" expr)? ;
+coalesce        = implies_expr ("??" implies_expr)* ;
+implies_expr    = or_expr ("implies" or_expr)? ;                (* a implies b = not a or b; used in test *)
+or_expr         = and_expr ("or" and_expr)* ;
+and_expr        = not_expr ("and" not_expr)* ;
+not_expr        = "not" not_expr | cmp_expr ;
+cmp_expr        = cross_expr (cmp_op cross_expr)? ;            (* no chaining a < b < c *)
+cmp_op          = "==" | "!=" | "<" | ">" | "<=" | ">=" | "is" | "is" "not" ;
+cross_expr      = at_expr (("crosses_over" | "crosses_under" | "crosses") at_expr)? ;
+at_expr         = range_expr ("@" range_expr)? ;               (* take-profit level: r(1) @ 50% gives a TpLevel *)
+range_expr      = add_expr ((".." | "..=") add_expr)? ;        (* a..b is half-open, excluding b; a..=b includes b *)
+add_expr        = mul_expr (("+" | "-") mul_expr)* ;
+mul_expr        = unary (("*" | "/" | "%") unary)* ;
+unary           = ("-" | "+") unary | postfix ;
+postfix         = primary ( call_args | "." IDENT | "[" expr "]" )* ;
+call_args       = "(" ((expr | named_arg) ("," (expr | named_arg))* ","?)? ")" ;
+named_arg       = IDENT "=" expr ;
+primary         = literal | IDENT | "self" | "(" expr ")" | array_lit | map_lit | struct_lit
+                | generic_call                                  (* array<Zone>(), map<string, float>() *)
+                | lambda | "if" expr block "else" block        (* if is an expression when it has an else *)
+                | match_stmt
+                | comprehension ;
+generic_call    = qualified_name "<" type ("," type)* ">" call_args ;   (* type arguments must be followed by "(" *)
+array_lit       = "[" NL* (expr ("," NL* expr)* ","?)? NL* "]" ;
+map_lit         = "{" NL* (map_entry ("," NL* map_entry)* ","?)? NL* "}" ;
+map_entry       = (IDENT | STRING_LIT) ":" expr ;
+                                                                (* map_lit: map<string, V> when all values have the same type; anonymous struct {name: value} when
+                                                                   keys are names and values have different types (spec §4.5). No any, record, block types *)
+struct_lit      = qualified_name map_lit ;                      (* Zone { top: 1.0, bottom: 0.5 }; inside an if/for/while/match header it must be parenthesized *)
+lambda          = "|" (IDENT (":" type)? ("," IDENT (":" type)?)*)? "|" (expr | block) ;
+                                                                (* || { ... } is a no-argument lambda: two adjacent | characters *)
+comprehension   = ("count" | "all" | "any" | "sum" | "min" | "max")
+                  "(" IDENT "in" expr ("where" expr)? ("=>" expr)? ")" ;
+
+literal         = INT_LIT | FLOAT_LIT | PCT_LIT | STRING_LIT | COLOR_LIT
+                | DURATION_LIT | TIMEFRAME_LIT | "true" | "false" | "na" ;
+qualified_name  = IDENT ("." IDENT)* ;
+
+(* ---------- Tokens ---------- *)
+IDENT           = /[A-Za-z_][A-Za-z0-9_]*/ ;                    (* except keywords *)
+INT_LIT         = /[0-9][0-9_]*/ ;
+FLOAT_LIT       = /[0-9][0-9_]*\.[0-9][0-9_]*([eE][+-]?[0-9]+)?|[0-9][0-9_]*[eE][+-]?[0-9]+/ ;
+PCT_LIT         = /([0-9][0-9_]*)(\.[0-9]+)?%/ ;                (* 1.5% = 0.015, label pct *)
+STRING_LIT      = /"([^"\\\n{]|\\.|\{[^}]*\})*"/ ;              (* {expression[:format]} for interpolation *)
+COLOR_LIT       = /#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?/ ;
+DURATION_LIT    = /[0-9]+(ms|s|m|h|d)/ ;
+TIMEFRAME_LIT   = /M1|M3|M5|M15|M30|H1|H2|H4|H6|H8|H12|D1|W1|MN1/ ;
+SEMVER          = /[0-9]+\.[0-9]+\.[0-9]+/ ;
+VERSION_REQ     = /[0-9]+(\.[0-9]+){0,2}/ ;                     (* @1.2 = >=1.2.0 <2.0.0 *)
+COMMENT         = /\/\/[^\n]*|\/\*([^*]|\*[^\/])*\*\// ;        (* ignored; /// is documentation *)
+
+(* Keywords (37): glot indicator strategy expert library input let mut var varip const fn
+   return struct enum class interface impl if else for in while match break continue
+   and or not na true false import export use each test
+   Context-reserved words (may be used as names elsewhere): version as self where crosses_over
+   crosses_under crosses is risk on_init on_tick on_bar on_timer on_trade on_deinit
+   count all any sum min max forall implies *)
+
+(* Semantic constraints that EBNF cannot express (checked by the compiler):
+   - on_* only in expert;  trade.* not in indicator (GLT-E0701)
+   - each only in a strategy/expert that has a universe
+   - test only at top level; forall only inside test; library has no run body
+   - stateful functions are not called inside branches/loops (GLT-E0201)
+   - unit labels per spec §4.4 (GLT-E0801..0803) *)

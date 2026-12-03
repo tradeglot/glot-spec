@@ -1,0 +1,21 @@
+Glot Language Specification
+Copyright 2026 TradeGlot
+
+The contents of this repository (the Glot language specification, the standard
+library documents, the grammar and the examples) are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0); see LICENSE or
+https://creativecommons.org/licenses/by/4.0/.
+
+The helper scripts in scripts/ are licensed under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+Attribution: when you share or adapt this material, credit it as
+"Glot Language Specification by TradeGlot, licensed under CC BY 4.0", link to
+https://github.com/tradeglot/glot-spec, and say whether you changed it.
+
+Trademarks: "Glot", "TradeGlot" and the TradeGlot logos are trademarks of TradeGlot.
+Neither license grants any right to use them; see TRADEMARKS.md.
+
+TradingView and Pine Script are trademarks of TradingView, Inc. MetaTrader, MQL4 and
+MQL5 are trademarks of MetaQuotes Ltd. TradeGlot is not affiliated with, endorsed by
+or sponsored by these companies. They are named only to describe compatibility.
