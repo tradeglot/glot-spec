@@ -62,7 +62,91 @@ fn matrix.avg(m: matrix<float>) -> float
 - **Singular** when a pivot has `|u[k][k]| ≤ n × epsilon × max|a|` (`epsilon = 2.220446049250313e-16`, `max|a|` is the largest absolute element of the original matrix). An all-zero matrix is singular. In other words, a nearly singular (ill-conditioned) matrix also counts as singular; to inspect it, `det` still returns a value near 0 without reporting an error (provisional, decision 3.6).
 - `sum` adds in row-then-column order; `avg = sum / (rows × cols)`.
 
-**`eigen` (eigenvalues, eigenvectors): not in 0.2** (decision 1.33). Reasons: (1) iterative algorithms (QR, Jacobi) must stop at a convergence threshold, and each variant gives slightly different results; to be deterministic bit for bit, one variant and a number of sweeps must be pinned; (2) the sign and order of eigenvectors are not unique, so a normalization convention is needed; (3) a non-symmetric matrix has complex eigenvalues, which `matrix<float>` cannot represent; (4) the O(n³) cost over many sweeps is hard to estimate for the step limit. Plan for 0.3: `matrix.eigen_sym(m)` for symmetric matrices only, a Jacobi algorithm with a fixed-sweep schedule (at most 50 sweeps, a fixed order of `(p, q)` pairs), eigenvalues sorted in descending order, eigenvectors normalized to length 1 with the first non-zero component positive.
+### 9.1 Shape, copies and element order (decision 1.54)
+
+```
+fn matrix.copy(m: matrix<float>) -> matrix<float>
+   [reference: Pine v6 matrix.copy · MQL5 assignment]
+fn matrix.fill(m: matrix<float>, v: float, r1: int = 0, c1: int = 0, r2: int = -1, c2: int = -1) -> void
+   [na: index out of range → GLT-E0216] [reference: Pine v6 matrix.fill · MQL5 matrix::Fill]
+fn matrix.add_row(m: matrix<float>, at: int = -1, values: array<float> = []) -> void
+fn matrix.add_col(m: matrix<float>, at: int = -1, values: array<float> = []) -> void
+   [na: size(values) not 0 and not the row (column) length → GLT-E0216] [reference: Pine v6 matrix.add_row, matrix.add_col]
+fn matrix.remove_row(m: matrix<float>, r: int = -1) -> array<float>
+fn matrix.remove_col(m: matrix<float>, c: int = -1) -> array<float>
+   [na: out of range, or the last row (column) → GLT-E0216] [reference: Pine v6 matrix.remove_row, matrix.remove_col]
+fn matrix.swap_rows(m: matrix<float>, r1: int, r2: int) -> void
+fn matrix.swap_cols(m: matrix<float>, c1: int, c2: int) -> void
+   [reference: Pine v6 matrix.swap_rows, matrix.swap_columns · MQL5 matrix::SwapRows, SwapCols]
+fn matrix.reshape(m: matrix<float>, rows: int, cols: int) -> void
+   [na: rows × cols ≠ m.rows × m.cols → GLT-E0216] [reference: Pine v6 matrix.reshape · MQL5 matrix::Reshape]
+fn matrix.reverse(m: matrix<float>) -> void
+   [reference: Pine v6 matrix.reverse]
+fn matrix.submatrix(m: matrix<float>, r1: int, r2: int, c1: int, c2: int) -> matrix<float>
+   [na: empty or out of range → GLT-E0216] [reference: Pine v6 matrix.submatrix]
+fn matrix.concat(a: matrix<float>, b: matrix<float>) -> void
+   [na: a.cols ≠ b.cols → GLT-E0216] [reference: Pine v6 matrix.concat]
+fn matrix.sort(m: matrix<float>, col: int = 0, order: string = "asc") -> void
+   [reference: Pine v6 matrix.sort]
+```
+
+- `at = -1` (and `r = -1`, `c = -1`) means after the last row or column. `add_row` with empty `values` adds a row of `na`.
+- `fill` with `r2 = -1` or `c2 = -1` fills to the last row or column; the range is half-open like `a..b`.
+- `reshape` keeps the elements in row order and changes only the shape. `reverse` reverses the row-order sequence of all elements (the first element becomes the last).
+- `submatrix` takes rows `r1..r2` and columns `c1..c2` (half-open) into a new matrix.
+- `concat` appends the rows of `b` below `a`, in place.
+- `sort` reorders whole rows by the values in column `col` (`order` is `"asc"` or `"desc"`, as `array.sort`); the sort is stable, and rows with `na` in that column go last.
+
+### 9.2 Algebra and statistics (decision 1.54)
+
+```
+fn matrix.trace(m: matrix<float>) -> float
+   [na: not square → GLT-E0216] [reference: Pine v6 matrix.trace · MQL5 matrix::Trace]
+fn matrix.pow(m: matrix<float>, n: int) -> matrix<float>
+   [na: not square → GLT-E0216; n < 0 → GLT-E0211] [reference: Pine v6 matrix.pow · MQL5 matrix::MatrixPower]
+fn matrix.kron(a: matrix<float>, b: matrix<float>) -> matrix<float>
+   [na: result over 100,000 elements → GLT-E0217] [reference: Pine v6 matrix.kron · MQL5 matrix::Kron]
+fn matrix.rank(m: matrix<float>) -> int
+   [reference: Pine v6 matrix.rank · MQL5 matrix::Rank]
+fn matrix.pinv(m: matrix<float>) -> matrix<float>
+   [na: rank < min(rows, cols) → GLT-E0211] [reference: Pine v6 matrix.pinv · MQL5 matrix::PInv]
+fn matrix.min(m: matrix<float>) -> float
+fn matrix.max(m: matrix<float>) -> float
+fn matrix.median(m: matrix<float>) -> float
+fn matrix.mode(m: matrix<float>) -> float
+   [reference: Pine v6 matrix.min, max, median, mode · MQL5 matrix::Min, Max, Median]
+fn matrix.eigen_sym(m: matrix<float>) -> EigenResult
+   [na: not square, or not symmetric → GLT-E0216] [reference: Pine v6 matrix.eigenvalues, matrix.eigenvectors (symmetric input) · MQL5 matrix::EigenVals (symmetric input)]
+```
+
+`EigenResult` is a struct: `values: array<float>` (descending) and `vectors: matrix<float>` (column `j` is the eigenvector of `values[j]`).
+
+- `pow(m, 0)` is the identity. `pow` multiplies by repeated squaring of the bits of `n` from the lowest, using `mul`.
+- `kron(a, b)` has size `(a.rows × b.rows) × (a.cols × b.cols)`, cell `[i × b.rows + k][j × b.cols + l] = a[i][j] × b[k][l]`.
+- `rank` runs the LU elimination of §9 and counts the pivots above the singular threshold (the same threshold as `det`, `inverse`).
+- `pinv`: for `rows ≥ cols`, `(mᵀ m)⁻¹ mᵀ`; otherwise `mᵀ (m mᵀ)⁻¹`, each with `mul`, `transpose` and `inverse`. A rank-deficient matrix is rejected rather than solved with a singular value decomposition, which has no fixed bit-for-bit algorithm yet.
+- `min`, `max`, `median`, `mode` skip `na` and return `na` when every cell is `na`. `median` sorts and, for an even count, averages the two middle values. `mode` returns the most frequent value, and on a tie the smallest of them.
+- `eigen_sym`: cyclic Jacobi with a fixed schedule. Each sweep visits the pairs `(p, q)` with `p < q` in row order (`p` increasing, then `q` increasing) and applies one rotation per pair whose off-diagonal value is not exactly 0. It stops after the first sweep in which every off-diagonal value is at most `n × epsilon × max|a|`, or after 50 sweeps. Values are sorted in descending order (stable: equal values keep their diagonal order). Each eigenvector is scaled to length 1, with its first non-zero component positive. A matrix is symmetric when `m[i][j] == m[j][i]` exactly for every cell. This replaces the plan in decision 1.33. Non-symmetric eigenvalues can be complex, which `matrix<float>` cannot hold, so they stay out of scope.
+
+### 9.3 Checks (decision 1.54)
+
+```
+fn matrix.is_square(m: matrix<float>) -> bool
+fn matrix.is_zero(m: matrix<float>) -> bool
+fn matrix.is_identity(m: matrix<float>) -> bool
+fn matrix.is_binary(m: matrix<float>) -> bool
+fn matrix.is_diagonal(m: matrix<float>) -> bool
+fn matrix.is_antidiagonal(m: matrix<float>) -> bool
+fn matrix.is_symmetric(m: matrix<float>) -> bool
+fn matrix.is_antisymmetric(m: matrix<float>) -> bool
+fn matrix.is_triangular(m: matrix<float>) -> bool
+fn matrix.is_stochastic(m: matrix<float>) -> bool
+   [reference: Pine v6 matrix.is_* (same names)]
+```
+
+- All comparisons are exact (no tolerance). Any `na` cell makes every check `false`.
+- `is_diagonal`, `is_antidiagonal`, `is_symmetric`, `is_antisymmetric`, `is_triangular` (upper or lower) and `is_identity` are `false` for a matrix that is not square.
+- `is_binary`: every cell is 0 or 1. `is_stochastic`: every cell is `≥ 0` and every row sums to exactly 1.0 (row sums use the order of `sum`).
 
 ```glot
 // Degree-1 linear regression via the normal equations: beta = (XᵀX)⁻¹ Xᵀy

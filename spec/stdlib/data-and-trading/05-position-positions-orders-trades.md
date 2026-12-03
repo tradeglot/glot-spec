@@ -32,6 +32,8 @@ All **read-only**. State at the VM's current moment; never contains future value
 | `margin` | `money` | money | Margin currently used for the position | |
 | `mfe` | `money` | money | Largest unrealized profit from open until now (same meaning as `ClosedTrade.mfe`). Added for `compat.pine` | Pine `strategy.opentrades.max_runup` |
 | `mae` | `money` | money | Largest unrealized loss from open until now, a positive number (same meaning as `ClosedTrade.mae`). Added for `compat.pine` | Pine `strategy.opentrades.max_drawdown` |
+| `mfe_pct`, `mae_pct` | `float<pct>` | percent | `mfe`, `mae` relative to the entry value `size × avg_price × contract_size × fx` (decision 1.57) | Pine `strategy.opentrades.max_runup_percent`, `max_drawdown_percent` |
+| `entry_bar_index` | `int` | bar index | `bar_index` of the bar where the entry filled (decision 1.57) | Pine `strategy.opentrades.entry_bar_index` |
 
 ### 5.2 `position` (the symbol's combined position) and `positions`
 
@@ -114,6 +116,9 @@ fn trades.closed_since(t: time) -> array<ClosedTrade>
 | `pnl_r` | `float?` | multiple of R | |
 | `commission`, `swap` | `money` | money | |
 | `mae`, `mfe` | `money` | money | Largest loss / largest profit while open |
+| `pnl_pct`, `mae_pct`, `mfe_pct` | `float<pct>` | percent | `pnl`, `mae`, `mfe` relative to the entry value `qty × entry_price × contract_size × fx` (decision 1.57) |
+| `entry_bar_index`, `exit_bar_index` | `int` | bar index | `bar_index` of the bars where the entry and the exit filled (decision 1.57) |
+| `exit_id` | `string?` | | `id` of the order that closed it (`trade.close(id = ...)`, an SL or TP gives the position's `id`); `na` for `end_of_data` (decision 1.57) |
 | `bars_held` | `int` | bars | |
 | `exit_cause` | `ExitCause` | | `sl`, `tp`, `trailing`, `manual`, `reverse`, `risk`, `kill_switch`, `margin_call`, `end_of_data` |
 | `reason`, `exit_reason`, `tag` | `string?` | | Entry reason, exit reason (from `trade.close`), label |
@@ -121,7 +126,7 @@ fn trades.closed_since(t: time) -> array<ClosedTrade>
 - Each partial close produces **one** separate `ClosedTrade` for the closed part (like Pine `closedtrades`).
 - Memory: at most the 5,000 most recent trades are kept in the VM (level 1: 1,000); older trades remain in the replay log and the cumulative `trades.stats` statistics still count them fully (provisional, decision 3.9).
 
-[reference: Pine `strategy.closedtrades.profit(i)`, `.entry_price`, `.exit_price`, `.entry_time`, `.exit_time`, `.size` · MQL5 `HistorySelect`, `HistoryDealGetDouble/Integer`, `HistoryOrderGet*`]
+[reference: Pine `strategy.closedtrades.profit(i)`, `.entry_price`, `.exit_price`, `.entry_time`, `.exit_time`, `.size`, `.entry_bar_index`, `.exit_bar_index`, `.exit_id`, `.max_runup`, `.max_drawdown`, `.profit_percent` · MQL5 `HistorySelect`, `HistoryDealGetDouble/Integer`, `HistoryOrderGet*`]
 
 ### 5.5 Quick statistics `trades.stats`
 
@@ -151,6 +156,10 @@ fn trades.stats_by(tag: string) -> Stats                 // by tag
 | `max_consecutive_losses` | `int` | | Longest losing streak |
 | `consecutive_losses` | `int` | | Current losing streak |
 | `avg_bars_held` | `float?` | bars | |
+| `avg_trade` | `money?` | money | `net_profit / count`; `na` when `count = 0` (decision 1.57) |
+| `avg_trade_pct`, `avg_win_pct`, `avg_loss_pct` | `float<pct>?` | percent | Average `pnl_pct` of all, winning and losing trades (decision 1.57) |
+| `max_runup`, `max_runup_pct` | `money`, `float<pct>` | money, percent | Largest equity rise from an equity trough, the mirror of `max_drawdown` (decision 1.57) |
+| `max_qty_held`, `max_qty_held_long`, `max_qty_held_short` | `qty` | `qty` | Largest open volume (net, long, short) seen since the start of the run (decision 1.57) |
 
 - `max_drawdown` is computed on the per-bar equity curve (not per tick), so in live runs it can be slightly smaller than the broker's figure.
 - These numbers are for the **strategy to read** (for example, reducing size after a losing streak). The official backtest report computes them separately, including out-of-sample (spec §18).
@@ -161,7 +170,7 @@ let risk_pct_now = trades.stats.consecutive_losses >= 3 ? 0.5% : 1%
 trade.buy(size = risk_pct(risk_pct_now), sl = dist.atr(14, 1.5), reason = "scaled_long")
 ```
 
-[reference: Pine v6 `strategy.netprofit`, `strategy.grossprofit`, `strategy.grossloss`, `strategy.wintrades`, `strategy.losstrades`, `strategy.max_drawdown` · MQL5 `TesterStatistics(STAT_*)`, `HistoryDealsTotal`]
+[reference: Pine v6 `strategy.netprofit`, `strategy.grossprofit`, `strategy.grossloss`, `strategy.wintrades`, `strategy.losstrades`, `strategy.max_drawdown`, `strategy.max_runup`, `strategy.avg_trade_percent`, `strategy.max_contracts_held_all` · MQL5 `TesterStatistics(STAT_*)`, `HistoryDealsTotal`]
 
 ### 5.6 `trade.events` (for `strategy`)
 

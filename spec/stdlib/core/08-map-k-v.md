@@ -37,6 +37,8 @@ fn map.clear(m: map<K, V>) -> void
    [reference: Pine v6 map.clear · MQL5 CHashMap::Clear]
 fn map.copy(m: map<K, V>) -> map<K, V>
    [reference: Pine v6 map.copy · MQL5 (none)]
+fn map.set_all(m: map<K, V>, from: map<K, V>) -> void
+   [reference: Pine v6 map.put_all · MQL5 (none)]
 ```
 
 `keys()` and `values()` return a **new array** (a copy), not a view.

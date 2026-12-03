@@ -76,6 +76,19 @@ fn session.is_first_bar(s: Session) -> bool
 ```
 `true` on the first bar of each new occurrence of session `s` (equivalent to `session.bars_since_open(s) == 0`); `false` outside the session. Together with `time.change(tf, tz)` (`core.md` §5.6) it replaces the removed `ta.new_period` (decision 1.9). Example: reset a daily counter with `if session.is_first_bar(session.europe) { count = 0 }`.
 
+```
+fn session.is_last_bar(s: Session) -> bool
+   [reference: Pine v6 session.islastbar, session.islastbar_regular]
+```
+`true` on the bar that reaches the end of the current occurrence of session `s`: the bar opens inside the session and its `time_close` is at or after the session's end. Decided from the bar's own times, so it needs no look-ahead; on bars that do not line up with the session end (for example H4 bars and a session ending at 16:30) it is `true` on the bar that contains the end (decision 1.56).
+
+```
+fn session.is_premarket(s: Session = symbol_info().session) -> bool
+fn session.is_postmarket(s: Session = symbol_info().session) -> bool
+   [reference: Pine v6 session.ispremarket, session.ispostmarket]
+```
+`true` when the bar opens on a trading day of `s` before the session opens (`is_premarket`) or after it closes (`is_postmarket`). Data without extended-hours bars never has such bars, so both are `false` there; 24/7 symbols have no pre- or post-market (decision 1.56).
+
 ### 3.3 Built-in Asia, Europe, US sessions
 
 Each session carries the exchange's local time zone, so daylight saving time is automatically correct; no seasonal adjustment is needed. Hours are exchange local time (decision 1.41).

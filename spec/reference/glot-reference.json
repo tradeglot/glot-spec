@@ -8243,6 +8243,21 @@
    "id": "map.set"
   },
   {
+   "name": "map.set_all",
+   "kind": "function",
+   "namespace": "map",
+   "page": "map",
+   "section": "8. `map<K,V>`",
+   "source": "spec/stdlib/core/08-map-k-v.md#8-mapkv",
+   "signatures": [
+    "fn map.set_all(m: map<K, V>, from: map<K, V>) -> void"
+   ],
+   "pine": [
+    "map.put_all"
+   ],
+   "id": "map.set_all"
+  },
+  {
    "name": "map.size",
    "kind": "function",
    "namespace": "map",
@@ -8310,6 +8325,36 @@
     "let add_value = matrix.add(close, open)"
    ],
    "id": "matrix.add"
+  },
+  {
+   "name": "matrix.add_col",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.add_col(m: matrix<float>, at: int = -1, values: array<float> = []) -> void"
+   ],
+   "attributes": {
+    "na": "size(values) not 0 and not the row (column) length → GLT-E0216"
+   },
+   "pine": [
+    "matrix.add_row, matrix.add_col"
+   ],
+   "id": "matrix.add_col"
+  },
+  {
+   "name": "matrix.add_row",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.add_row(m: matrix<float>, at: int = -1, values: array<float> = []) -> void"
+   ],
+   "id": "matrix.add_row"
   },
   {
    "name": "matrix.avg",
@@ -8381,6 +8426,45 @@
    "id": "matrix.cols"
   },
   {
+   "name": "matrix.concat",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.concat(a: matrix<float>, b: matrix<float>) -> void"
+   ],
+   "attributes": {
+    "na": "a.cols ≠ b.cols → GLT-E0216"
+   },
+   "pine": [
+    "matrix.concat"
+   ],
+   "examples": [
+    "matrix.concat(close, open)"
+   ],
+   "id": "matrix.concat"
+  },
+  {
+   "name": "matrix.copy",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.copy(m: matrix<float>) -> matrix<float>"
+   ],
+   "pine": [
+    "matrix.copy"
+   ],
+   "mql5": [
+    "assignment"
+   ],
+   "id": "matrix.copy"
+  },
+  {
    "name": "matrix.det",
    "kind": "function",
    "namespace": "matrix",
@@ -8404,6 +8488,48 @@
     "let m = matrix.identity(3)\nlet d = matrix.det(m)"
    ],
    "id": "matrix.det"
+  },
+  {
+   "name": "matrix.eigen_sym",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.eigen_sym(m: matrix<float>) -> EigenResult"
+   ],
+   "attributes": {
+    "na": "not square, or not symmetric → GLT-E0216"
+   },
+   "pine": [
+    "matrix.eigenvalues, matrix.eigenvectors (symmetric input)"
+   ],
+   "mql5": [
+    "matrix::EigenVals (symmetric input)"
+   ],
+   "id": "matrix.eigen_sym"
+  },
+  {
+   "name": "matrix.fill",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.fill(m: matrix<float>, v: float, r1: int = 0, c1: int = 0, r2: int = -1, c2: int = -1) -> void"
+   ],
+   "attributes": {
+    "na": "index out of range → GLT-E0216"
+   },
+   "pine": [
+    "matrix.fill"
+   ],
+   "mql5": [
+    "matrix::Fill"
+   ],
+   "id": "matrix.fill"
   },
   {
    "name": "matrix.from_rows",
@@ -8500,6 +8626,216 @@
    "id": "matrix.inverse"
   },
   {
+   "name": "matrix.is_antidiagonal",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_antidiagonal(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_antidiagonal"
+  },
+  {
+   "name": "matrix.is_antisymmetric",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_antisymmetric(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_antisymmetric"
+  },
+  {
+   "name": "matrix.is_binary",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_binary(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_binary"
+  },
+  {
+   "name": "matrix.is_diagonal",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_diagonal(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_diagonal"
+  },
+  {
+   "name": "matrix.is_identity",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_identity(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_identity"
+  },
+  {
+   "name": "matrix.is_square",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_square(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_square"
+  },
+  {
+   "name": "matrix.is_stochastic",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_stochastic(m: matrix<float>) -> bool"
+   ],
+   "pine": [
+    "matrix.is_* (same names)"
+   ],
+   "id": "matrix.is_stochastic"
+  },
+  {
+   "name": "matrix.is_symmetric",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_symmetric(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_symmetric"
+  },
+  {
+   "name": "matrix.is_triangular",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_triangular(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_triangular"
+  },
+  {
+   "name": "matrix.is_zero",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.3 Checks (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#93-checks-decision-154",
+   "signatures": [
+    "fn matrix.is_zero(m: matrix<float>) -> bool"
+   ],
+   "id": "matrix.is_zero"
+  },
+  {
+   "name": "matrix.kron",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.kron(a: matrix<float>, b: matrix<float>) -> matrix<float>"
+   ],
+   "attributes": {
+    "na": "result over 100,000 elements → GLT-E0217"
+   },
+   "pine": [
+    "matrix.kron"
+   ],
+   "mql5": [
+    "matrix::Kron"
+   ],
+   "examples": [
+    "let kron_value = matrix.kron(close, open)"
+   ],
+   "id": "matrix.kron"
+  },
+  {
+   "name": "matrix.max",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.max(m: matrix<float>) -> float"
+   ],
+   "examples": [
+    "let newD = time.change(D1, \"America/New_York\")\nvar dayHigh = high\ndayHigh = newD ? high : math.max(dayHigh, high)"
+   ],
+   "id": "matrix.max"
+  },
+  {
+   "name": "matrix.median",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.median(m: matrix<float>) -> float"
+   ],
+   "examples": [
+    "let closes = array.from(4100.0, 4102.5, 4098.0)      // unitless float in this example\nlet mid    = closes.median()                          // 4100.0\nlet p90    = closes.percentile(90)                    // 4101.5 (linear interpolation)"
+   ],
+   "id": "matrix.median"
+  },
+  {
+   "name": "matrix.min",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.min(m: matrix<float>) -> float"
+   ],
+   "examples": [
+    "let h = history(close, max = 500)\nlet n = int(ta.atr(14) / (0.5 * dist.points(1)))     // e.g. a dynamic index\nlet past = h[math.min(n, 500)]"
+   ],
+   "id": "matrix.min"
+  },
+  {
+   "name": "matrix.mode",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.mode(m: matrix<float>) -> float"
+   ],
+   "pine": [
+    "matrix.min, max, median, mode"
+   ],
+   "mql5": [
+    "matrix::Min, Max, Median"
+   ],
+   "id": "matrix.mode"
+  },
+  {
    "name": "matrix.mul",
    "kind": "function",
    "namespace": "matrix",
@@ -8520,7 +8856,7 @@
     "MatMul / operator *"
    ],
    "examples": [
-    "// Degree-1 linear regression via the normal equations: beta = (XᵀX)⁻¹ Xᵀy\nlet X = matrix.from_rows(rows_x)               // n × 2\nlet beta = X.transpose().mul(X).solve(xt_y)    // 2 elements"
+    "let mul_value = matrix.mul(close, open)"
    ],
    "id": "matrix.mul"
   },
@@ -8548,6 +8884,132 @@
     "let new_value = matrix.new(14, 14)"
    ],
    "id": "matrix.new"
+  },
+  {
+   "name": "matrix.pinv",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.pinv(m: matrix<float>) -> matrix<float>"
+   ],
+   "attributes": {
+    "na": "rank < min(rows, cols) → GLT-E0211"
+   },
+   "pine": [
+    "matrix.pinv"
+   ],
+   "mql5": [
+    "matrix::PInv"
+   ],
+   "id": "matrix.pinv"
+  },
+  {
+   "name": "matrix.pow",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.pow(m: matrix<float>, n: int) -> matrix<float>"
+   ],
+   "attributes": {
+    "na": "not square → GLT-E0216; n < 0 → GLT-E0211"
+   },
+   "pine": [
+    "matrix.pow"
+   ],
+   "mql5": [
+    "matrix::MatrixPower"
+   ],
+   "id": "matrix.pow"
+  },
+  {
+   "name": "matrix.rank",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.rank(m: matrix<float>) -> int"
+   ],
+   "pine": [
+    "matrix.rank"
+   ],
+   "mql5": [
+    "matrix::Rank"
+   ],
+   "id": "matrix.rank"
+  },
+  {
+   "name": "matrix.remove_col",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.remove_col(m: matrix<float>, c: int = -1) -> array<float>"
+   ],
+   "attributes": {
+    "na": "out of range, or the last row (column) → GLT-E0216"
+   },
+   "pine": [
+    "matrix.remove_row, matrix.remove_col"
+   ],
+   "id": "matrix.remove_col"
+  },
+  {
+   "name": "matrix.remove_row",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.remove_row(m: matrix<float>, r: int = -1) -> array<float>"
+   ],
+   "id": "matrix.remove_row"
+  },
+  {
+   "name": "matrix.reshape",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.reshape(m: matrix<float>, rows: int, cols: int) -> void"
+   ],
+   "attributes": {
+    "na": "rows × cols ≠ m.rows × m.cols → GLT-E0216"
+   },
+   "pine": [
+    "matrix.reshape"
+   ],
+   "mql5": [
+    "matrix::Reshape"
+   ],
+   "id": "matrix.reshape"
+  },
+  {
+   "name": "matrix.reverse",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.reverse(m: matrix<float>) -> void"
+   ],
+   "pine": [
+    "matrix.reverse"
+   ],
+   "id": "matrix.reverse"
   },
   {
    "name": "matrix.row",
@@ -8639,9 +9101,24 @@
     "matrix::Solve"
    ],
    "examples": [
-    "// Degree-1 linear regression via the normal equations: beta = (XᵀX)⁻¹ Xᵀy\nlet X = matrix.from_rows(rows_x)               // n × 2\nlet beta = X.transpose().mul(X).solve(xt_y)    // 2 elements"
+    "let solve_value = matrix.solve(close, open)"
    ],
    "id": "matrix.solve"
+  },
+  {
+   "name": "matrix.sort",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.sort(m: matrix<float>, col: int = 0, order: string = \"asc\") -> void"
+   ],
+   "pine": [
+    "matrix.sort"
+   ],
+   "id": "matrix.sort"
   },
   {
    "name": "matrix.sub",
@@ -8669,6 +9146,24 @@
    "id": "matrix.sub"
   },
   {
+   "name": "matrix.submatrix",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.submatrix(m: matrix<float>, r1: int, r2: int, c1: int, c2: int) -> matrix<float>"
+   ],
+   "attributes": {
+    "na": "empty or out of range → GLT-E0216"
+   },
+   "pine": [
+    "matrix.submatrix"
+   ],
+   "id": "matrix.submatrix"
+  },
+  {
    "name": "matrix.sum",
    "kind": "function",
    "namespace": "matrix",
@@ -8689,6 +9184,57 @@
     "let m = matrix.new(3, 3, 1.0)\nlet total = matrix.sum(m)"
    ],
    "id": "matrix.sum"
+  },
+  {
+   "name": "matrix.swap_cols",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.swap_cols(m: matrix<float>, c1: int, c2: int) -> void"
+   ],
+   "pine": [
+    "matrix.swap_rows, matrix.swap_columns"
+   ],
+   "mql5": [
+    "matrix::SwapRows, SwapCols"
+   ],
+   "id": "matrix.swap_cols"
+  },
+  {
+   "name": "matrix.swap_rows",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.1 Shape, copies and element order (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#91-shape-copies-and-element-order-decision-154",
+   "signatures": [
+    "fn matrix.swap_rows(m: matrix<float>, r1: int, r2: int) -> void"
+   ],
+   "id": "matrix.swap_rows"
+  },
+  {
+   "name": "matrix.trace",
+   "kind": "function",
+   "namespace": "matrix",
+   "page": "matrix",
+   "section": "9.2 Algebra and statistics (decision 1.54)",
+   "source": "spec/stdlib/core/09-matrix-float.md#92-algebra-and-statistics-decision-154",
+   "signatures": [
+    "fn matrix.trace(m: matrix<float>) -> float"
+   ],
+   "attributes": {
+    "na": "not square → GLT-E0216"
+   },
+   "pine": [
+    "matrix.trace"
+   ],
+   "mql5": [
+    "matrix::Trace"
+   ],
+   "id": "matrix.trace"
   },
   {
    "name": "matrix.transpose",
@@ -9834,6 +10380,54 @@
    "id": "session.is_holiday"
   },
   {
+   "name": "session.is_last_bar",
+   "kind": "function",
+   "namespace": "session",
+   "page": "session",
+   "section": "3.2 Check functions",
+   "source": "spec/stdlib/data-and-trading/03-session-trading-sessions-and-market.md#32-check-functions",
+   "signatures": [
+    "fn session.is_last_bar(s: Session) -> bool"
+   ],
+   "pine": [
+    "session.islastbar, session.islastbar_regular"
+   ],
+   "id": "session.is_last_bar"
+  },
+  {
+   "name": "session.is_postmarket",
+   "kind": "function",
+   "namespace": "session",
+   "page": "session",
+   "section": "3.2 Check functions",
+   "source": "spec/stdlib/data-and-trading/03-session-trading-sessions-and-market.md#32-check-functions",
+   "signatures": [
+    "fn session.is_postmarket(s: Session = symbol_info().session) -> bool"
+   ],
+   "pine": [
+    "session.ispremarket, session.ispostmarket"
+   ],
+   "examples": [
+    "let is_postmarket_value = session.is_postmarket()"
+   ],
+   "id": "session.is_postmarket"
+  },
+  {
+   "name": "session.is_premarket",
+   "kind": "function",
+   "namespace": "session",
+   "page": "session",
+   "section": "3.2 Check functions",
+   "source": "spec/stdlib/data-and-trading/03-session-trading-sessions-and-market.md#32-check-functions",
+   "signatures": [
+    "fn session.is_premarket(s: Session = symbol_info().session) -> bool"
+   ],
+   "examples": [
+    "let is_premarket_value = session.is_premarket()"
+   ],
+   "id": "session.is_premarket"
+  },
+  {
    "name": "session.next_close",
    "kind": "function",
    "namespace": "session",
@@ -10649,6 +11243,20 @@
    "id": "Position.commission"
   },
   {
+   "name": "Position.entry_bar_index",
+   "kind": "field",
+   "namespace": "Position",
+   "page": "positions",
+   "section": "5.1 The `Position` type",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#51-the-position-type",
+   "summary": "`bar_index` of the bar where the entry filled (decision 1.57)",
+   "type": "int",
+   "pine": [
+    "strategy.opentrades.entry_bar_index"
+   ],
+   "id": "Position.entry_bar_index"
+  },
+  {
    "name": "Position.id",
    "kind": "field",
    "namespace": "Position",
@@ -10699,6 +11307,20 @@
    "id": "Position.mae"
   },
   {
+   "name": "Position.mae_pct",
+   "kind": "field",
+   "namespace": "Position",
+   "page": "positions",
+   "section": "5.1 The `Position` type",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#51-the-position-type",
+   "summary": "`mfe`, `mae` relative to the entry value `size × avg_price × contract_size × fx` (decision 1.57)",
+   "type": "float<pct>",
+   "pine": [
+    "strategy.opentrades.max_runup_percent, max_drawdown_percent"
+   ],
+   "id": "Position.mae_pct"
+  },
+  {
    "name": "Position.margin",
    "kind": "field",
    "namespace": "Position",
@@ -10722,6 +11344,20 @@
     "strategy.opentrades.max_runup"
    ],
    "id": "Position.mfe"
+  },
+  {
+   "name": "Position.mfe_pct",
+   "kind": "field",
+   "namespace": "Position",
+   "page": "positions",
+   "section": "5.1 The `Position` type",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#51-the-position-type",
+   "summary": "`mfe`, `mae` relative to the entry value `size × avg_price × contract_size × fx` (decision 1.57)",
+   "type": "float<pct>",
+   "pine": [
+    "strategy.opentrades.max_runup_percent, max_drawdown_percent"
+   ],
+   "id": "Position.mfe_pct"
   },
   {
    "name": "Position.open_time",
@@ -10964,6 +11600,17 @@
    "id": "Stats.avg_loss"
   },
   {
+   "name": "Stats.avg_loss_pct",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Average `pnl_pct` of all, winning and losing trades (decision 1.57)",
+   "type": "float<pct>?",
+   "id": "Stats.avg_loss_pct"
+  },
+  {
    "name": "Stats.avg_r",
    "kind": "field",
    "namespace": "Stats",
@@ -10975,6 +11622,28 @@
    "id": "Stats.avg_r"
   },
   {
+   "name": "Stats.avg_trade",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "`net_profit / count`; `na` when `count = 0` (decision 1.57)",
+   "type": "money?",
+   "id": "Stats.avg_trade"
+  },
+  {
+   "name": "Stats.avg_trade_pct",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Average `pnl_pct` of all, winning and losing trades (decision 1.57)",
+   "type": "float<pct>?",
+   "id": "Stats.avg_trade_pct"
+  },
+  {
    "name": "Stats.avg_win",
    "kind": "field",
    "namespace": "Stats",
@@ -10984,6 +11653,17 @@
    "summary": "Field avg_win of Stats.",
    "type": "money?",
    "id": "Stats.avg_win"
+  },
+  {
+   "name": "Stats.avg_win_pct",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Average `pnl_pct` of all, winning and losing trades (decision 1.57)",
+   "type": "float<pct>?",
+   "id": "Stats.avg_win_pct"
   },
   {
    "name": "Stats.breakeven",
@@ -11096,6 +11776,61 @@
    "id": "Stats.max_drawdown_pct"
   },
   {
+   "name": "Stats.max_qty_held",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Largest open volume (net, long, short) seen since the start of the run (decision 1.57)",
+   "type": "qty",
+   "id": "Stats.max_qty_held"
+  },
+  {
+   "name": "Stats.max_qty_held_long",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Largest open volume (net, long, short) seen since the start of the run (decision 1.57)",
+   "type": "qty",
+   "id": "Stats.max_qty_held_long"
+  },
+  {
+   "name": "Stats.max_qty_held_short",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Largest open volume (net, long, short) seen since the start of the run (decision 1.57)",
+   "type": "qty",
+   "id": "Stats.max_qty_held_short"
+  },
+  {
+   "name": "Stats.max_runup",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Largest equity rise from an equity trough, the mirror of `max_drawdown` (decision 1.57)",
+   "type": "money`, `float<pct>",
+   "id": "Stats.max_runup"
+  },
+  {
+   "name": "Stats.max_runup_pct",
+   "kind": "field",
+   "namespace": "Stats",
+   "page": "positions",
+   "section": "5.5 Quick statistics `trades.stats`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
+   "summary": "Largest equity rise from an equity trough, the mirror of `max_drawdown` (decision 1.57)",
+   "type": "money`, `float<pct>",
+   "id": "Stats.max_runup_pct"
+  },
+  {
    "name": "Stats.net_profit",
    "kind": "field",
    "namespace": "Stats",
@@ -11173,6 +11908,17 @@
    "id": "TradeRec.commission"
   },
   {
+   "name": "TradeRec.entry_bar_index",
+   "kind": "field",
+   "namespace": "TradeRec",
+   "page": "positions",
+   "section": "5.4 Closed-order history `trades.closed`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
+   "summary": "`bar_index` of the bars where the entry and the exit filled (decision 1.57)",
+   "type": "int",
+   "id": "TradeRec.entry_bar_index"
+  },
+  {
    "name": "TradeRec.entry_price",
    "kind": "field",
    "namespace": "TradeRec",
@@ -11195,6 +11941,17 @@
    "id": "TradeRec.entry_time"
   },
   {
+   "name": "TradeRec.exit_bar_index",
+   "kind": "field",
+   "namespace": "TradeRec",
+   "page": "positions",
+   "section": "5.4 Closed-order history `trades.closed`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
+   "summary": "`bar_index` of the bars where the entry and the exit filled (decision 1.57)",
+   "type": "int",
+   "id": "TradeRec.exit_bar_index"
+  },
+  {
    "name": "TradeRec.exit_cause",
    "kind": "field",
    "namespace": "TradeRec",
@@ -11204,6 +11961,17 @@
    "summary": "`sl`, `tp`, `trailing`, `manual`, `reverse`, `risk`, `kill_switch`, `margin_call`, `end_of_data`",
    "type": "ExitCause",
    "id": "TradeRec.exit_cause"
+  },
+  {
+   "name": "TradeRec.exit_id",
+   "kind": "field",
+   "namespace": "TradeRec",
+   "page": "positions",
+   "section": "5.4 Closed-order history `trades.closed`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
+   "summary": "`id` of the order that closed it (`trade.close(id = ...)`, an SL or TP gives the position's `id`); `na` for `end_of_data` (decision 1.57)",
+   "type": "string?",
+   "id": "TradeRec.exit_id"
   },
   {
    "name": "TradeRec.exit_price",
@@ -11260,6 +12028,17 @@
    "id": "TradeRec.mae"
   },
   {
+   "name": "TradeRec.mae_pct",
+   "kind": "field",
+   "namespace": "TradeRec",
+   "page": "positions",
+   "section": "5.4 Closed-order history `trades.closed`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
+   "summary": "`pnl`, `mae`, `mfe` relative to the entry value `qty × entry_price × contract_size × fx` (decision 1.57)",
+   "type": "float<pct>",
+   "id": "TradeRec.mae_pct"
+  },
+  {
    "name": "TradeRec.mfe",
    "kind": "field",
    "namespace": "TradeRec",
@@ -11271,6 +12050,17 @@
    "id": "TradeRec.mfe"
   },
   {
+   "name": "TradeRec.mfe_pct",
+   "kind": "field",
+   "namespace": "TradeRec",
+   "page": "positions",
+   "section": "5.4 Closed-order history `trades.closed`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
+   "summary": "`pnl`, `mae`, `mfe` relative to the entry value `qty × entry_price × contract_size × fx` (decision 1.57)",
+   "type": "float<pct>",
+   "id": "TradeRec.mfe_pct"
+  },
+  {
    "name": "TradeRec.pnl",
    "kind": "field",
    "namespace": "TradeRec",
@@ -11280,6 +12070,17 @@
    "summary": "Realized, after fees and swap",
    "type": "money",
    "id": "TradeRec.pnl"
+  },
+  {
+   "name": "TradeRec.pnl_pct",
+   "kind": "field",
+   "namespace": "TradeRec",
+   "page": "positions",
+   "section": "5.4 Closed-order history `trades.closed`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
+   "summary": "`pnl`, `mae`, `mfe` relative to the entry value `qty × entry_price × contract_size × fx` (decision 1.57)",
+   "type": "float<pct>",
+   "id": "TradeRec.pnl_pct"
   },
   {
    "name": "TradeRec.pnl_r",
@@ -12298,6 +13099,21 @@
    "id": "bgcolor"
   },
   {
+   "name": "box.all",
+   "kind": "function",
+   "namespace": "box",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn box.all() -> array<Box>"
+   ],
+   "examples": [
+    "let all_value = box.all()"
+   ],
+   "id": "box.all"
+  },
+  {
    "name": "box.new",
    "kind": "function",
    "namespace": "box",
@@ -12376,6 +13192,26 @@
     "let hline_value = hline(close)"
    ],
    "id": "hline"
+  },
+  {
+   "name": "label.all",
+   "kind": "function",
+   "namespace": "label",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn label.all() -> array<Label>"
+   ],
+   "pine": [
+    "label.all",
+    "line.all",
+    "box.all"
+   ],
+   "examples": [
+    "let all_value = label.all()"
+   ],
+   "id": "label.all"
   },
   {
    "name": "label.delete",
@@ -12546,6 +13382,21 @@
    "id": "label.set_xy"
   },
   {
+   "name": "line.all",
+   "kind": "function",
+   "namespace": "line",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn line.all() -> array<Line>"
+   ],
+   "examples": [
+    "let all_value = line.all()"
+   ],
+   "id": "line.all"
+  },
+  {
    "name": "line.new",
    "kind": "function",
    "namespace": "line",
@@ -12565,6 +13416,92 @@
     "let risk_cash = account.equity * 1%                  // money\nlet r = position.pnl / risk_cash                     // float (R ratio)\nlabel.new(text = \"PnL {position.pnl}\")               // \"1,234.50 USD\""
    ],
    "id": "line.new"
+  },
+  {
+   "name": "linefill.all",
+   "kind": "function",
+   "namespace": "linefill",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn linefill.all() -> array<LineFill>"
+   ],
+   "examples": [
+    "let all_value = linefill.all()"
+   ],
+   "id": "linefill.all"
+  },
+  {
+   "name": "linefill.delete",
+   "kind": "function",
+   "namespace": "linefill",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn linefill.delete(f: LineFill) -> void"
+   ],
+   "pine": [
+    "linefill.new, set_color, get_line1, get_line2, delete"
+   ],
+   "id": "linefill.delete"
+  },
+  {
+   "name": "linefill.get_line1",
+   "kind": "function",
+   "namespace": "linefill",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn linefill.get_line1(f: LineFill) -> Line"
+   ],
+   "id": "linefill.get_line1"
+  },
+  {
+   "name": "linefill.get_line2",
+   "kind": "function",
+   "namespace": "linefill",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn linefill.get_line2(f: LineFill) -> Line"
+   ],
+   "id": "linefill.get_line2"
+  },
+  {
+   "name": "linefill.new",
+   "kind": "function",
+   "namespace": "linefill",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn linefill.new(l1: Line, l2: Line, color: color) -> LineFill"
+   ],
+   "pine": [
+    "linefill.new",
+    "set_color",
+    "get_line1"
+   ],
+   "examples": [
+    "let risk_cash = account.equity * 1%                  // money\nlet r = position.pnl / risk_cash                     // float (R ratio)\nlabel.new(text = \"PnL {position.pnl}\")               // \"1,234.50 USD\""
+   ],
+   "id": "linefill.new"
+  },
+  {
+   "name": "linefill.set_color",
+   "kind": "function",
+   "namespace": "linefill",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn linefill.set_color(f: LineFill, color: color) -> void"
+   ],
+   "id": "linefill.set_color"
   },
   {
    "name": "plot",
@@ -12660,6 +13597,21 @@
    "id": "plotshape"
   },
   {
+   "name": "polyline.all",
+   "kind": "function",
+   "namespace": "polyline",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn polyline.all() -> array<Polyline>"
+   ],
+   "examples": [
+    "let all_value = polyline.all()"
+   ],
+   "id": "polyline.all"
+  },
+  {
    "name": "polyline.delete",
    "kind": "function",
    "namespace": "polyline",
@@ -12696,6 +13648,24 @@
     "let risk_cash = account.equity * 1%                  // money\nlet r = position.pnl / risk_cash                     // float (R ratio)\nlabel.new(text = \"PnL {position.pnl}\")               // \"1,234.50 USD\""
    ],
    "id": "polyline.new"
+  },
+  {
+   "name": "table.all",
+   "kind": "function",
+   "namespace": "table",
+   "page": "draw",
+   "section": "11.7 `label`, `line`, `box`, `polyline`, `table`",
+   "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
+   "signatures": [
+    "fn table.all() -> array<Table>"
+   ],
+   "pine": [
+    "label.all, line.all, box.all, polyline.all, linefill.all, table.all"
+   ],
+   "examples": [
+    "let all_value = table.all()"
+   ],
+   "id": "table.all"
   },
   {
    "name": "table.cell",
@@ -15617,14 +16587,14 @@
    {
     "section": "1.6 `strategy.*`",
     "source": "`strategy.opentrades.profit(i)`, `.profit_percent(i)`, `.commission(i)`, `.max_runup(i)`, `.max_drawdown(i)`, `.max_runup_percent(i)`, `.max_drawdown_percent(i)`",
-    "glot": "`pnl`, `commission`, `mfe`, `mae` of `Position`; `profit_percent` computed by hand as `pnl` divided by entry value",
+    "glot": "`pnl`, `commission`, `mfe`, `mae`, `mfe_pct`, `mae_pct`, `entry_bar_index` of `Position` (decision 1.57); `profit_percent` computed as `pnl` divided by entry value",
     "note": "Pine's `max_runup`/`max_drawdown` are the best/worst during the holding time: they correspond to MFE/MAE",
     "use": "compat"
    },
    {
     "section": "1.6 `strategy.*`",
     "source": "`strategy.closedtrades` (count) and `closedtrades.entry_*`, `.exit_price(i)`, `.exit_time(i)`, `.exit_bar_index(i)`, `.exit_id(i)`, `.exit_comment(i)`, `.profit(i)`, `.size(i)`...",
-    "glot": "`trades.closed` (`array<ClosedTrade>`: `entry_price`, `exit_price`, `entry_time`, `exit_time`, `exit_reason`, `pnl`, `size`...; `data-and-trading.md` §5.4)",
+    "glot": "`trades.closed` (`array<ClosedTrade>`: `entry_price`, `exit_price`, `entry_time`, `exit_time`, `entry_bar_index`, `exit_bar_index`, `exit_id`, `exit_reason`, `pnl`, `pnl_pct`, `mfe`, `mae`, `qty`...; `data-and-trading.md` §5.4, decision 1.57)",
     "note": "Pine keeps at most the latest 9,000 trades (verify in conformance, decision 2.28); Glot keeps per the memory limit",
     "use": "native/compat"
    },
@@ -15673,9 +16643,9 @@
    {
     "section": "1.6 `strategy.*`",
     "source": "`strategy.max_drawdown`, `strategy.max_runup`, `strategy.avg_trade`, `strategy.avg_winning_trade`, `strategy.avg_losing_trade`",
-    "glot": "Report metrics (`ml-and-testing.md` §6.8); not run-time variables",
-    "note": "At run time use `trades.stats` (`max_drawdown`, `expectancy`, `avg_win`, `avg_loss`; `max_runup` computed from `account.equity`)",
-    "use": "compat"
+    "glot": "`trades.stats` fields `max_drawdown`, `max_runup`, `avg_trade`, `avg_win`, `avg_loss`; the `_percent` forms are `max_drawdown_pct`, `max_runup_pct`, `avg_trade_pct`, `avg_win_pct`, `avg_loss_pct`; `strategy.max_contracts_held_all/long/short` are `max_qty_held`, `max_qty_held_long`, `max_qty_held_short` (decision 1.57)",
+    "note": "The report computes its own numbers (`ml-and-testing.md` §6.8)",
+    "use": "native"
    },
    {
     "section": "1.6 `strategy.*`",
@@ -15879,12 +16849,22 @@
    },
    {
     "section": "1.7 Drawing and display",
-    "source": "`linefill.new`",
-    "glot": "None; fill the area between two lines with `fill` between two `plot`s or `box.new`",
-    "note": "",
-    "use": "none` (`GLT-C0101`)",
+    "source": "`linefill.new`, `set_color`, `get_line1`, `get_line2`, `delete`",
+    "glot": "`linefill.new(l1, l2, color)` and the same functions (`data-and-trading.md` §11.7, decision 1.55)",
+    "note": "Same meaning",
+    "use": "native",
     "links": [
-     "fill"
+     "linefill.new"
+    ]
+   },
+   {
+    "section": "1.7 Drawing and display",
+    "source": "`label.all`, `line.all`, `box.all`, `polyline.all`, `linefill.all`, `table.all`",
+    "glot": "`label.all()`, ... (functions, decision 1.55)",
+    "note": "A Pine variable becomes a call; the array is a copy",
+    "use": "native",
+    "links": [
+     "label.all"
     ]
    },
    {
@@ -15899,7 +16879,21 @@
    },
    {
     "section": "1.7 Drawing and display",
-    "source": "`chart.bg_color`, `chart.fg_color`, `chart.is_standard`, `chart.left_visible_bar_time`, `chart.right_visible_bar_time`",
+    "source": "`chart.is_standard`",
+    "glot": "`true`",
+    "note": "Glot programs always run on standard time-based bars (decision 1.58)",
+    "use": "native"
+   },
+   {
+    "section": "1.7 Drawing and display",
+    "source": "`chart.is_heikinashi`, `chart.is_kagi`, `chart.is_linebreak`, `chart.is_pnf`, `chart.is_range`, `chart.is_renko`",
+    "glot": "`false`",
+    "note": "Same reason; Heikin-Ashi values come from `ta.heikin_ashi` (decision 1.58)",
+    "use": "native"
+   },
+   {
+    "section": "1.7 Drawing and display",
+    "source": "`chart.bg_color`, `chart.fg_color`, `chart.left_visible_bar_time`, `chart.right_visible_bar_time`",
     "glot": "None",
     "note": "UI-dependent; would make results depend on the viewing window",
     "use": "none` (`GLT-C0101`)"
@@ -16198,16 +17192,46 @@
    {
     "section": "1.9 `math`, `str`, `array`, `map`, `matrix`",
     "source": "`map.new<K,V>()`, `put`, `get`, `contains`, `remove`, `keys`, `values`, `size`, `clear`, `copy`, `put_all`",
-    "glot": "`map<K, V>()` and the functions `map.set` (Pine `put`), `get`, `contains`, `remove`, `keys`, `values`, `size`, `clear`, `copy` (`core.md` §8); `put_all` becomes a `for` loop",
+    "glot": "`map<K, V>()` and the functions `map.set` (Pine `put`), `get`, `contains`, `remove`, `keys`, `values`, `size`, `clear`, `copy`, `set_all` (Pine `put_all`) (`core.md` §8)",
     "note": "`map.get` returns `na` for a missing key like Pine; only `m[k]` raises `GLT-E0215`",
     "use": "native"
    },
    {
     "section": "1.9 `math`, `str`, `array`, `map`, `matrix`",
-    "source": "`matrix.new<T>(r, c, v)`, `get`, `set`, `rows`, `columns`, `add_row`, `add_col`, `mult`, `transpose`, `det`, `inv`, `pinv`, `eigenvalues`, `eigenvectors`...",
-    "glot": "`matrix<float>(r, c)` and `matrix.get`, `set`, `rows`, `cols` (Pine `columns`), `mul` (Pine `mult`), `transpose`, `det`, `inverse` (Pine `inv`), `solve` (`core.md` §9); `add_row`/`add_col` are rebuilt with `matrix.from_rows`",
-    "note": "Wrong size: `GLT-E0216`. `pinv`, `eigenvalues`, `eigenvectors` do not exist in 0.2 (`GLT-C0101`)",
-    "use": "native/compat"
+    "source": "`matrix.new<T>(r, c, v)`, `get`, `set`, `rows`, `columns`, `mult`, `sum`, `diff`, `inv`, `transpose`, `det`, ...",
+    "glot": "`matrix.new(r, c, v)` and `matrix.get`, `set`, `rows`, `cols` (Pine `columns`), `mul` (Pine `mult`), `add` (Pine `sum`), `sub` (Pine `diff`), `inverse` (Pine `inv`), `transpose`, `det`, `solve` (`core.md` §9)",
+    "note": "Wrong size: `GLT-E0216`",
+    "use": "native",
+    "links": [
+     "matrix.new"
+    ]
+   },
+   {
+    "section": "1.9 `math`, `str`, `array`, `map`, `matrix`",
+    "source": "`matrix.add_row`, `add_col`, `remove_row`, `remove_col`, `swap_rows`, `swap_columns`, `copy`, `fill`, `reshape`, `reverse`, `submatrix`, `concat`, `sort`, `trace`, `pow`, `kron`, `rank`, `pinv`, `min`, `max`, `median`, `mode`, `is_*`",
+    "glot": "Same names (`swap_columns` becomes `swap_cols`) (`core.md` §9.1–9.3, decision 1.54)",
+    "note": "`pinv` rejects a rank-deficient matrix (`GLT-E0211`); `sort` orders whole rows by one column",
+    "use": "native"
+   },
+   {
+    "section": "1.9 `math`, `str`, `array`, `map`, `matrix`",
+    "source": "`matrix.eigenvalues(m)`, `matrix.eigenvectors(m)`",
+    "glot": "`matrix.eigen_sym(m).values`, `.vectors` (`core.md` §9.2)",
+    "note": "Symmetric matrices only (`GLT-E0216` otherwise), the usual case (covariance, correlation); converted with `GLT-W0201`",
+    "use": "compat",
+    "links": [
+     "matrix.eigen_sym"
+    ]
+   },
+   {
+    "section": "1.9 `math`, `str`, `array`, `map`, `matrix`",
+    "source": "`matrix.elements_count(m)`",
+    "glot": "`matrix.rows(m) * matrix.cols(m)`",
+    "note": "",
+    "use": "native",
+    "links": [
+     "matrix.rows"
+    ]
    },
    {
     "section": "1.10 `barstate`, `syminfo`, `timeframe`, time, alerts",
@@ -16365,7 +17389,7 @@
    {
     "section": "1.10 `barstate`, `syminfo`, `timeframe`, time, alerts",
     "source": "`session.regular`, `session.extended`, `session.ismarket`, `session.ispremarket`, `session.ispostmarket`, `session.isfirstbar`, `session.islastbar`, `session.isfirstbar_regular`, `session.islastbar_regular`",
-    "glot": "`symbol_info().session`, `in_session(...)`, `is_market_open()`, `session.bars_since_open(s)` (`data-and-trading.md` §3.2): `session.ismarket` becomes `is_market_open()`, `isfirstbar_regular` becomes `session.bars_since_open(symbol_info().session) == 0`; `extended`, `ispremarket`, `ispostmarket` do not exist (`GLT-C0101`)",
+    "glot": "`symbol_info().session`, `in_session(...)`, `is_market_open()`, `session.bars_since_open(s)` (`data-and-trading.md` §3.2): `session.ismarket` becomes `is_market_open()`, `isfirstbar_regular` becomes `session.bars_since_open(symbol_info().session) == 0`; `islastbar` and `islastbar_regular` become `session.is_last_bar(symbol_info().session)`, `ispremarket` and `ispostmarket` become `session.is_premarket()` and `session.is_postmarket()` (decision 1.56); `session.regular` and `session.extended` (the session argument of `ticker.new`) are dropped, because Glot data is the regular session unless the source includes extended hours",
     "note": "Stocks have extended sessions; forex and crypto do not",
     "use": "native/compat",
     "links": [

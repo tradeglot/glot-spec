@@ -177,6 +177,34 @@ fn polyline.delete(p: Polyline) -> void
 - `polyline.points`: at most 10,000 points (Pine's limit is 10,000; Glot uses the same value). At most 50 polylines alive at once (see the limits table).
 - `get_price(l, x)`: the line's price at `x`, by slope (used for trend channels). Outside the segment when not `extend`ed: `na`.
 
+**Fills between two lines (decision 1.55):**
+
+```
+fn linefill.new(l1: Line, l2: Line, color: color) -> LineFill
+fn linefill.set_color(f: LineFill, color: color) -> void
+fn linefill.get_line1(f: LineFill) -> Line
+fn linefill.get_line2(f: LineFill) -> Line
+fn linefill.delete(f: LineFill) -> void
+   [reference: Pine v6 linefill.new, set_color, get_line1, get_line2, delete]
+```
+
+- The fill covers the area between the two lines and follows them when they move or extend. Deleting either line deletes the fill.
+- At most one fill per pair of lines: a second `linefill.new` with the same two lines (in either order) returns the existing fill with the new color.
+
+**Every live object of a kind (decision 1.55):**
+
+```
+fn label.all() -> array<Label>
+fn line.all() -> array<Line>
+fn box.all() -> array<Box>
+fn polyline.all() -> array<Polyline>
+fn linefill.all() -> array<LineFill>
+fn table.all() -> array<Table>
+   [reference: Pine v6 label.all, line.all, box.all, polyline.all, linefill.all, table.all]
+```
+
+Objects this program created that are still alive, oldest first. The array is a copy: deleting an object does not change an array read earlier.
+
 **Tables:**
 
 ```
@@ -205,6 +233,7 @@ fn table.delete(t: Table) -> void
 | `line` | 500 | Oldest deleted |
 | `box` | 500 | Oldest deleted |
 | `polyline` | 100 (each at most 10,000 points) (provisional, decision 3.13) | Oldest deleted |
+| `linefill` | 500 | Oldest deleted |
 | `table` | 9 (one per position); at most 20 columns × 50 rows, 1,000 cells (provisional, decision 3.13) | Cell out of range: `GLT-E0213` |
 | `plot*` (combined) | 64 | `GLT-E0613` |
 | `hline` | 32 | `GLT-E0613` |
