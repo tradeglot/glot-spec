@@ -10537,9 +10537,6 @@
    "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#53-the-order-type-and-orders",
    "summary": "Pending orders of every symbol.",
    "type": "array<Order>",
-   "examples": [
-    "test \"SL is always below the entry price for buy orders\" {\n    forall(seed in 1..=100) {\n        let r = run(fixture.random_walk(2_000, seed = seed))\n        expect(all(t in r.trades where t.side == buy implies t.sl < t.entry_price), \"seed {seed}\")\n    }\n}"
-   ],
    "id": "orders"
   },
   {
@@ -13823,9 +13820,6 @@
    "summary": "Runs the program under test on bars and returns its trades, plots and logs.",
    "signatures": [
     "fn run(bars: Bars, inputs: map<string, InputValue> = {}, mode: SimMode = history, fill: FillModel = (per program), account: AccountSpec = {}, symbol: SymbolSpec = (per bars)) -> RunResult"
-   ],
-   "examples": [
-    "test \"SL is always below the entry price for buy orders\" {\n    forall(seed in 1..=100) {\n        let r = run(fixture.random_walk(2_000, seed = seed))\n        expect(all(t in r.trades where t.side == buy implies t.sl < t.entry_price), \"seed {seed}\")\n    }\n}"
    ],
    "id": "run"
   },

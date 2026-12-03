@@ -137,8 +137,8 @@ def pick(entry: dict, pools: list[list[str]], checker: Checker) -> list[str]:
     gen = generated(entry)
     if gen and checker.ok(gen):
         return [gen]
-    for pool in pools[1:]:
-        found = first(pool)
+    for pool in pools[1:]:  # from elsewhere only short snippets, not whole programs or tests
+        found = first([c for c in pool if c.count("\n") < 6 and not c.lstrip().startswith(("glot ", "test "))])
         if found:
             return found
     return []
