@@ -52,6 +52,7 @@ plot(ta.ema(close, slow), "Slow")
 | [spec/stdlib/README.md](spec/stdlib/README.md) | The standard library: `ta`, core, data and trading, machine learning and testing; the error-code registry and the decision log |
 | [spec/stdlib/compatibility.md](spec/stdlib/compatibility.md) | Conversion tables from Pine Script v4 to v6, MQL5 and MQL4 to Glot |
 | [spec/stdlib/export.md](spec/stdlib/export.md) | The reverse direction: exporting Glot to Pine Script v6, MQL5 and MQL4 |
+| [spec/reference/](spec/reference/README.md) | Machine-readable language reference (`glot-reference.json`), generated from the documents above; browsable at [tradeglot.com/docs/reference](https://tradeglot.com/docs/reference/) |
 | [spec/conversion-examples.md](spec/conversion-examples.md) | Five worked conversions from Pine Script and MQL |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each draft |
 
