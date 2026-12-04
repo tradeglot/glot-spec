@@ -10,8 +10,9 @@ The specification is a **draft in development**. No implementation is available 
 
 | You want to | Do this |
 | --- | --- |
+| Ask a question or share an idea | Start a thread in [Discussions](https://github.com/tradeglot/glot-spec/discussions). |
+| Find a first task | Pick an issue labeled [good first issue](https://github.com/tradeglot/glot-spec/labels/good%20first%20issue) and say in it that you are taking it. |
 | Report a mistake, contradiction or unclear text | Open an issue with the "Spec problem" template. Quote the file and section. |
-| Ask a question about the language | Open an issue with the "Question" template. |
 | Fix a typo, a broken link or an example that does not parse | Open a pull request directly. |
 | Propose a language change (new syntax, new stdlib function, changed behavior) | Open an issue with the "Language proposal" template first. If the language team asks for an RFC, add a file under [`rfcs/`](rfcs/README.md) by pull request. |
 
@@ -39,4 +40,4 @@ The specification is a **draft in development**. No implementation is available 
 
 ## Code of conduct
 
-Be respectful and specific. Criticize designs, not people. Maintainers may hide or lock comments that are abusive, off topic or promotional (including signal selling and profit claims).
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). In short: be respectful and specific, criticize designs, not people. Maintainers may hide or lock comments that are abusive, off topic or promotional (including signal selling and profit claims).
