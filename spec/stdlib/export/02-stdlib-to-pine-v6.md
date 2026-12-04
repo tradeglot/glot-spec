@@ -31,6 +31,7 @@ Part of [export.md](../export.md) (index, levels and workflow). This table is th
 | `str.*`, `array.*`, `map.*`, `matrix.*` | same-named Pine namespaces; methods with dot syntax | exact | negative array index: Pine v6 supports it, Glot `get_or` becomes a guarded `array.get` |
 | `time.*` with an explicit `tz` | `hour(time, tz)`, `dayofweek(time, tz)` with ISO conversion (Glot Monday = 1 ... Sunday = 7; Pine Sunday = 1) | exact | |
 | `color.up`, `color.down`, `color.accent` (theme tokens) | concrete colors from the TradeGlot palette: up blue, down orange | exact | colors are written as literals so they keep the brand rule |
+| `color.text`, `color.background` | `chart.fg_color`, `chart.bg_color` | exact | both follow the viewer's theme |
 | `input.*` | `input.int`, `input.float`, `input.bool`, `input.string`, `input.session`, `input.timeframe`, `input.symbol`, `input.source` | exact | `minval`, `maxval`, `step`, `group`, `tooltip` kept |
 | `dist.pips(n)` | `n * glot_rt_pip()` where the pip follows decision 1.48 from `syminfo.mintick` and `syminfo.type` | approx | Pine has no broker pip definition |
 | `dist.atr(len, mult)` at order time | `ta.atr(len) * mult` computed on the signal bar | approx | Glot measures ATR at the order time; for `calc_on = close` they are the same bar |

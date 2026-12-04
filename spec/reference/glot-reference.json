@@ -6942,6 +6942,16 @@
    "id": "color.b"
   },
   {
+   "name": "color.background",
+   "kind": "constant",
+   "namespace": "color",
+   "page": "color",
+   "section": "6.1 Constants",
+   "source": "spec/stdlib/core/06-color.md#61-constants",
+   "summary": "Shapes that hide what is behind them. ",
+   "id": "color.background"
+  },
+  {
    "name": "color.down",
    "kind": "constant",
    "namespace": "color",
@@ -7118,6 +7128,16 @@
     "let rgba_value = color.rgba(14, 14, open, close)"
    ],
    "id": "color.rgba"
+  },
+  {
+   "name": "color.text",
+   "kind": "constant",
+   "namespace": "color",
+   "page": "color",
+   "section": "6.1 Constants",
+   "source": "spec/stdlib/core/06-color.md#61-constants",
+   "summary": "Text and lines that must read on the chart background. ",
+   "id": "color.text"
   },
   {
    "name": "color.to_hex",
@@ -16893,7 +16913,14 @@
    },
    {
     "section": "1.7 Drawing and display",
-    "source": "`chart.bg_color`, `chart.fg_color`, `chart.left_visible_bar_time`, `chart.right_visible_bar_time`",
+    "source": "`chart.fg_color`, `chart.bg_color`",
+    "glot": "`color.text`, `color.background`",
+    "note": "Drawn in the viewer's theme; color functions read the dark-theme value (decision 1.59)",
+    "use": "native"
+   },
+   {
+    "section": "1.7 Drawing and display",
+    "source": "`chart.left_visible_bar_time`, `chart.right_visible_bar_time`",
     "glot": "None",
     "note": "UI-dependent; would make results depend on the viewing window",
     "use": "none` (`GLT-C0101`)"

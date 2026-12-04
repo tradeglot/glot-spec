@@ -20,6 +20,16 @@ Part of [core.md](../core.md) (index, conventions and contents).
 
 **Basic** (following the CSS palette): `color.white #FFFFFF`, `color.black #000000`, `color.gray #808080`, `color.silver #C0C0C0`, `color.red #FF0000`, `color.maroon #800000`, `color.orange #FFA500`, `color.yellow #FFFF00`, `color.olive #808000`, `color.lime #00FF00`, `color.green #008000`, `color.teal #008080`, `color.aqua #00FFFF`, `color.blue #0000FF`, `color.navy #000080`, `color.fuchsia #FF00FF`, `color.purple #800080`, `color.transparent #00000000`.
 
+**Viewer theme** (decision 1.59): drawn in the colors of the theme the viewer has chosen.
+
+| Constant | Dark theme | Light theme | Used for |
+| --- | --- | --- | --- |
+| `color.text` | `#D1D4DC` | `#131722` | text and lines that must read on the chart background |
+| `color.background` | `#131722` | `#FFFFFF` | shapes that hide what is behind them |
+
+- A program's results never depend on the theme: `color.r/g/b/a`, `color.mix`, `color.gradient`, `color.to_hex` and comparisons read a theme color as its dark-theme value, and `color.with_alpha` turns it into that value with the new opacity.
+- Only a theme color passed as it is (a variable that holds it, or the constant itself) to a drawing argument (`plot(color = ...)`, `label.new(textcolor = ...)`, `box.new(bgcolor = ...)`, ...) follows the viewer's theme. An image export or a run with no viewer uses the dark theme.
+
 The basic red/green colors exist for compatibility with converted code; new code should use `color.up` and `color.down`.
 
 ### 6.2 Building and adjusting colors
