@@ -40,3 +40,4 @@ Part of [export.md](../export.md) (index, levels and workflow). This table is th
 | `ml.load`, `predict` | ONNX model as `#resource`, `OnnxCreateFromBuffer`, `OnnxSetInputShape`, `OnnxRun` | approx (not bit-identical) | | none (`GLT-X0301`) | none |
 | `draw.*` / `plot*` | buffers and chart objects (see §1.4) | approx (styling) | | same | approx |
 | `color.up`, `color.down` | blue and orange literals from the TradeGlot palette | exact | | same | exact |
+| `color.text`, `color.background` | `(color)ChartGetInteger(0, CHART_COLOR_FOREGROUND)`, `(color)ChartGetInteger(0, CHART_COLOR_BACKGROUND)` | exact | read from the chart the program runs on | same | exact |

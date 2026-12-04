@@ -203,7 +203,8 @@ In a marketplace `strategy`/`expert`, drawing objects do not affect decisions. P
 | `chart.point.*` | `draw.point(x, y)` (`data-and-trading.md` §11.7) | Renamed to avoid clashing with `chart` (type `Bars`, `ta.md` §0.1) | `native` |
 | `chart.is_standard` | `true` | Glot programs always run on standard time-based bars (decision 1.58) | `native` |
 | `chart.is_heikinashi`, `chart.is_kagi`, `chart.is_linebreak`, `chart.is_pnf`, `chart.is_range`, `chart.is_renko` | `false` | Same reason; Heikin-Ashi values come from `ta.heikin_ashi` (decision 1.58) | `native` |
-| `chart.bg_color`, `chart.fg_color`, `chart.left_visible_bar_time`, `chart.right_visible_bar_time` | None | UI-dependent; would make results depend on the viewing window | `none` (`GLT-C0101`) |
+| `chart.fg_color`, `chart.bg_color` | `color.text`, `color.background` | Drawn in the viewer's theme; color functions read the dark-theme value (decision 1.59) | `native` |
+| `chart.left_visible_bar_time`, `chart.right_visible_bar_time` | None | UI-dependent; would make results depend on the viewing window | `none` (`GLT-C0101`) |
 | `color.new(c, transp)` | `color.with_alpha(c, a)` or `#RRGGBBAA` (`core.md` §6.2) | Opacity runs the other way: `a = 1 - transp / 100` (§0) | `native` |
 | `color.rgb(r, g, b, transp)`, `color.from_gradient(...)`, `color.r/g/b/t(c)` | `color.rgb(...)`, `color.gradient(...)`, `color.r/g/b/a` (per `core.md`) | | `native` |
 | `color.red`, `color.green`, `color.blue`... (named palette) | Brand palette: `color.up` (blue), `color.down` (orange); other named colors keep their hex code | Buy/up is blue and sell/down is orange per the brand; the converter does not automatically change `color.green` to `color.up` (it keeps the original color and suggests the change) | `native` |
