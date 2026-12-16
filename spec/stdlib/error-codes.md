@@ -221,7 +221,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-R3001` | `BROKER_REJECT`: the broker rejected the order (broker code in `detail.broker_code`) | `data-and-trading.md` §8.3, A.2 | See `detail.broker_code` |
 | `GLT-R3002` | `REQUOTE`: the price changed, the order was asked to be requoted | `data-and-trading.md` A.2 | Place it again on the next bar or tick |
 | `GLT-R3003` | `TIMEOUT`: the broker did not respond in time | `data-and-trading.md` A.2 | Check the order status before placing it again |
-| `GLT-R3004` | `MODE_BLOCKED` / `AI_FORBIDDEN`: `live` mode is not enabled or not confirmed, or the call came from AI or MCP | `data-and-trading.md` §8.3, §12.2, A.2 | The user enables and confirms `live` in the app; AI cannot call it |
+| `GLT-R3004` | `MODE_BLOCKED` / `AI_FORBIDDEN` / `OUTSIDE_MANDATE`: `live` mode is not enabled or not confirmed, or the call came from AI or MCP, or an agent order is outside the user's mandate | `data-and-trading.md` §8.3, §12.2, A.2 | The user enables and confirms `live` in the app; AI cannot call it |
 | `GLT-R3005` | `PLATFORM_LIMIT`: platform or broker limit | `data-and-trading.md` §8.6, A.2 | Cannot be turned off; see the account limits |
 
 ## C01xx-C04xx: Pine/MQL converter: codes that cannot be converted

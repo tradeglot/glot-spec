@@ -89,7 +89,7 @@ New codes are **proposals**; the library-wide error registry (including these co
 | `GLT-R3001` | `BROKER_REJECT` | Broker rejected (with the broker code in `detail.broker_code`) |
 | `GLT-R3002` | `REQUOTE` | Price changed, the order was asked to requote |
 | `GLT-R3003` | `TIMEOUT` | Broker did not respond in time |
-| `GLT-R3004` | `MODE_BLOCKED` / `AI_FORBIDDEN` | `live` mode not enabled or not confirmed; or called from AI/MCP |
+| `GLT-R3004` | `MODE_BLOCKED` / `AI_FORBIDDEN` / `OUTSIDE_MANDATE` | `live` mode not enabled or not confirmed; or called from AI/MCP; or an agent order outside the user's mandate |
 | `GLT-R3005` | `PLATFORM_LIMIT` | Platform or broker limit (8.6) |
 
 Codes `GLT-R2001` (generic bad parameter) and `GLT-R2103` (reserved) are left empty.
