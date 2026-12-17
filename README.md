@@ -73,7 +73,7 @@ TradingView and Pine Script are trademarks of TradingView, Inc. MetaTrader, MQL4
 <!-- tradeglot:footer -->
 ## Part of the Glot language project
 
-Glot is a trading language by [TradeGlot](https://tradeglot.com) that brings Pine Script and MQL ideas into one deterministic, AI-friendly language. Everything here is in development and may change before 1.0.
+Glot is the trading language of [TradeGlot](https://tradeglot.com), the platform that connects traders' accounts, code and AI tools in one place. Glot brings Pine Script and MQL ideas into one deterministic, AI-friendly language; try it in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/). Everything here is in development and may change before 1.0.
 
 <details>
 <summary>All open repositories</summary>
