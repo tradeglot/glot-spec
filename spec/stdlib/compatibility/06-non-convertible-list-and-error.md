@@ -43,6 +43,6 @@ General error rules:
 
 1. A line that cannot be converted is never dropped silently; every dropped line must be in the report with an error code.
 2. If the non-convertible part decides orders (for example `iCustom` decides the entry condition), the whole program is marked "cannot run" and cannot be published to the marketplace; if it is display only, the program runs with a warning.
-3. AI-assisted rewrite (decision 1.15): AI may rewrite parts the converter cannot translate. The output is marked "AI-assisted", must pass the same conformance checks, and the conversion report lists every AI-written line. A program converted with AI (instead of the rule-based converter) still goes through the same steps, `test`, an honest backtest, and the user's confirmation step. AI never places real-money orders.
+3. AI-assisted rewrite (decision 1.15): AI may rewrite parts the converter cannot translate. The output is marked "AI-assisted", must pass the same conformance checks, and the conversion report lists every AI-written line. A program converted with AI (instead of the rule-based converter) still goes through the same steps, `test`, an honest backtest, and the user's confirmation step. AI never places real-money orders on its own authority (data-and-trading §12.2).
 
 ---

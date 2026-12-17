@@ -15,11 +15,11 @@ A summary of TradeGlot's invariant safety rules. **Everything below is the job o
 5. The **Emergency stop** button is always present on every screen in `live` mode, acting as a kill switch `close_all` (8.4) or `block_new` per the user's choice; it is **independent** of the program code (even a hung program).
 6. A program **cannot** change `account.mode` (6.5), cannot switch itself from `paper` to `live`, and cannot start another program in `live`.
 
-### 12.2 AI and MCP cannot call `trade.*` in `live`
+### 12.2 AI and MCP act on real money only within a delegated authority
 
-- **AI never places a real-money order on its own; an LLM is never in the real-time decision loop**. Concretely, at the library layer:
-  1. TradeGlot's MCP/API tools for AI have **no** operation `trade.*`, `risk.halt`, or "start running live" in `live` mode. Calling directly: `GLT-R3004` (reason `AI_FORBIDDEN`).
-  2. AI can: write code, compile, run `backtest` and `paper`, read logs and reports, and suggest parameter changes for the user to approve. AI **cannot**: enable `live`, confirm the confirmation step, or change risk limits in `live`.
+- **AI never places a real-money order on its own authority: it acts only within the level the user granted for that account (read, draft, approve each order, or a signed mandate), and an LLM is never in the tick-level decision loop**. Concretely, at the library layer:
+  1. A Glot program's `trade.*`, `risk.halt` and "start running live" are never callable by AI or MCP: `GLT-R3004` (reason `AI_FORBIDDEN`). Agent orders go only through the application's agent order gateway, which checks the level, the token's scope and the mandate with the same deterministic risk gate (8.3) before the broker; an order outside the mandate fails with `GLT-R3004` (reason `OUTSIDE_MANDATE`). A chat reply or an MCP elicitation never counts as the user's approval.
+  2. AI can: write code, compile, run `backtest` and `paper`, read logs and reports, and suggest parameter changes for the user to approve. AI **cannot**: enable `live`, confirm the confirmation step, change risk limits or a mandate, raise its own level, or withdraw or transfer funds. Cancelling or closing to reduce risk is always allowed.
   3. No Glot function calls an LLM or the network (spec §10, §12). An ONNX model sits inside the package and is deterministic (spec §10); it is not "AI deciding in words".
   4. Once the user has enabled `live`: the program runs per the deterministic code of the confirmed package; no one (including AI) modifies running code without going through re-confirmation (12.1, item 3).
 - This applies to both the "AI assistant in Bot Studio" and every third-party MCP client.
