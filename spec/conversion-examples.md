@@ -1,4 +1,4 @@
-# Five conversion examples to Glot 0.2 (draft)
+# Five conversion examples to Glot 0.3 (draft)
 
 Each example has the original code, the Glot code after the converter has run and been cleaned up to the native API, and an excerpt of the conversion report. The original code is sample code written for this document. The conversion results are illustrations; there is no real converter yet.
 
@@ -21,7 +21,7 @@ plotshape(ta.crossover(f, s), style = shape.triangleup, location = location.belo
 
 **Glot**
 ```glot
-glot 0.2
+glot 0.3
 
 indicator "EMA cross" (overlay = true)
 
@@ -56,7 +56,7 @@ if longCond
 
 **Glot**
 ```glot
-glot 0.2
+glot 0.3
 
 strategy "Pullback H4" (overlay = true, fill = pine)
 
@@ -106,7 +106,7 @@ hline(70)
 
 **Glot**
 ```glot
-glot 0.2
+glot 0.3
 
 strategy "RSI revert" (overlay = false, fill = pine)
 
@@ -169,7 +169,7 @@ void OnTick() {
 
 **Glot**
 ```glot
-glot 0.2
+glot 0.3
 
 expert "EMA cross M15" (account = netting)
 
@@ -228,7 +228,7 @@ int start() {
 
 **Glot**
 ```glot
-glot 0.2
+glot 0.3
 
 expert "Asian Session Breakout" (account = netting)
 

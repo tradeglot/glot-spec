@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Data, Trading, Risk, Events, Drawing: 5. `position`, `positions`, `orders`, `trades`
+# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 5. `position`, `positions`, `orders`, `trades`
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 
@@ -78,6 +78,7 @@ Pending orders not yet filled (or partially filled):
 | `filled` | `qty` | `qty` | Part already filled |
 | `price` | `price` | price | Order price |
 | `trigger` | `price?` | price | Trigger price (`stop_limit`) |
+| `triggered` | `bool` | | `stop_limit` only: `true` once `trigger` was reached and the order works as a `limit` (decision 1.60); `false` for other types |
 | `sl`, `tp` | `price?` | price | Levels converted to price at placement (if distances were used, computed from `price`) |
 | `expiry` | `time?` | ms UTC | Expiry moment, `na` for `gtc` |
 | `oco` | `string?` | | |
@@ -91,6 +92,8 @@ fn orders.get(id: string) -> Order?
 fn orders.by_symbol(symbol: symbol) -> array<Order>
 fn orders.count(symbol: symbol? = na) -> int
 ```
+
+`orders` is a snapshot taken when the program body or `on_*` handler starts; an order placed, changed or cancelled during the run shows the change in the next run (`trade` §4.18). Orders are listed by increasing `order_id`.
 
 [reference: Pine `strategy.order`/`strategy.cancel` (no pending-order list) · MQL5 `OrdersTotal`, `OrderGetTicket`, `OrderGetDouble/Integer/String`]
 
@@ -178,6 +181,6 @@ trade.buy(size = risk_pct(risk_pct_now), sl = dist.atr(14, 1.5), reason = "scale
 trade.events: array<TradeEvent>        // events that arrived since the program body last ran
 ```
 
-A `strategy` has no `on_*` blocks, so read `trade.events` on each bar to learn which order just filled, just hit SL, and so on. The `TradeEvent` type is described in 9.4. Empty if nothing is new. An `expert` can use both.
+A `strategy` has no `on_*` blocks, so read `trade.events` on each bar to learn which order just filled, just hit SL, and so on. The `TradeEvent` type is described in 9.4. Empty if nothing is new. An `expert` can use both. Events are in the order they happened: path order within a bar (`trade` §4.17), then increasing `order_id` (decision 1.65).
 
 ---

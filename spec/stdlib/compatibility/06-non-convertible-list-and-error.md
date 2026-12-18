@@ -1,4 +1,4 @@
-# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.2: 6. Non-convertible list and error messages
+# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.3: 6. Non-convertible list and error messages
 
 Part of [compatibility.md](../compatibility.md) (index, conventions and contents).
 
@@ -8,8 +8,8 @@ The converter stops converting that line, marks its location in the report, and 
 
 | Code | Kind | Example source | Message | Hint |
 | --- | --- | --- | --- | --- |
-| `GLT-C0101` | Function or variable with no equivalent | `ResourceCreate`, `TerminalInfoString`, `chart.bg_color`, `SeriesInfoInteger`, `SymbolsTotal` | Line {line}: `{name}` does not exist in Glot 0.2 and the converter cannot replace it. | Remove the line if it only serves display, or rewrite it with the native Glot API; see compatibility.md |
-| `GLT-C0102` | Fundamental, economic, dividend, earnings, split data | `request.financial`, `request.economic`, `request.dividends`, `request.earnings`, `request.splits`, `request.seed`, `syminfo.sector`, `syminfo.industry`, `syminfo.employees`, `syminfo.recommendations_*`, `syminfo.target_price_*`, `dividends.*`, `earnings.*` | Line {line}: `{name}` uses data beyond the price chart that Glot 0.2 does not yet provide. | Turn the data into a user-entered `input`, or wait for the matching `TG:...` source |
+| `GLT-C0101` | Function or variable with no equivalent | `ResourceCreate`, `TerminalInfoString`, `chart.bg_color`, `SeriesInfoInteger`, `SymbolsTotal` | Line {line}: `{name}` does not exist in Glot 0.3 and the converter cannot replace it. | Remove the line if it only serves display, or rewrite it with the native Glot API; see compatibility.md |
+| `GLT-C0102` | Fundamental, economic, dividend, earnings, split data | `request.financial`, `request.economic`, `request.dividends`, `request.earnings`, `request.splits`, `request.seed`, `syminfo.sector`, `syminfo.industry`, `syminfo.employees`, `syminfo.recommendations_*`, `syminfo.target_price_*`, `dividends.*`, `earnings.*` | Line {line}: `{name}` uses data beyond the price chart that Glot 0.3 does not yet provide. | Turn the data into a user-entered `input`, or wait for the matching `TG:...` source |
 | `GLT-C0103` | Non-standard chart | `ticker.renko`, `ticker.kagi`, `ticker.linebreak`, `ticker.pointfigure` | Line {line}: chart `{name}` is not time-based, so it does not exist in Glot. | Use standard bars, or build Renko blocks from bars in Glot code |
 | `GLT-C0201` | Pine version too old | `//@version=3` and below | Pine version {version} is too old to convert directly. | Upgrade to v5 in TradingView, then convert again |
 | `GLT-C0301` | UI event | `OnChartEvent`, `ChartEvent`, the `OBJECT_CLICK` event | Line {line}: `{name}` handles user actions on the chart; Glot runs without a UI. | Turn the action into an `input` |
@@ -24,7 +24,7 @@ The converter stops converting that line, marks its location in the report, and 
 | `GLT-C0310` | Chart UI controls | `OBJ_BUTTON`, `OBJ_EDIT`, `OBJ_CHART`, `CAppDialog` control panels | Line {line}: UI control `{name}` cannot be converted; only drawing objects for viewing convert. | Turn it into an `input` |
 | `GLT-C0311` | Chart control and program-to-program communication | `ChartOpen`, `ChartApplyTemplate`, `ChartIndicatorAdd`, `EventChartCustom` | Line {line}: `{name}` controls the chart or another program. | Drop it; configure the timeframe and code in the package |
 | `GLT-C0312` | Order operations out of scope | `OrderCloseBy`, `TRADE_ACTION_CLOSE_BY`, reading/modifying another EA's orders by magic | Line {line}: operation `{name}` does not exist in Glot (each program sees only its own orders). | Close the two positions with `trade.close`; do not control another program's orders |
-| `GLT-C0401` | Pine/MT strategy feature that does not exist | `oca_name`, `close_entries_rule`, `calc_on_order_fills`, `strategy.margin_liquidation_price`, `strategy.default_entry_qty`, `strategy.opentrades.capital_held`, `strategy.oca.*`, `OnTester` | Line {line}: `{name}` belongs to a trading model that Glot 0.2 does not have. | See the matching section in compatibility.md to rewrite it; a feature request can be filed (see [decisions.md](../decisions.md)) |
+| `GLT-C0401` | Pine/MT strategy feature that does not exist | `oca_name`, `close_entries_rule`, `calc_on_order_fills`, `strategy.margin_liquidation_price`, `strategy.default_entry_qty`, `strategy.opentrades.capital_held`, `strategy.oca.*`, `OnTester` | Line {line}: `{name}` belongs to a trading model that Glot 0.3 does not have. | See the matching section in compatibility.md to rewrite it; a feature request can be filed (see [decisions.md](../decisions.md)) |
 | `GLT-C0402` | One-shot script | `OnStart()` | A script-type program (`OnStart`) does not exist in Glot. | Convert to an `expert` with `on_init` doing the work, or use an outside tool |
 | `GLT-C0403` | Unsupported language | Code that is not Pine or MQL (EasyLanguage, NinjaScript, cTrader cBots) | The source language is not yet supported. | Not yet available; convert by hand or use AI to rewrite (the code still goes through tests and approval like any other code) |
 

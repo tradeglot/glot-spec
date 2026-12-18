@@ -178,6 +178,7 @@ let m     = matrix<float>(3, 3)
 - Generics: `fn clamp<T: Ord>(x: T, lo: T, hi: T) -> T`.
 - No pointers. `class` objects are passed by reference-counted reference; there is no `null`, use `T?`.
 - No multi-level inheritance: a `class` only `impl`s `interface`s. MQL5 code with inheritance is flattened by the converter through `compat/mql5`.
+- Methods: a `fn` inside a `class` body whose first parameter is `self` is a method (`b.score()`); without `self` it is an associated function (`Breakout.make(...)`). Calls through an `interface` dispatch on the object's class. Rules: `stdlib/core.md` §10.2 and §10.4 (decision 1.67).
 
 ## 5. Variables and lifetime
 
@@ -310,7 +311,7 @@ trade.cancel("pb", reason = "setup_expired")
 | `pine` | Next bar's open price; SL/TP checked along an assumed OHLC path, as in TradingView | Code converted from Pine, when matching TradingView numbers |
 | `mt5` | Real ticks if available, or ticks simulated from M1 like the Strategy Tester | Code converted from MQL, running with real money |
 
-Live trading always fills at the broker; `fill` affects only backtests and paper trading.
+Live trading always fills at the broker; `fill` affects only backtests and paper trading. The price path inside a bar, pending-order triggers, gaps and the order of fills on one bar are defined in `stdlib/data-and-trading.md` §4.17 (decision 1.60).
 
 Option `process_on_close` (backtest only, `fill = pine` only): `strategy (..., fill = pine, process_on_close = true)`. Market orders created on a bar fill at that bar's close. It maps Pine `process_orders_on_close` and `strategy.close(immediately = true)`; `GLT-W0201` no longer fires for these. Live trading ignores it and always fills at the broker (decision 1.10).
 
@@ -336,7 +337,7 @@ on_init            { ... }                 // once at start
 on_tick(t)         { ... }                 // t.bid, t.ask, t.time
 on_bar(M15)        { ... }                 // when an M15 bar closes; write several blocks for several timeframes
 on_timer(every = 1m) { ... }
-on_trade(ev)       { ... }                 // ev.kind: filled | partial | closed | rejected | modified | expired | stopped_out | tp_hit
+on_trade(ev)       { ... }                 // ev.kind: filled | partial | closed | rejected | modified | cancelled | expired | stopped_out | tp_hit
 on_deinit(reason)  { ... }                 // reason: "user_stop", "error"...; the parameter may be omitted
 ```
 
@@ -414,6 +415,16 @@ export fn ribbon(src: series<float>) -> array<series<float>> { ... }
 import "lananh/ema_tools" @1.2 as et        // version pinned in glot.lock
 let r = et.ribbon(close)
 ```
+
+### 11.1 Library rules (decision 1.66)
+
+- **Name.** `import "owner/name"` names a published library. How a project maps a name to its source (a registry or a local folder) is set in `glot.toml` and is not part of the language.
+- **Versions.** `@` takes 1 to 3 numbers and means "compatible with": `@1`, `@1.2`, `@1.2.3` accept versions from `1.0.0`, `1.2.0`, `1.2.3` up to but not including `2.0.0`. Below 1.0 the second number is the limit: `@0.3` accepts `>=0.3.0 <0.4.0`. No `@` accepts any version. The version chosen is the highest that satisfies every requirement on that library in the build, direct or through other libraries; it is recorded in `glot.lock`, and a build with a lock file uses exactly the locked version. One build holds one version of each library; when no version satisfies all requirements: `GLT-E1105`. Library not found, or no published version matches: `GLT-E1101`.
+- **Names.** Imported names are reached only through the alias: `et.ribbon`, `et.Zone`. The default alias is the part after the last `/` (`ema_tools`). An alias that repeats another alias, a top-level name of the file or a built-in namespace (`ta`, `math`, `data`, `trade`, ...), or the same library imported twice: `GLT-E1104`. A name the library does not `export`: `GLT-E1103`. Imports may stand anywhere at the top level; their names are visible in the whole file. Names a library imports are not re-exported.
+- **What a library holds.** A `library` file holds `import`, `const`, type and `fn` declarations and `test` blocks. `export` may mark `fn`, `const`, `struct`, `enum`, `interface` and `class`. `input`, `risk`, `on_*`, `each` and top-level statements are `GLT-E1106`. `test` blocks of a library run only when the library itself is tested.
+- **Cycles.** A library that imports itself directly or through other libraries: `GLT-E1102`.
+- **State.** Each call site of an exported stateful function has its own state, in the importing file (§7.1). A library has no state of its own.
+- The package hash covers the exact version and hash of every library in the build, so a build is reproducible.
 
 Compatibility layer for converted code:
 
@@ -560,7 +571,7 @@ The compiler gives each `strategy`/`expert` a score from 0 to 100:
 
 ## 20. Open items
 
-There is no open-items list in this file. Every decision on the 0.2 draft, with its status, is in the decision log: [stdlib/decisions.md](stdlib/decisions.md).
+There is no open-items list in this file. Every decision on the draft, with its status, is in the decision log: [stdlib/decisions.md](stdlib/decisions.md).
 
 ## 21. Changes in 0.3
 

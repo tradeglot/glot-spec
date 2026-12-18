@@ -1,6 +1,6 @@
 # Module `ta`: technical indicators
 
-Status: full draft for review · 2026-12-02 · Part of the Glot 0.2 standard library (`README.md` in the same folder) · Accompanies `../glot-spec-0.3.md` (§4.4, §7.1, §12).
+Status: full draft for review · 2026-12-02 · Part of the Glot 0.3 standard library (`README.md` in the same folder) · Accompanies `../glot-spec-0.3.md` (§4.4, §7.1, §12).
 
 The `ta` module has 106 functions in 8 groups. Every function has a formula written in enough detail for an engineer to implement it and test it against Pine v6, MQL5 and TA-Lib. Where Pine and MT5 differ, the difference is noted in the "Notes" of each function and collected in Appendix C.
 

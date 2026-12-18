@@ -1,4 +1,4 @@
-# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.2
+# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.3
 
 Status: draft for review · 2026-12-02 · Accompanies `../glot-spec-0.3.md` (§3, 5, 9, 11, 14, 19), `../conversion-examples.md`, and the conventions in [README.md](README.md).
 This file says what the converter (Pine/MQL to Glot) does with each function, variable, and construct. The reverse direction (Glot to Pine v6, MQL5, MQL4) is in [export.md](export.md). Pine/MQL function names keep their original spelling. Glot names here come from the source files, in priority order: the spec, `data-and-trading.md`, `core.md`, `ta.md`, `ml-and-testing.md`. Where a name is not there yet, the closest name was chosen or the name was added to the source file (list in [decisions.md](decisions.md), group 1). Items where Pine/MQL behavior is uncertain are tagged "(to verify)" or, where a decision covers them, "(verify in conformance, decision 2.x)".

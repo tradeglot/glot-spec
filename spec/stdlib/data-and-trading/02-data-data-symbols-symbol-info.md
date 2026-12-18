@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Data, Trading, Risk, Events, Drawing: 2. `data`: data, symbols, symbol info, look-ahead protection
+# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 2. `data`: data, symbols, symbol info, look-ahead protection
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 
@@ -58,6 +58,15 @@ fn data.intrabar(symbol: symbol, tf: timeframe) -> array<Bars1>
    [stateful]
 ```
 Returns the array of smaller-timeframe `tf` bars inside the current bar, already closed, in chronological order. `Bars1` is a single bar: `open high low close volume time time_close spread` (single values, not series). Empty if `tf` is not smaller than the program's timeframe. The array holds at most 1,000 elements; beyond that, error `GLT-R0203`.
+
+Rules (decision 1.63):
+
+1. **Membership.** A `tf` bar belongs to the program bar during which it **closes**: `bar.time < b.time_close <= bar.time_close`. Every closed `tf` bar appears in exactly one program bar. When `tf` divides the program timeframe evenly (`M5` in `H1`), this is the same as "opens inside the bar"; otherwise the first element may have opened before `bar.time`.
+2. **Only closed bars.** At bar close (`calc_on = close`, `on_bar`), the array holds every member bar. On a mid-bar tick (`calc_on = tick`), it holds the member bars closed so far; the `tf` bar still forming is never included. No look-ahead in history or live.
+3. **Missing data.** Bars missing from the source are not filled in: the array is shorter, or empty when the source has no `tf` data for the bar. It is never `na`. `gaps` and `align` do not apply.
+4. **Other symbols** use the same rule by time: `data.intrabar("TG:IX:DXY", M5)` holds the DXY `M5` bars that closed during the current program bar.
+5. **`expert`:** the "current bar" is the bar of the enclosing `on_bar(tf)` block's timeframe; in other handlers it is the forming bar of the chart timeframe (rule 2 applies).
+6. `symbol` and `tf` must be `simple` (`GLT-E0212`), and the call is stateful (top level, `GLT-E0201`), as for `data.series`.
 
 ```
 fn data.available(symbol: symbol) -> bool
@@ -206,7 +215,7 @@ Example table with an `M15` chart requesting `H4` (the `H4` bars close at 04:00,
 **Correct example**
 
 ```glot
-glot 0.2
+glot 0.3
 strategy "Same direction as H4" (timeframe = M15, account = netting)
 
 let h4  = data.series(symbol, H4)                  // lookahead = off by default

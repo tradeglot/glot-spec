@@ -1,4 +1,4 @@
-# Glot 0.2 Core Library: Types, Operators and Utilities: 5. `time`
+# Glot 0.3 Core Library: Types, Operators and Utilities: 5. `time`
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

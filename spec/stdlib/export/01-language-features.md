@@ -41,7 +41,7 @@ Part of [export.md](../export.md) (index, levels and workflow). Spec section num
 | Generics `fn f<T: Ord>` | monomorphized per used type | exact | `template<typename T>` | exact | template | exact |
 | Lambdas `\|x\| ...` | inlined when called at a known site; otherwise none (`GLT-X0102`) | exact / none | inlined; otherwise a functor class | exact | same | exact |
 | Recursion | none (`GLT-X0103`): Pine forbids recursive calls; the exporter does not rewrite to loops | | native | exact | native | exact |
-| `array<T>`, `map<K,V>`, `matrix<T>` | `array`, `map`, `matrix` | exact (order of `map` iteration: insertion order in both, to verify) | `CArrayObj`/dynamic arrays, `CHashMap` from the standard library, `matrix` | exact (map iteration order emulated, helper) | dynamic arrays; map in `GlotRuntime.mqh`; matrix in helper | helper |
+| `array<T>`, `map<K,V>`, `matrix<T>` | `array`, `map`, `matrix` | exact (Pine `map` keeps insertion order, checked in conformance, decision 2.31; a mismatch switches the export to the helper) | dynamic arrays, `map` through the `GlotRuntime.mqh` helper that keeps insertion order (not `CHashMap`), `matrix` | helper (decision 1.69) | dynamic arrays; map in `GlotRuntime.mqh`; matrix in helper | helper |
 | Anonymous struct literal | named `type` generated | exact | named `struct` | exact | same | exact |
 | `const`, `let`, `let mut`, `var` (§5) | value, `=`, `var` | exact | `const`, local, `static`/global | exact | same | exact |
 | `varip` (intrabar state, if used) | `varip` | exact | global updated per tick | exact | same | exact |
@@ -82,11 +82,11 @@ Part of [export.md](../export.md) (index, levels and workflow). Spec section num
 | `reason` | `comment` (Pine) | exact | order comment (truncated to 31 characters, `GLT-W1304`) | approx | same | approx |
 | `position.*`, `account.*`, `orders` | `strategy.position_size`, `strategy.position_avg_price`, `strategy.openprofit`, `strategy.equity` | exact | `PositionGet*`, `AccountInfo*`, `OrdersTotal` filtered by magic number | exact | `OrderSelect` loop by magic number | exact |
 | `risk { ... }` (§9.5) | `strategy.risk.max_intraday_loss`, `max_position_size`, `max_cons_loss_days`; others as guards before each `strategy.entry` | approx (not enforced by a risk gate) | guard function `GlotRiskAllows()` before every entry; exits always allowed (decision 1.44) | approx (not enforced by a risk gate) | same | approx |
-| `fill = pine` / `fill = mt5`, `process_on_close` | Pine fills itself; `process_orders_on_close` | exact for `pine`; approx for `mt5` | MT5 fills itself | exact for `mt5`; approx for `pine` | same as MQL5 | exact for `mt5`; approx for `pine` |
+| `fill = pine` / `fill = mt5`, `process_on_close` | Pine fills itself; `process_orders_on_close` | exact for `pine`; approx for `mt5` | MT5 fills itself; a `fill = pine` strategy keeps MT5 market fills (no next-bar-open emulation in the EA) and the report lists the difference (decision 1.68) | exact for `mt5`; approx for `pine` | same as MQL5 | exact for `mt5`; approx for `pine` |
 | `session(..., tz)` | `time(timeframe.period, "0900-1500", "Asia/Ho_Chi_Minh")` | exact | session check in broker time using the `GmtOffset` input | approx | same | approx |
 | `alert(...)` | `alert()` / `alertcondition()` | exact | `Alert()`, `SendNotification()` | exact | same | exact |
 | Drawing (`plot`, `plotshape`, `hline`, `fill`, `bgcolor`, `label`, `line`, `box`, `table`) | native, same limits (500 per kind) | exact | buffers (`DRAW_LINE`, `DRAW_ARROW`, `DRAW_FILLING`, `DRAW_COLOR_*`), objects (`OBJ_TEXT`, `OBJ_TREND`, `OBJ_RECTANGLE`); `table` with `OBJ_LABEL` grid | approx (styling) | same | approx |
 | ML `ml.load`, `model.predict` (§10) | none (`GLT-X0301`): Pine cannot run models | | `OnnxCreateFromBuffer` with the model embedded as a resource, `OnnxRun` | approx (MT5 inference is not bit-identical to the Glot ONNX core) | none (`GLT-X0301`) | |
 | `math.random(seed)` | `math.random(seed = ...)` | approx (different sequence, `GLT-W1301`) | xorshift in the helper, same sequence as Glot | helper | same | helper |
-| `test` blocks, `fixture`, `expect` | not exported (listed) | | not exported (listed) | | not exported | |
+| `test` blocks, `fixture`, `expect` | not exported in 1.0 (listed; decision 1.70) | | not exported (listed) | | not exported | |
 | `log.*` | `log.info` | exact | `Print` | exact | `Print` | exact |

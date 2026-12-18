@@ -11133,6 +11133,17 @@
    "id": "Order.trigger"
   },
   {
+   "name": "Order.triggered",
+   "kind": "field",
+   "namespace": "Order",
+   "page": "positions",
+   "section": "5.3 The `Order` type and `orders`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#53-the-order-type-and-orders",
+   "summary": "`stop_limit` only: `true` once `trigger` was reached and the order works as a `limit` (decision 1.60); `false` for other types",
+   "type": "bool",
+   "id": "Order.triggered"
+  },
+  {
    "name": "Order.type",
    "kind": "field",
    "namespace": "Order",
@@ -15695,7 +15706,7 @@
    {
     "section": "1.1 Program declaration",
     "source": "`//@version=5` or `//@version=6`",
-    "glot": "`glot 0.2` (first line)",
+    "glot": "`glot 0.3` (first line)",
     "note": "The Pine version is recorded in the report; it does not appear in Glot code",
     "use": "native"
    },

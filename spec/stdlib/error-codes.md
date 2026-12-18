@@ -1,4 +1,4 @@
-# Glot 0.2 Error Code Registry
+# Glot 0.3 Error Code Registry
 
 Status: draft for review · 2026-12-02 · The single registry for every `GLT-*` code in the specification set. The short table in spec §14 is only an excerpt; when they differ, this registry (and the defining location in column 3) wins.
 
@@ -25,7 +25,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | --- | --- | --- | --- |
 | `GLT-E0201` | Stateful function called in an `if` or `match` branch, a loop, the right side of `and`, `or`, `??`, or a branch of `?:` | spec §7.1, §14; `README.md` §1; `core.md` §1.6 | Compute outside the branch and use the result; for converted code that intentionally relies on the old Pine behavior, wrap in `@conditional_state` |
 | `GLT-E0202` | Dynamic history index without a cap | spec §14; `core.md` §1.7 | Use `history(x, max = N)` |
-| `GLT-E0210` | Invalid length parameter at compile time (less than 1, or less than the function's minimum) | `README.md` §3; `ta.md` | Fix `len` to match the domain in the function signature |
+| `GLT-E0210` | Invalid length parameter at compile time (less than 1, or less than the function's minimum; an `on_timer` period under 1 second or not a whole number of seconds) | `README.md` §3; `ta.md`; `data-and-trading.md` §9.2 | Fix `len` to match the domain in the function signature |
 | `GLT-E0211` | Invalid parameter at run time (out of domain, unknown time zone, bad regex pattern, nonexistent date, bad `session` string, modifying a structure while iterating, mixed currencies...) | `README.md` §3; case list in `core.md` §11 | Check the value domain before calling; use the `try_*` variant or `na` where available |
 | `GLT-E0212` | Parameter must be `simple` (constant across bars) but changes per bar | `README.md` §3; `data-and-trading.md` §2.1, A.1 | Use a constant or an `input` |
 | `GLT-E0213` | Index out of range (array, table cell, substring) | `README.md` §3; `core.md` §4, §7; `data-and-trading.md` §11.7 | Check `size()` first; use `get_or` for arrays |
@@ -38,6 +38,8 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-E0221` | Canonical code `TG:...` is not in the catalog | `data-and-trading.md` §2.4, A.1 | Check the symbol name |
 | `GLT-E0222` | Syntax error in a constant `session(...)` string | `data-and-trading.md` §3.1, A.1 | See the syntax in `data-and-trading.md` §3.1 |
 | `GLT-E0223` | Exceeded the resource level's limit of distinct `data.series` | `data-and-trading.md` §2.5, A.1 | Reduce the number of symbols or timeframes, or run at a higher resource level |
+| `GLT-E0224` | A `class` does not implement an `interface` it names: missing method, or a signature that differs | `core.md` §10.4 | Add the method with exactly the interface's parameter and return types |
+| `GLT-E0225` | Misplaced `self` (not the first parameter, or outside a `class` or `interface` body), or a name used twice in one class | `core.md` §10.2 | Move `self` first, or rename one of the members |
 
 ## E03xx: Compile errors: `trade.*` order parameters
 
@@ -116,6 +118,17 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-E1012` | A closed version reuses a third-party file whose license requires source disclosure | `script-sharing.md` §7.2 | Publish `open`, or replace the file |
 | `GLT-E1013` | Converted code published without confirming the right to share the original | `script-sharing.md` §7.3 | Confirm authorship or the original license |
 | `GLT-E1014` | Package exceeds the hosted run limits (CPU, memory, size) | `script-sharing.md` §4.3 | Reduce `cost` (bars, series, memory) |
+
+## E11xx: Compile errors: libraries and imports
+
+| Code | Meaning | Defined in | Suggested fix |
+| --- | --- | --- | --- |
+| `GLT-E1101` | Imported library not found, or no published version matches the `@` requirement | spec §11.1 | Check the name and the version requirement |
+| `GLT-E1102` | Import cycle: a library imports itself directly or through other libraries | spec §11.1 | Move the shared part into a third library |
+| `GLT-E1103` | Name not exported by the imported library | spec §11.1 | Use a name the library marks `export` |
+| `GLT-E1104` | Import alias clashes with another alias, a top-level name or a built-in namespace, or the same library is imported twice | spec §11.1 | Choose another alias with `as`; import each library once |
+| `GLT-E1105` | No single version of a library satisfies every requirement in the build | spec §11.1 | Align the `@` requirements, or update the library that needs the older version |
+| `GLT-E1106` | A `library` holds `input`, `risk`, `on_*`, `each` or top-level statements | spec §11.1 | Move them into the program that imports the library |
 
 ## E12xx: Errors: backtest
 
@@ -213,6 +226,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-R2108` | `REDUCE_ONLY_NO_POSITION`: `reduce_only` with no position to reduce | `data-and-trading.md` §4.11, A.2 | Remove `reduce_only` or check the position first |
 | `GLT-R2109` | `EXPIRY_PAST`: `expiry` is in the past | `data-and-trading.md` §4.8, A.2 | Set `expiry` in the future |
 | `GLT-R2110` | `NA_INPUT`: a required parameter is `na` at run time | `data-and-trading.md` A.2 | Check for `na` before calling |
+| `GLT-R2111` | `MODIFY_FIELD`: `trade.modify` changes a parameter that cannot change for this target (for example `price` of an open position, `size` of a partly filled order) | `data-and-trading.md` §4.13, A.2 | Cancel and place a new order, or close part of the position |
 
 ## R30xx: Run time: broker and platform
 
@@ -228,7 +242,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-C0101` | Function or variable with no equivalent in Glot 0.2 | `compatibility.md` §6 | Drop the line if it only serves display, or rewrite it with the native Glot API |
+| `GLT-C0101` | Function or variable with no equivalent in Glot 0.3 | `compatibility.md` §6 | Drop the line if it only serves display, or rewrite it with the native Glot API |
 | `GLT-C0102` | Fundamental, economic, dividend, earnings or split data (outside the price chart) | `compatibility.md` §6 | Turn it into a user-entered `input`, or wait for a matching `TG:...` source |
 | `GLT-C0103` | Non-standard charts (Renko, Kagi, Line Break, Point and Figure) | `compatibility.md` §6 | Use standard candles, or build the blocks from candles in Glot code |
 | `GLT-C0201` | Pine version too old (v3 or below) | `compatibility.md` §6 | Upgrade to v5 in TradingView and convert again |

@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Data, Trading, Risk, Events, Drawing: Appendix A: error codes and rejection reasons
+# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: Appendix A: error codes and rejection reasons
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 
@@ -86,6 +86,7 @@ New codes are **proposals**; the library-wide error registry (including these co
 | `GLT-R2108` | `REDUCE_ONLY_NO_POSITION` | `reduce_only` with no position to reduce |
 | `GLT-R2109` | `EXPIRY_PAST` | `expiry` in the past |
 | `GLT-R2110` | `NA_INPUT` | A required parameter is `na` at run time |
+| `GLT-R2111` | `MODIFY_FIELD` | `trade.modify` changes a parameter that cannot change for this target (§4.13) |
 | `GLT-R3001` | `BROKER_REJECT` | Broker rejected (with the broker code in `detail.broker_code`) |
 | `GLT-R3002` | `REQUOTE` | Price changed, the order was asked to requote |
 | `GLT-R3003` | `TIMEOUT` | Broker did not respond in time |

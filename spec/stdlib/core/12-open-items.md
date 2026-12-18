@@ -1,4 +1,4 @@
-# Glot 0.2 Core Library: Types, Operators and Utilities: 12. Open items
+# Glot 0.3 Core Library: Types, Operators and Utilities: 12. Open items
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

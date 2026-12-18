@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Data, Trading, Risk, Events, Drawing: 12. Real-money safety
+# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 12. Real-money safety
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 
