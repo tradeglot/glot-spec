@@ -137,6 +137,7 @@ trade.buy(size = risk_pct(1%), sl = dist.atr(14, 1.5), reason = "pullback_long")
 
 - Direction is inferred: for a buy, SL is below the entry price and TP above; for a sell, the opposite. Distances are always positive. An absolute level on the wrong side (buy SL above the entry price): `GLT-R2106`.
 - A distance smaller than the symbol's `stops_level`: `GLT-R2105` (it is not widened automatically).
+- **Reference prices for `stops_level` and `freeze_level`** (as MT5; decision 1.100). The SL and TP of a buy position are measured from `bid`, those of a sell position from `ask` (the price each one closes at). A pending order's own price is measured from the price that triggers it (4.17): `ask` for buy `limit` and buy `stop`, `bid` for sell `limit` and sell `stop`; a `stop_limit` measures `trigger` the same way before it triggers and `price` after. The SL and TP attached to a pending order are measured from that order's `price`. A level passes `stops_level` when its distance is at or above it. A level whose distance is at or below `freeze_level` is frozen and cannot be modified or cancelled (4.13).
 - `tp` of kind `dist.r(n)` (or shorthand `r(n)`) needs an `sl` in the same order; without `sl`: `GLT-E0313`.
 - Market order: distance-based SL/TP are **recomputed from the fill price** and then sent to the broker (in the same order if the broker allows, or in a modify order right after the fill when the broker does not allow attaching). The time between those two steps is the risk window; the runtime records it and `risk.max_slippage` applies.
 
@@ -242,10 +243,10 @@ trade.buy(size = risk_pct(1%), sl = dist.atr(14, 1.5), tp = r(3),
 1. Compute `q` per 4.3.
 2. **Round down** to a multiple of `qty_step`. **Never round up.** Reason: rounding up makes the real risk exceed `risk_pct`.
 3. If `q < min_qty` after rounding: **drop the order**, returning `ok = false` with `reason.code = "GLT-R2101"`, `detail = {computed: "0.0041", min_qty: "0.01", risk_pct: "1.0%", equity: "…"}`. Log it. It is never raised to `min_qty`.
-4. If `q > max_qty`: per `oversize`. `reject` (default): `GLT-R2102`. `cap`: reduce to `max_qty` (real risk is smaller than intended; logged). `split`: split into several `max_qty` orders, same `id` with suffixes `#1`, `#2`; up to 20 orders.
-5. Exceeding the symbol's `max_qty_total` (total position): `GLT-R2102` (no `cap`/`split`).
+4. If `q > max_qty`: per `oversize`. `reject` (default): `GLT-R2102`. `cap`: reduce to `max_qty` (real risk is smaller than intended; logged). `split`: `n = floor(q / max_qty)` orders of `max_qty`, then one order for the remainder `q - n × max_qty` when it is at least `min_qty` (a smaller remainder is dropped and logged, never rounded up); same `id` with suffixes `#1`, `#2`, ... in that order. More than 20 parts: the whole order is rejected with `GLT-R2102` and nothing is placed. The parts pass the risk gate together, as one order of their total volume (decision 1.97).
+5. Exceeding the symbol's `max_qty_total`: `GLT-R2102` (no `cap`/`split`). As MT5 `SYMBOL_VOLUME_LIMIT`, the limit is **per direction** (decision 1.98): the volume on the order's side is the open positions on that side, plus the unfilled pending orders on that side, plus this order. Hedging: every position on that side counts. Netting: the position counts as it would be after the order fills, so an opposite order counts only the part that reverses the position. An order that only reduces a position is never rejected by this limit.
 6. `lots(x)`: `x` is checked to be an exact multiple of `qty_step` (not rounded); if not, it is rounded **down** and a warning is logged. `x < min_qty`: `GLT-R2101`.
-7. Enough `margin_free` (6.1) for the rounded volume: if not, `GLT-R1015` (rejected, volume is not reduced).
+7. Enough `margin_free` (6.1) for the rounded volume: if not, `GLT-R1015` (rejected, volume is not reduced). In backtests and paper trading with `account = hedging`, every position takes margin for its **full volume**: opposite positions on one symbol get no hedged-margin discount, unless the symbol's catalog entry states a hedged-margin rate (MT5 `SYMBOL_MARGIN_HEDGED`). Live, the broker's margin applies (decision 1.104).
 
 ### 4.11 Netting, hedging and opposite-direction orders
 
@@ -268,6 +269,7 @@ Declared at the top of the program with `account = netting | hedging` (spec §3)
 - An `id` duplicating an open position or an existing pending order: `GLT-R2002`. To change, use `trade.modify`.
 - `reduce_only = true` is allowed only with a valid `id` pointing to a position; the volume cannot exceed that position's volume.
 - The `risk.max_positions_per_symbol` limit (§8) is often used together.
+- Margin and `max_qty_total` count each position in full; opposite positions do not offset each other (4.10, decisions 1.98, 1.104).
 
 A `trade.order` in an `expert` always has an `id` (or one is assigned automatically) so it can be `modify`/`close`d later.
 
@@ -275,9 +277,10 @@ A `trade.order` in an `expert` always has an `id` (or one is assigned automatica
 
 - The maximum distance between the **reference price at the time of placing the order** and the fill price, in price terms (label `dist`). `dist.price(1.5)`, `dist.pips(3)`, `dist.points(30)`, or any `dist` expression can be used.
 - Reference price: `data.tick().ask` (buy) or `.bid` (sell) at send time; with no tick, the bar close price minus/plus the spread.
-- Live: sent to the broker as the allowed deviation (`deviation` in MQL5). A fill farther away is rejected by the broker, or the runtime cancels the unfilled part: `GLT-R1014`.
+- **Only fills that open or increase a position** are limited (decision 1.99). Fills that close or reduce one (SL, trailing SL, break-even SL, TP, `trade.close`, `trade.close_all`, `reduce_only` orders, the kill switch, a margin call) are never dropped or cancelled for slippage: getting out comes first. Their slippage is recorded in the replay log and in the `ClosedTrade`.
+- Live: sent to the broker as the allowed deviation (`deviation` in MQL5) for opening orders. A fill farther away is rejected by the broker, or the runtime cancels the unfilled part: `GLT-R1014`. Exits are sent with no deviation limit where the broker allows it (SL and TP held at the broker have none).
 - `effective = min(order's max_slippage, risk.max_slippage)`; the bot user can also only set it tighter (§8.3).
-- Backtest: the fill model does not produce slippage larger than `max_slippage` (an order that exceeds it is dropped, `GLT-R1014`).
+- Backtest and paper trading: an opening fill whose slippage would exceed `max_slippage` is dropped (`GLT-R1014`); exit fills always fill and take the cost model's slippage in full.
 - This number goes into TGS-13 `max_slippage` with `unit = "price"` (or `pip`), so FxBookCopy skips follower orders when the price deviates too far.
 
 ### 4.13 `trade.modify`
@@ -318,7 +321,7 @@ fn trade.modify(
 | `trigger` | No | `stop_limit` before it triggers | No |
 | `size` | No (use `trade.close` or a new order) | Yes: the new total volume, computed and rounded as in 4.3 and 4.10 at modify time | No |
 | `expiry` | No | Yes | Yes |
-| `max_slippage` | Yes (used by the closing fills of SL, trailing) | Yes | Yes |
+| `max_slippage` | Yes (kept with the position and reported for its closing fills; it never blocks an exit, 4.12) | Yes | Yes |
 
 - A parameter marked "No" that is passed with a value other than `keep`: rejected with `GLT-R2111` (`MODIFY_FIELD`); nothing changes. The side, the `type`, `id`, `oco` and `symbol` of an order cannot be modified: cancel and place a new order.
 - A modify is all or nothing: every new value is checked (price side `GLT-R2106`, `stops_level` and `freeze_level` `GLT-R2105`, past `expiry` `GLT-R2109`, risk gate) before any is applied.
@@ -406,7 +409,7 @@ Live trading always triggers and fills pending orders at the broker. Backtests a
 | `fill` | Path inside one bar |
 | --- | --- |
 | `pine` | Four points: `open`, then the extreme nearer to `open`, then the other extreme, then `close`. When `high` and `low` are equally far from `open`, `low` comes first. Consecutive points are joined by straight segments: price passes through every value between them |
-| `mt5` | The ticks of the bar in time order. Real ticks are separate points with nothing between them. Ticks simulated from M1 (decision 1.52) are joined by straight segments like `pine` |
+| `mt5` | The ticks of the bar in time order. Real ticks are separate points with nothing between them. Ticks simulated from M1 (decision 1.52) are joined by straight segments like `pine`. With no ticks and no M1 data for the bar, the bar itself is its only M1 bar (decision 1.107): the four points of `pine` in the same order (equal distances: `low` first), joined by straight segments |
 
 The first point of every bar (and every real tick) is a **jump**: price did not pass through the values between it and the previous point. Path prices are bid prices; `ask = bid + spread` from the cost model (`ml-and-testing.md` §6.7). With spread 0, `fill = pine` gives TradingView's numbers.
 
@@ -439,6 +442,8 @@ The first point of every bar (and every real tick) is a **jump**: price did not 
 2. When several orders trigger at the same point, exits of open positions (SL, TP, trailing SL) go first, then pending entries by increasing `order_id`. SL and TP of one position cannot both hold at one point; if a level equals both, SL wins.
 3. A fill cancels the other orders of its `oco` group at once (4.9); they cannot fill later on the same path.
 4. Trailing SL and break-even move only at bar close (`fill = pine`) or per tick (`fill = mt5`), as in 4.6; a move takes effect from the next path point.
+
+**A path built from the bar itself** (`fill = mt5` with no ticks and no M1 data, decision 1.107) has no times inside the bar: expiry and event times follow the `pine` rules below, and gap fills follow the `fill = mt5` column above. The report states "ticks simulated from bars".
 
 **Expiry.** With `fill = mt5`, an order can fill on ticks with `time` before its expiry moment and expires at the first tick at or after it. With `fill = pine` the bar has no times inside it, so an order takes part in a bar only if its expiry is at or after the bar's `time_close`; otherwise it expires before the bar's path is walked. The `expired` event carries the expiry moment as `time`.
 

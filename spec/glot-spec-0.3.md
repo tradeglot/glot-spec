@@ -316,7 +316,7 @@ trade.cancel("pb", reason = "setup_expired")
 | `fill` | Market order fill | Use when |
 | --- | --- | --- |
 | `pine` | Next bar's open price; SL/TP checked along an assumed OHLC path, as in TradingView | Code converted from Pine, when matching TradingView numbers |
-| `mt5` | Real ticks if available, or ticks simulated from M1 like the Strategy Tester | Code converted from MQL, running with real money |
+| `mt5` | Real ticks if available, or ticks simulated from M1 like the Strategy Tester, or from the bar itself when there is no M1 data (decision 1.107) | Code converted from MQL, running with real money |
 
 Live trading always fills at the broker; `fill` affects only backtests and paper trading. The price path inside a bar, pending-order triggers, gaps and the order of fills on one bar are defined in `stdlib/data-and-trading.md` §4.17 (decision 1.60). A `limit` order or a TP reached through a gap fills at its own level with `fill = mt5` (as the MT5 Strategy Tester does) and at the gap price with `fill = pine` (decision 1.84).
 
