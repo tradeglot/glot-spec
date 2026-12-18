@@ -4,6 +4,8 @@ Status: draft for review · 2026-12-02 · The single registry for every `GLT-*` 
 
 Prefixes: `E` compile error (some `E` codes are also used for run-time errors, noted in the meaning), `W` warning, `R` rejection reason or run-time error of an order or session, `C` Pine/MQL converter code (kept separate from compile codes), `X` Glot to Pine/MQL exporter code. Each code has exactly one meaning. Codes `R2001` and `R2103` are reserved and left empty. Section numbers in the "Defined in" column are per file; "A.1" and "A.2" are Appendix A of `data-and-trading.md`.
 
+Where a diagnostic points in the source (line and column) is defined in spec §14 (decision 1.105).
+
 Rule for adding a new code: pick a free number in the matching range, write the definition in the source file, then add one row to this registry (never change the meaning of an existing code). The old test codes `E1002` to `E1005` were renumbered to `E1006` to `E1009`; `GLT-E1002` now means only "missing `reason`".
 
 ## E00xx: Compile errors: syntax
@@ -167,12 +169,12 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-W0311` | `expiry` given for a `market` order (ignored) | `data-and-trading.md` §4.8, A.1 | Remove `expiry` |
 | `GLT-W0601` | `while` with no visible stop condition | spec §6, §14 | Add a stop condition or use `for` |
 | `GLT-W0611` | `plotcandle`/`plotbar` violates `high >= max(open, close)` or `low <= min(open, close)` | `data-and-trading.md` §11.3, A.1 | Fix the `high` and `low` values |
-| `GLT-W0612` | Too many late-drawn objects (more than 50 per 1,000 bars) | `data-and-trading.md` §11.8, A.1 | Reduce the number of objects attached backward |
+| `GLT-W0612` | Too many late-drawn objects (more than 50 per 1,000 bars; a run under 1,000 bars counts as 1,000, decision 1.95) | `data-and-trading.md` §11.8, A.1 | Reduce the number of objects attached backward |
 | `GLT-W0801` | Absolute `bar_index` in an order condition | `data-and-trading.md` §1.1, A.1 | Use a difference such as `bar_index - ...` |
 | `GLT-W0802` | Raw broker symbol (`"XAUUSD.m"`) instead of the canonical `TG:...` symbol | `data-and-trading.md` §2.4, A.1 | Use the canonical `TG:...` symbol |
 | `GLT-W0803` | `session` without `tz` in a `strategy`/`expert` | `data-and-trading.md` §3.1, A.1 | Add an explicit `tz` |
 | `GLT-W0804` | `account.mode` appears in an order condition | `data-and-trading.md` §6.5, A.1 | Remove it; code must behave identically in backtest, paper and live |
-| `GLT-W0805` | `dist.pips` used with crypto, stocks or a symbol with no `pip` in the catalog | `data-and-trading.md` §7.5, A.1 | Use `dist.price` or `dist.atr` |
+| `GLT-W0805` | `dist.pips` used with crypto, stocks or a symbol with no `pip` in the catalog; with no asset class, only when no `pip` is given (decision 1.96) | `data-and-trading.md` §7.5, A.1 | Use `dist.price` or `dist.atr` |
 | `GLT-W0806` | `alert` carries an order string (code converted from Pine) | `data-and-trading.md` §10.4, A.1 | Use `trade.*` |
 | `GLT-W0902` | Features in the code do not match the training-time list (`feature_spec_hash` mismatch) | `ml-and-testing.md` §1.4 | Fix the feature order and formulas to match `feature_names` |
 | `GLT-W0903` | A single `predict` call costs more than 25% of the step limit of the resource level the run uses (level 3 for local runs and for `glot check` without a level; decision 1.89) | `ml-and-testing.md` §1.6 | Use a smaller model or call it less often |

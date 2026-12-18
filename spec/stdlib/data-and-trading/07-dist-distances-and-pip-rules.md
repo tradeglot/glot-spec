@@ -101,5 +101,6 @@ Notes:
 2. The same pip value for every broker of one **canonical symbol**: the catalog stores one `pip` for `TG:FX:XAUUSD`, not per broker, so `dist.pips(20)` gives the same result at every broker (spec §0).
 3. Money value of one pip: `symbol_info().tick_value × (pip / tick_size)` for 1 `qty`.
 4. A new symbol with no `pip` in the catalog uses the default rule, and a program using `dist.pips` gets warning `GLT-W0805`.
+5. **No asset class** (a run on data with no catalog entry, `ml-and-testing.md` §6.2; decision 1.96): the kind rules above cannot be chosen. If the run's symbol settings give a `pip`, it is used with no warning; otherwise `pip = tick_size` and a program using `dist.pips` gets `GLT-W0805`.
 
 ---

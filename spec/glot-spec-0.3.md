@@ -512,6 +512,19 @@ Exceeding a limit: the run stops and error `GLT-E0401` is logged with the most e
 
 Full list: [stdlib/error-codes.md](stdlib/error-codes.md).
 
+**Where a diagnostic points** (decision 1.105). Every diagnostic carries a source range: the line and column of its start and of its end, 1-based, columns counted in Unicode code points (a protocol may convert them, for example to 0-based UTF-16 positions for LSP). The start depends on what the rule is about:
+
+| The rule is about | The diagnostic starts at |
+| --- | --- |
+| The grammar (`GLT-E0001`) | The first token that does not fit; at end of file, the end of the file |
+| An operation (a binary or unary operator: unit errors `GLT-E0801` to `GLT-E0803`, an operand type in `GLT-E0003`) | The operator token; the range covers the whole operation |
+| A name (`GLT-E0002`) | The start of the unknown name; for a module member such as `ta.emaa`, the member name `emaa` |
+| A call (`GLT-E0201`, `GLT-E0501`, a wrong number of arguments) | The first character of the call, that is of the callee (`ta` in `ta.ema(close, 20)`) |
+| One argument, value or declaration (an argument type in `GLT-E0003`, a `risk` value, `GLT-E0101`) | The start of that argument, value or declaration; for something missing (`GLT-E0301`), the start of the call or declaration it is missing from |
+| Anything else | The first character of the smallest syntax node the rule is about |
+
+Conformance cases compare the start line and column; the end of the range is informative.
+
 Every error has a documentation page `docs.tradeglot.com/errors/<code>` and an automatic fix suggestion for the editor and AI.
 
 ## 15. Standard library (summary)
