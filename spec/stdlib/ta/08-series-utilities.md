@@ -115,7 +115,7 @@ fn ta.highestbars(len: simple int, bars: Bars = chart) -> series<int>           
 
 Formula: `highestbars_t = k` with `k` in `0..len−1` is the number of bars from the current bar back to the bar with the largest `src` in the window of `len` bars (`k = 0`: the current bar). If several bars share the largest value, take the bar **closest to the current one** (smallest `k`).
 
-Notes: Glot returns a non-negative number, used directly as an index: `high[ta.highestbars(high, 20)]` equals `ta.highest(high, 20)`. Pine returns a non-positive number (`−k`); `compat.pine` flips the sign. How Pine picks the bar on ties has not been verified (verify in conformance, decision 2.10; see `decisions.md`, group 2).
+Notes: Glot returns a non-negative number, used directly as an index: `high[ta.highestbars(high, 20)]` equals `ta.highest(high, 20)`. Pine returns a non-positive number (`−k`); `compat.pine` flips the sign. The tie rule matches TA-Lib `MAXINDEX` / `MININDEX` (decision 2.10; see `decisions.md`, group 2); how Pine picks the bar on ties is still to be checked.
 
 ### ta.lowestbars
 

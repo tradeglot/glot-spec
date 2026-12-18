@@ -21,7 +21,7 @@ style = pine:  rsi = ad = 0 ? 100 : au = 0 ? 0 : 100 − 100/(1 + au/ad)
 style = mt5:   rsi = ad ≠ 0 ? 100 − 100/(1 + au/ad) : (au ≠ 0 ? 100 : 50)
 ```
 
-Notes: The two differ only when both averages are 0 (flat price across the whole window): Pine gives 100, MT5 gives 50. Otherwise both use Wilder smoothing, seeded with the SMA of the first `len` changes. TA-Lib seeds the same way. The result is in [0, 100].
+Notes: The two differ only when both averages are 0 (flat price across the whole window): Pine gives 100, MT5 gives 50. Otherwise both use Wilder smoothing, seeded with the SMA of the first `len` changes. TA-Lib seeds the same way and gives 50 on a flat window, like MT5; Glot keeps the Pine value 100 (decision 2.12). The result is in [0, 100].
 
 ### ta.macd
 
@@ -38,7 +38,7 @@ signal_t = style = pine ? ta.ema(line, signal)_t : ta.sma(line, signal)_t
 hist_t   = line_t − signal_t
 ```
 
-Notes: MT5 `iMACD` uses the **SMA** of the MACD line as the signal line, while Pine and TA-Lib use an EMA; this is a real difference that persists forever rather than converging. MT5 also seeds the EMA with the first price. `line` has unit `Δpx = dist` when `src` is `px`. `fast < slow` is not required.
+Notes: MT5 `iMACD` uses the **SMA** of the MACD line as the signal line, while Pine and TA-Lib use an EMA; this is a real difference that persists forever rather than converging. MT5 also seeds the EMA with the first price. TA-Lib `MACD` seeds the fast EMA on the slow EMA's first bar and starts all three outputs at bar `slow + signal − 2`; its values converge with Glot's. `line` has unit `Δpx = dist` when `src` is `px`. `fast < slow` is not required.
 
 ### ta.osma
 
@@ -64,7 +64,7 @@ Formula:
 stoch_t = 100·( src_t − lowest(low, len)_t ) / ( highest(high, len)_t − lowest(low, len)_t )     // denominator 0 gives na
 ```
 
-Notes: This is the plain fast %K, unsmoothed, like Pine's `ta.stoch`. It accepts any source (for example pass RSI for all three to build Stochastic RSI). The result is in [0, 100]. The full Stochastic indicator with smoothing is `ta.stochastic`.
+Notes: This is the plain fast %K, unsmoothed, like Pine's `ta.stoch`. It accepts any source (for example pass RSI for all three to build Stochastic RSI). The result is in [0, 100]. The full Stochastic indicator with smoothing is `ta.stochastic`. A denominator of 0 gives `na`; TA-Lib `STOCHF` returns 0 there (decision 2.12).
 
 ### ta.stochastic
 
@@ -86,7 +86,7 @@ style = mt5:
 d_t = ta.ma(k, d_len, d_method)_t
 ```
 
-Notes: The MT5 "slowing" does not average the fast %K values; it divides the sum of numerators by the sum of denominators (a ratio of sums). The two ways give different values when the range changes from bar to bar. The MT5 default is `5, 3, 3`; Glot defaults to `14, 3, 3` following Lane and Pine (decision 1.16); `compat.mql5` uses the MT5 defaults 5, 3, 3. `d_method` defaults to SMA like MT5 and TA-Lib. The result is in [0, 100]; a denominator of 0 gives `na`.
+Notes: The MT5 "slowing" does not average the fast %K values; it divides the sum of numerators by the sum of denominators (a ratio of sums). The two ways give different values when the range changes from bar to bar. The MT5 default is `5, 3, 3`; Glot defaults to `14, 3, 3` following Lane and Pine (decision 1.16); `compat.mql5` uses the MT5 defaults 5, 3, 3. `d_method` defaults to SMA like MT5 and TA-Lib. The result is in [0, 100]; a denominator of 0 gives `na` (TA-Lib `STOCH` returns 0; decision 2.12).
 
 ### ta.stochrsi
 
@@ -104,7 +104,7 @@ k_t    = ta.sma(fast, k_smooth)_t
 d_t    = ta.sma(k, d_smooth)_t
 ```
 
-Notes: Chande and Kroll. Follows the TradingView sample (%K smoothed with an SMA). TA-Lib `STOCHRSI` has its own smoothing so the `k` value may differ; tests against TA-Lib compare only `fast` when `k_smooth = 1` (verify in conformance, decision 2.19; see `decisions.md`, group 2).
+Notes: Chande and Kroll. Follows the TradingView sample (%K smoothed with an SMA). Mapping to TA-Lib `STOCHRSI`: with `k_smooth = 1`, `k` equals TA-Lib `fastk`; with `k_smooth = n`, `k` equals TA-Lib `fastd` with period `n` and an SMA (decision 2.19; see `decisions.md`, group 2).
 
 ### ta.cci
 
@@ -121,7 +121,7 @@ d_t   = ( Σ_{i=0..len−1} | src_{t−i} − m_t | ) / len            // mean a
 cci_t = ( src_t − m_t ) / ( 0.015·d_t )                           // d = 0 gives na
 ```
 
-Notes: Lambert (1980). Pine, MT5 (typical price) and TA-Lib use the same formula. The default is `len = 20` following Lambert and Pine (decision 1.16); MT5 and TA-Lib default to 14, and `compat.mql5` passes the value explicitly. The constant 0.015 puts about 70% to 80% of values within ±100. When `d = 0` (flat price) Glot returns `na`; the MT5 handling has not been cross-checked (verify in conformance, decision 2.12; see `decisions.md`, group 2).
+Notes: Lambert (1980). Pine, MT5 (typical price) and TA-Lib use the same formula. The default is `len = 20` following Lambert and Pine (decision 1.16); MT5 and TA-Lib default to 14, and `compat.mql5` passes the value explicitly. The constant 0.015 puts about 70% to 80% of values within ±100. When `d = 0` (flat price) Glot returns `na`; TA-Lib returns 0, and the MT5 handling has not been cross-checked (decision 2.12; see `decisions.md`, group 2).
 
 ### ta.cmo
 
@@ -192,7 +192,7 @@ Formula:
 wpr_t = 100·( close_t − highest(high, len)_t ) / ( highest(high, len)_t − lowest(low, len)_t )       // denominator 0 gives na
 ```
 
-Notes: Williams %R in [−100, 0]. Pine, MT5 and TA-Lib use the same formula; they differ only in handling a zero denominator (MT5 returns 0, not cross-checked; verify in conformance, decision 2.12; see `decisions.md`, group 2).
+Notes: Williams %R in [−100, 0]. Pine, MT5 and TA-Lib use the same formula; they differ only in handling a zero denominator: Glot returns `na`, TA-Lib returns 0, and MT5 returns 0 (not cross-checked; decision 2.12; see `decisions.md`, group 2).
 
 ### ta.ao
 

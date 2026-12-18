@@ -113,7 +113,7 @@ t_t   = ( 2·close_t − high_t − low_t ) / ( ( high_t − low_t )·volume_t )
 iii_t = iii_{t−1} + t_t                         // iii_{−1} = 0
 ```
 
-Notes: Intraday Intensity Index (David Bostian), in cumulative form like Pine. The quotient `dist / (dist·unitless number)` has no label, so it returns a unitless number. The replacement "denominator 0 gives 0" is a Glot choice so that the series is not poisoned by `na` forever (verify in conformance, decision 2.13; see `decisions.md`, group 2).
+Notes: Intraday Intensity Index (David Bostian), in cumulative form like Pine. The quotient `dist / (dist·unitless number)` has no label, so it returns a unitless number. The replacement "denominator 0 gives 0" is a Glot choice so that the series is not poisoned by `na` forever: a bar with zero range or zero volume adds 0 (decision 2.13; see `decisions.md`, group 2).
 
 ### ta.wvad
 
@@ -142,7 +142,7 @@ P = Σ_{i=0..len−1} pos_{t−i};   N = Σ_{i=0..len−1} neg_{t−i}
 mfi_t = N = 0 ? ( P > 0 ? 100 : na ) : 100 − 100 / ( 1 + P / N )
 ```
 
-Notes: Money Flow Index (Gene Quong, Avrum Soudack): a volume-weighted RSI, in [0, 100]. The typical price `hlc3` is the default in all three sources. When `P = N = 0` Glot returns `na` (verify in conformance, decision 2.12; see `decisions.md`, group 2).
+Notes: Money Flow Index (Gene Quong, Avrum Soudack): a volume-weighted RSI, in [0, 100]. The typical price `hlc3` is the default in all three sources. When `P = N = 0` Glot returns `na`, and with `N = 0` and `P > 0` it returns 100; TA-Lib returns 0 on a zero denominator (decision 2.12; see `decisions.md`, group 2).
 
 ### ta.cmf
 
