@@ -1468,6 +1468,9 @@
    "source": "spec/stdlib/data-and-trading/01-built-in-series-and-bar.md#11-price-volume-time",
    "summary": "`(high + low + close) / 3`",
    "type": "series<float<px>>",
+   "examples": [
+    "let mid     = (high + low) / 2                  // px, same as hl2\nlet typical = (high + low + close) / 3          // px, same as hlc3\nlet wclose  = (high + low + 2 * close) / 4      // px, weight 4\nlet quarter = (open + high + low + close) * 0.25   // px\nlet avg3    = math.avg(open, close, hl2)        // px\nlet blend   = open + (close - open) * 0.3       // px + dist"
+   ],
    "id": "hlc3"
   },
   {
@@ -4714,16 +4717,19 @@
    "source": "spec/stdlib/core/03-math.md#38-array-sum-and-average",
    "summary": "Average of the array's values, skipping na.",
    "signatures": [
-    "fn math.avg(a: array<T>) -> T? where T: Num | float<px>"
+    "fn math.avg(a: array<T>) -> T? where T: Num | float<px>",
+    "fn math.avg(a: T, b: T, ...rest: T) -> T where T: Num | float<px>"
    ],
    "attributes": {
     "na": "skips na elements; no elements left → na"
    },
    "pine": [
-    "math.avg / array.avg"
+    "math.avg / array.avg",
+    "math.avg(a, b, ...)"
    ],
    "mql5": [
-    "(loop)"
+    "(loop)",
+    "((a + b + ...) / n)"
    ],
    "examples": [
     "let avg_value = math.avg(close)"
@@ -7464,9 +7470,6 @@
    "attributes": {
     "na": "i out of range returns default, no error"
    },
-   "examples": [
-    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nfor k, v in last { plot(v, k) }"
-   ],
    "id": "array.get_or"
   },
   {
@@ -7865,9 +7868,6 @@
    "mql5": [
     "a[i] = v"
    ],
-   "examples": [
-    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nfor k, v in last { plot(v, k) }"
-   ],
    "id": "array.set"
   },
   {
@@ -8164,7 +8164,7 @@
     "CHashMap::TryGetValue"
    ],
    "examples": [
-    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nfor k, v in last { plot(v, k) }"
+    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nmut text = \"\"\nfor k, v in last {\n    text = text + \"{k}: {v}\\n\"\n}\nif bar_state.is_last {\n    label.new(bar_index, close, text)\n}"
    ],
    "id": "map.get_or"
   },
@@ -8208,7 +8208,7 @@
     "CHashMap<K, V>"
    ],
    "examples": [
-    "let new_value = map.new()"
+    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nmut text = \"\"\nfor k, v in last {\n    text = text + \"{k}: {v}\\n\"\n}\nif bar_state.is_last {\n    label.new(bar_index, close, text)\n}"
    ],
    "id": "map.new"
   },
@@ -8258,7 +8258,7 @@
     "CHashMap::Add / TrySetValue"
    ],
    "examples": [
-    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nfor k, v in last { plot(v, k) }"
+    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nmut text = \"\"\nfor k, v in last {\n    text = text + \"{k}: {v}\\n\"\n}\nif bar_state.is_last {\n    label.new(bar_index, close, text)\n}"
    ],
    "id": "map.set"
   },
@@ -9097,9 +9097,6 @@
    ],
    "mql5": [
     "m[r][c] = v"
-   ],
-   "examples": [
-    "var last = map<string, float>()\nlast.set(\"XAUUSD\", close)\nlet prev = last.get_or(\"XAUUSD\", close)\nfor k, v in last { plot(v, k) }"
    ],
    "id": "matrix.set"
   },
@@ -16314,7 +16311,7 @@
     "section": "1.4 Variables, types, control flow",
     "source": "Arithmetic operators `+ - * / %`",
     "glot": "Same",
-    "note": "`px + px`, `px * px` is error `GLT-E0801`; Pine allows it",
+    "note": "`px * px` and a sum of prices not divided back (`high + low`) are error `GLT-E0801`; Pine allows them. Price averages (`(high + low) / 2`) and plain-number offsets (`close + 1`) are valid (decisions 1.72, 1.73)",
     "use": "native"
    },
    {
@@ -17153,8 +17150,8 @@
    {
     "section": "1.9 `math`, `str`, `array`, `map`, `matrix`",
     "source": "`math.sum(src, len)`, `math.avg(a, b, ...)`",
-    "glot": "`ta.sum(src, len)`; `math.avg(array.from(a, b, ...))`",
-    "note": "Pine's `math.sum` is a window function, so it belongs in `ta` (`ta.md` Appendix B); `px` cannot be summed (`GLT-E0801`)",
+    "glot": "`ta.sum(src, len)`; `math.avg(a, b, ...)`",
+    "note": "Pine's `math.sum` is a window function, so it belongs in `ta` (`ta.md` Appendix B); `px` cannot be summed (`GLT-E0801`), but `math.avg` of prices is `px` (decision 1.73)",
     "use": "native",
     "links": [
      "ta.sum"

@@ -56,7 +56,27 @@ The "Result" column is a type. Any combination not in the tables is a compile er
 | `*` | `unitless number, px` | `px` |
 | `/` | `px, px` | unitless number (ratio) |
 | `*` | `px, pct` | `dist` |
-| `+ *` on `px,px`; `px ± unitless number`; `px ± pct`; `px ± money`; `dist - px` | | **error `GLT-E0801`** |
+| `+ -` | `px, literal` | `px` (the literal is a `dist`, decision 1.72) |
+| `/`, `*` | price sum, constant equal to its weight (or its reciprocal) | `px` (price average, below) |
+| `*` on `px,px`; `px + px` not divided back; `px ± unlabeled variable or result`; `px ± pct`; `px ± money`; `dist - px` | | **error `GLT-E0801`** |
+
+**Price sums and averages (decision 1.73).** Within one expression, `px` terms joined by `+` and `-` form a *price sum*. Its weight `w` is the sum of the terms' constant coefficients: `+p` counts 1, `-p` counts −1, and `c * p`, `p * c`, `p / c` with a compile-time constant `c` (a literal or `const`) count `c` or `1/c`. Adding or subtracting a `dist` keeps the weight; parentheses do not matter.
+
+- `w = 1` gives `px`; `w = 0` gives `dist` (this is `px - px`).
+- Any other weight is an intermediate price sum. Its only allowed use is division by a constant equal to `w`, or multiplication by a constant `k` with `k × w = 1`. Both are checked exactly on the decimals as written (`* 0.5` for `w = 2` is valid, `* 0.333` for `w = 3` is not). The result is `px`.
+- Anything else done to a price sum is `GLT-E0801`: storing it in a variable, comparing it, passing it to a function, returning or plotting it, dividing it by a different number or by a non-constant. A term with a non-constant coefficient is also `GLT-E0801`; write a blend as `a + (b - a) * k` (`px + dist`).
+- The value is computed in `float` exactly as written (sum first, then the division); the compiler does not rewrite it.
+
+```glot
+let mid     = (high + low) / 2                  // px, same as hl2
+let typical = (high + low + close) / 3          // px, same as hlc3
+let wclose  = (high + low + 2 * close) / 4      // px, weight 4
+let quarter = (open + high + low + close) * 0.25   // px
+let avg3    = math.avg(open, close, hl2)        // px
+let blend   = open + (close - open) * 0.3       // px + dist
+```
+
+`high + low` on its own, `(high + low) / 3` and `ta.sum(close, 10)` stay `GLT-E0801`: a sum of prices that is not divided back by its weight has no meaning.
 
 **Additive labels: `dist`, `pct`, `money`, `qty`** (collectively `U`)
 
@@ -69,13 +89,14 @@ The "Result" column is a type. Any combination not in the tables is a compile er
 | `/` | `dist, px` | unitless number |
 | `*` | `dist, pct`; `money, pct`; `qty, pct` | `dist`; `money`; `qty` |
 | `%` | `U, U` | `U` |
-| `U ± unitless number`, `U * U` (other than `pct`), `U ± U'` with different labels | | **error `GLT-E0801`** |
+| `+ -` | `U, literal` | `U` (the literal takes the label, decision 1.72) |
+| `U ± unlabeled variable or result`, `U * U` (other than `pct`), `U ± U'` with different labels | | **error `GLT-E0801`** |
 
 **Fixed types** (details in §2)
 
 | Operator | Left, right | Result | Notes |
 | --- | --- | --- | --- |
-| `+ -` | `price, dist` | `price` | `dist` is rounded to the nearest price step |
+| `+ -` | `price, dist` | `price` | `dist` is rounded to the nearest price step; a literal is read as `dist` (decision 1.72) |
 | `+` | `dist, price` | `price` | |
 | `-` | `price, price` | `dist` | same symbol; computed exactly, then converted to the nearest `float` |
 | `-` | `price, px` and `px, price` | `dist` | exact (rational), no implicit conversion (decision 1.22) |
@@ -84,8 +105,9 @@ The "Result" column is a type. Any combination not in the tables is a compile er
 | `/` | `money, money` | `float` | ratio, same currency |
 | `+ -` | `qty, qty` | `qty` | |
 | `* /` | `qty, unitless number` | `qty` | rounded **toward 0** to the quantity step |
+| `+ -` | `qty, literal` | `qty` | the literal is read as `qty(x)` (decision 1.72) |
 | `/` | `qty, qty` | `float` | |
-| `money ± float`, `price ± price`, `price * x`, `qty * price`, `money * money` | | **error** | `GLT-E0803` for `money ± float`, `GLT-E0801` for the rest. To convert `qty × price` to money use `symbol_info()` (`contract_size`, `tick_value`, `point_value`; `data-and-trading.md` §2.4) because the contract size and currency are needed |
+| `money ± float` (also `money ± literal`: the currency must be explicit), `price ± price`, `price * x`, `qty * price`, `money * money` | | **error** | `GLT-E0803` for `money ± float`, `GLT-E0801` for the rest. To convert `qty × price` to money use `symbol_info()` (`contract_size`, `tick_value`, `point_value`; `data-and-trading.md` §2.4) because the contract size and currency are needed |
 
 **Time**
 
@@ -111,7 +133,26 @@ The "Result" column is a type. Any combination not in the tables is a compile er
 
 ### 1.3 Conversions
 
-**Implicit, one direction only: `int` to `float`.** A 64-bit integer converts to `float` by rounding to nearest (ties to even); values above 2^53 lose precision. `int` to `float` does not add a label: `close + 1` is still `GLT-E0801`. There are no other implicit conversions: `price` to `float<px>`, `float` to `price`, `bool` to number, `float` to `int` must all be written explicitly.
+**Implicit, one direction only: `int` to `float`.** A 64-bit integer converts to `float` by rounding to nearest (ties to even); values above 2^53 lose precision. `int` to `float` does not add a label. There are no other implicit conversions: `price` to `float<px>`, `float` to `price`, `bool` to number, `float` to `int` must all be written explicitly.
+
+**Literals take the label from context (decision 1.72).** A number written in the source has no unit. A *liftable* operand is a numeric literal, a constant expression made only of literals (`-1`, `2 * 0.5`), or a use of an unlabeled numeric `input`. When a liftable operand stands next to a labeled value in `+`, `-` or a comparison (§1.6), it takes the label that operation needs:
+
+| Other operand | The literal is read as | Example |
+| --- | --- | --- |
+| `float<px>` | `float<dist>` (units of price, not pips or points) | `close + 1`, `low - offset` |
+| `float<dist>`, `float<pct>`, `float<money>`, `float<qty>` | the same label | `ta.atr(14) + 0.5` |
+| `price` | `float<dist>`, rounded to the price step by the `price ± dist` rule | `position.avg_price + 2` |
+| `qty` | `qty(x)` (§2.7) | `position.size - 1` |
+| `money` | not lifted: `GLT-E0803` (write `money(x, currency)`) | |
+
+Each use is lifted on its own, so one `input` may be a `dist` in one expression and a plain number in another. Not lifted: names declared with `let`, `mut`, `var` or `const` without a label, and unitless function results; `close + x` with `x: float` and `close + ta.rsi(close, 14)` stay `GLT-E0801`. In `*` and `/` a literal stays a unitless number, which those operators already accept (`close * 2` is `px` by decision 1.21; `close * close` is `GLT-E0801`). The converters rely on this rule for Pine and MQL5 offsets written as plain numbers.
+
+```glot
+input offset = 0.5 (title = "Offset in price units")
+let above = close + 1             // px: 1 is a dist
+let below = low - offset          // px: the input is read as dist here
+let wide  = ta.atr(14) > 0.5      // bool: 0.5 is a dist
+```
 
 **Explicit**
 
@@ -152,7 +193,9 @@ fn int(x: float) -> int
 | --- | --- | --- |
 | `== !=` | same type and same label | `int` with `float` promotes the `int`; `bool`, `string`, `time`, `duration`, `price`, `money`, `qty`, `color`, `symbol`, `timeframe`, `enum`, `struct` are usable |
 | `< > <= >=` | `int`, `float<U>`, `price`, `money`, `qty`, `time`, `duration`, `string`, `enum` | `string` compares by Unicode code point; `enum` by declaration order; `bool`, `color`, `symbol`, `timeframe`, `struct` have no ordering |
+| labeled value and a literal | `close > 0`, `position.size == 0`, `account.equity > 1000` | allowed: the literal takes the other side's label (decision 1.74); for `money` it is in the major unit of that currency |
 | different labels | `close > ta.rsi(close, 14)` | error `GLT-E0802` |
+| labeled value and an unlabeled variable or result | `close > x` with `x: float` | error `GLT-E0802` |
 | `money` of different currencies | `usd_money > eur_money` | error `GLT-E0802` |
 | `price` with `float<px>` | `close > position.avg_price` | allowed; compared exactly (rational), no rounding (decision 1.22) |
 | `price` of two different symbols | | error `GLT-E0802` (compile time if known, otherwise run time) |

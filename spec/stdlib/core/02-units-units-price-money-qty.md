@@ -12,7 +12,7 @@ Label abbreviation: `S` is a unitless number (`float` or `int`).
 
 | Operation | `px` | `dist` | `pct` | `money` (`float<money>`) | `qty` (`float<qty>`) |
 | --- | --- | --- | --- | --- | --- |
-| `+` same label | error | `dist` | `pct` | `money` | `qty` |
+| `+` same label | price sum: valid only divided back by its weight (`(high + low) / 2`), otherwise error | `dist` | `pct` | `money` | `qty` |
 | `-` same label | `dist` | `dist` | `pct` | `money` | `qty` |
 | `px + dist`, `px - dist` | `px` | | | | |
 | `* S`, `S *` | `px` | `dist` | `pct` | `money` | `qty` |
@@ -20,12 +20,14 @@ Label abbreviation: `S` is a unitless number (`float` or `int`).
 | `/` same label | `S` | `S` | `S` | `S` | `S` |
 | `dist / px` | | `S` | | | |
 | `* pct` | `dist` | `dist` | `pct` (multiplying two `pct`: error) | `money` | `qty` |
-| `+ S`, `- S` | error | error | error | error | error |
+| `+ literal`, `- literal` | `px` (literal is `dist`) | `dist` | `pct` | `money` | `qty` |
+| `+ S`, `- S` (`S` a variable or result) | error | error | error | error | error |
 | `* same label` | error | error | error | error | error |
 | `== != < > <= >=` same label | allowed | allowed | allowed | allowed | allowed |
+| comparison with a literal | allowed | allowed | allowed | allowed | allowed |
 | comparison with a different label | `GLT-E0802` | `GLT-E0802` | `GLT-E0802` | `GLT-E0802` | `GLT-E0802` |
 
-`S ± label` and `label × label` (except `* pct`) are `GLT-E0801`.
+`S ± label` and `label × label` (except `* pct`) are `GLT-E0801`. A *literal* (or an unlabeled numeric `input`) is not an `S` here: in `+`, `-` and comparisons it takes the label of the other operand (decisions 1.72, 1.74; the exact rule is in §1.3). A sum of prices is a *price sum* whose only valid use is division by its weight, which gives `px` (decision 1.73, §1.2). For the fixed types: a literal next to `price` is a `dist`, next to `qty` a `qty`; `money ± literal` stays `GLT-E0803`.
 
 ### 2.2 Adding and stripping labels
 

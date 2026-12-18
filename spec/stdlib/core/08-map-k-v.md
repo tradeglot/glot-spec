@@ -47,7 +47,15 @@ fn map.set_all(m: map<K, V>, from: map<K, V>) -> void
 var last = map<string, float>()
 last.set("XAUUSD", close)
 let prev = last.get_or("XAUUSD", close)
-for k, v in last { plot(v, k) }
+mut text = ""
+for k, v in last {
+    text = text + "{k}: {v}\n"
+}
+if bar_state.is_last {
+    label.new(bar_index, close, text)
+}
 ```
+
+`plot` cannot be called inside the loop: plot call sites must be static (`GLT-E0611`, decision 1.75); objects such as `label` and `table` can.
 
 ---

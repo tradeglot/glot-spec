@@ -26,8 +26,8 @@ New codes are **proposals**; the library-wide error registry (including these co
 | `GLT-E0315` | `trail` missing or has extra `dist`/`follow` | Choose one |
 | `GLT-E0316` | `trade.close` passes both `fraction` and `qty` | Choose one |
 | `GLT-E0401` (existing) | Exceeds step, memory, or `on_init` time limit | |
-| `GLT-E0501` (existing) | Forbidden I/O function (reading login, files, network) | |
-| `GLT-E0611` | `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` in a branch | Call at the top level |
+| `GLT-E0501` (existing) | Forbidden I/O (files, network, processes, environment and login, wall clock; full list in the registry, decision 1.76) | |
+| `GLT-E0611` | `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` in a branch or loop | Call at the top level |
 | `GLT-E0612` | `plot*` outside the chart-timeframe `on_bar` in an `expert` | |
 | `GLT-E0613` | Exceeds the count of `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` | |
 | `GLT-E0614` | `offset < 0` in `strategy`/`expert` | Use `offset >= 0` |

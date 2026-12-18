@@ -109,7 +109,7 @@ Glot infers the type from the default value (spec §8). The parameters `title`, 
 | `ta.crossover(a, b)`, `ta.crossunder(a, b)`, `ta.cross(a, b)` | `a crosses_over b`, `a crosses_under b`, `a crosses b` | True when `a[1] <= b[1] and a > b` | `native` |
 | `runtime.error(msg)` | `log.error(msg)`; in `strategy`/`expert` also `risk.halt(msg)` to block new orders | Pine stops with a run-time error | `compat` |
 | `log.info`, `log.warning`, `log.error` (v6) | `log.info`, `log.warn`, `log.error` | No effect on results (`ml-and-testing.md` §6.1) | `native` |
-| Arithmetic operators `+ - * / %` | Same | `px + px`, `px * px` is error `GLT-E0801`; Pine allows it | `native` |
+| Arithmetic operators `+ - * / %` | Same | `px * px` and a sum of prices not divided back (`high + low`) are error `GLT-E0801`; Pine allows them. Price averages (`(high + low) / 2`) and plain-number offsets (`close + 1`) are valid (decisions 1.72, 1.73) | `native` |
 | `bar_index` | `bar_index` | Same | `native` |
 | `last_bar_index`, `last_bar_time` | `last_bar_index` (built in, anti-look-ahead rule in `data-and-trading.md` §1.3); `last_bar_time` does not exist, use `time` on the bar where `bar_state.is_last` | Causes look-ahead (knowing the last bar), so Glot does not allow it in `strategy`; in `indicator` it can be provided | `compat` |
 
@@ -242,7 +242,7 @@ Every function keeps its name and parameter order; for details, formulas, and `[
 | Pine | Glot | Semantic difference | Use |
 | --- | --- | --- | --- |
 | `math.abs`, `max`, `min`, `round`, `floor`, `ceil`, `sqrt`, `pow`, `exp`, `log`, `log10`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sign`, `todegrees`, `toradians` | Same names in `math` | Pinned software libm, deterministic (§12) | `native` |
-| `math.sum(src, len)`, `math.avg(a, b, ...)` | `ta.sum(src, len)`; `math.avg(array.from(a, b, ...))` | Pine's `math.sum` is a window function, so it belongs in `ta` (`ta.md` Appendix B); `px` cannot be summed (`GLT-E0801`) | `native` |
+| `math.sum(src, len)`, `math.avg(a, b, ...)` | `ta.sum(src, len)`; `math.avg(a, b, ...)` | Pine's `math.sum` is a window function, so it belongs in `ta` (`ta.md` Appendix B); `px` cannot be summed (`GLT-E0801`), but `math.avg` of prices is `px` (decision 1.73) | `native` |
 | `math.round(x, precision)` | `math.round(x, digits)` | Rounds half away from zero (decision 1.24); `round(x, digits)` uses the exact binary value and may differ from Pine on near-half cases (verify in conformance, decision 2.30) | `native` |
 | `math.round_to_mintick(x)` | Not needed: order prices are `price` (§4.4) | For display prices use `price(x)` | `native` |
 | `math.random(min, max, seed)` | `math.random_int(seed, lo, hi)`, or `lo + (hi - lo) * math.random(seed)` for `float` | Different sequence from Pine for the same seed; the report warns if the strategy depends on it | `compat` |

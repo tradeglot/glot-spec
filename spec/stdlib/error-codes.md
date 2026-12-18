@@ -11,6 +11,8 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
 | `GLT-E0001` | Syntax error: the source does not match the grammar; the message names the expected token and the position | spec §14, `grammar.ebnf` | Fix the source at the reported line and column |
+| `GLT-E0002` | Unknown name: a name not declared in scope and not in the standard library, an unknown module member (`ta.emaa`), or an unknown named argument. The message gives the nearest known name in scope: smallest edit distance (insert, delete, replace, swap of two neighbors), at most 2, ties in alphabetical order; no suggestion when nothing is that close. Reserved I/O names report `GLT-E0501` instead (decision 1.77) | spec §14 | Use the suggested name, or declare the name before use |
+| `GLT-E0003` | Type mismatch: a value's type is not the one its place requires (argument, assignment, return value, `if` or `while` condition, operand, `match` arm). The message names the expected and the found type. A mismatch only in the unit label keeps `GLT-E0801`, `GLT-E0802` or `GLT-E0803` (decision 1.77) | spec §14 | Convert explicitly (`float(x)`, `int(x)`, `str.to_string(x)`, `price(x)`) or pass a value of the expected type |
 
 ## E01xx: Compile errors: look-ahead protection
 
@@ -63,13 +65,13 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-E0501` | Call to a forbidden I/O function (reading the logged-in account, files, network; model path outside the package) | spec §14; `data-and-trading.md` §6.2, A.1; `ml-and-testing.md` §1.2 | Remove it, or use `data.*`; put the model in the `.glotpkg` package |
+| `GLT-E0501` | Forbidden I/O (decision 1.76). It covers: (1) files: reading, writing or listing the file system; (2) network: sockets, HTTP, web requests, mail and push sends other than `alert`; (3) processes: starting a process, a shell or a native library (DLL import); (4) environment: environment variables, terminal or machine information, and the logged-in account's identity (login, name, server, company; `data-and-trading.md` §6.2); (5) wall clock: local or system time, tick counters, sleeping (`time` and `timenow` come from the VM and are allowed); (6) `ml.load` with a path outside the package (absolute, `..`, URL). The namespaces `file`, `fs`, `net`, `http`, `socket`, `os`, `process`, `env`, `clock`, `system` are reserved and report this code; so do the matching Pine and MQL5 functions in converted code | spec §12, §14; `data-and-trading.md` §6.2, A.1; `ml-and-testing.md` §1.2 | Remove it, or use `data.*`, `time`, `timenow`, `on_timer`, `alert`; put the model in the `.glotpkg` package |
 
 ## E06xx: Compile errors: drawing
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-E0611` | `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` called in a branch or loop | `data-and-trading.md` §11.1, A.1 | Call at the top level, once per bar |
+| `GLT-E0611` | `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` called in a branch or loop; call sites must be static (decision 1.75) | `data-and-trading.md` §11.1, A.1; `core.md` §8 | Call at the top level, once per bar; draw a variable number of values with `label` or `table` |
 | `GLT-E0612` | `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` in an `expert` but outside `on_bar` of the chart timeframe | `data-and-trading.md` §11.1, A.1 | Place it in `on_bar(tf)` where `tf` equals the chart timeframe |
 | `GLT-E0613` | Exceeded the allowed count of `plot*`, `hline`, `fill`, `bgcolor`, `barcolor` | `data-and-trading.md` §11.2, §11.7, A.1 | Merge or remove some drawing calls |
 | `GLT-E0614` | `offset < 0` (drawing backward) in a `strategy` or `expert` | `data-and-trading.md` §11.8, A.1 | Use `offset >= 0`; backward drawing is allowed only in `indicator` |
@@ -88,8 +90,8 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-E0801` | Operation with the wrong units (for example `px + unitless number`, `px + px`, `px * px`) | spec §4.4, §14; `core.md` §1.2, §2.1 | Check the formula; use an explicit label escape (`.raw`, `as_px`) only if truly needed |
-| `GLT-E0802` | Comparison of two values with different units (or different currencies) | spec §4.4, §14; `core.md` §1.6, §2.1 | Same as `GLT-E0801` |
+| `GLT-E0801` | Operation with the wrong units (for example `px + unlabeled variable`, `px + px` not divided back by its weight, `px * px`); a literal next to a labeled value takes its label and is not an error (decisions 1.72, 1.73) | spec §4.4, §14; `core.md` §1.2, §2.1 | Check the formula; use an explicit label escape (`.raw`, `as_px`) only if truly needed |
+| `GLT-E0802` | Comparison of two values with different units (or different currencies), or of a labeled value with an unlabeled variable; a literal takes the other side's label (decision 1.74) | spec §4.4, §14; `core.md` §1.6, §2.1 | Same as `GLT-E0801` |
 | `GLT-E0803` | Adding `money` to `float` | spec §14; `core.md` §1.2 | `money(x, currency)` or `.to_float()` |
 
 ## E09xx: Errors: machine learning
