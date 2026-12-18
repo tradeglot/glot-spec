@@ -18,6 +18,16 @@ A model is trained outside Glot and packaged as a `.glotml` file (a compressed f
 
 The hash of the `.glotml` is recorded in the `.glotpkg` manifest. Run contract = source code + model (by hash) + compiler version.
 
+**Archive format (decision 1.119).** A `.glotml` is a ZIP archive (the .ZIP File Format Specification, `APPNOTE.TXT`), read through its central directory:
+
+- **Entries.** Only the five names in the table above, each at most once, at the top level, spelled exactly (case-sensitive ASCII). No folders, no directory entries, no other files. `model.onnx`, `meta.json` and `SHA256SUMS` must be present; `scaler.json` and `report.json` are optional in the package (`report.json` is required to list the model on the marketplace, §1.3). Entry order, timestamps, comments and file-mode bits are ignored by readers; every entry is read as a regular file.
+- **Compression.** Each entry is stored (method 0) or deflated (method 8). No other method, no encryption, no ZIP64 records, no split or spanned archives.
+- **Integrity.** Each entry's inflated length must equal the uncompressed size in its central directory record, and its CRC-32 must match; a reader checks the declared size against the caps below **before** inflating and stops inflating at the cap.
+- **Size caps** (1 MB = 1,048,576 bytes). `model.onnx` at most 50 MB uncompressed (`GLT-E0903`); `meta.json`, `scaler.json` and `report.json` at most 1 MB each; `SHA256SUMS` at most 4 KB; the `.glotml` file itself at most 54 MB (`GLT-E0903`, checked before it is opened).
+- **`SHA256SUMS`.** UTF-8 text without a byte-order mark: one line per other entry present in the archive, sorted by name in byte order, each line 64 lowercase hex digits, two spaces, the entry name and `LF`. Every other entry is listed exactly once and nothing else is listed.
+- **Errors.** An entry whose bytes do not match its `SHA256SUMS` line is `GLT-E0902`. Anything else above (not a ZIP archive, a missing required entry, an extra or duplicate entry, a path with `/`, `\` or `..`, another compression method, a size or CRC-32 mismatch, an entry over its cap other than `model.onnx`, a malformed `SHA256SUMS`) is `GLT-E0907`.
+- **Writers** (the SDK, §1.4) write the entries in the order of the table, deflated, with the timestamp 1980-01-01 00:00 and no comments, so that the same files give the same archive bytes and the same hash.
+
 ### 1.2 Loading a model
 
 ```
@@ -37,10 +47,11 @@ let backup = ml.load("gold_breakout_v2.glotml")   // allowed: program level
 | --- | --- | --- |
 | `path` is inside the `.glotpkg` (no absolute path, no `..`, no URL) | Compile | `GLT-E0501` |
 | `ml.load` is the initializer of a program-level `const` or `let` | Compile | `GLT-E0908` |
-| `model.onnx` hash matches `SHA256SUMS` and the manifest | Compile and every load | `GLT-E0902` |
-| `model.onnx` decodes as an ONNX model; `meta.json` and `scaler.json` (when present) are valid UTF-8 JSON that match their schema; `scaler.json` `names` has as many entries as the model's feature count | Compile and every load | `GLT-E0907` |
+| The archive follows the format above (decision 1.119); `meta.json` and `SHA256SUMS` are present (decision 1.120) | Compile and every load | `GLT-E0907` |
+| Every file listed in `SHA256SUMS` matches its hash; `model.onnx` matches the manifest | Compile and every load | `GLT-E0902` |
+| `model.onnx` decodes as an ONNX model; `meta.json`, `scaler.json` and `report.json` (when present) are valid UTF-8 JSON that match their schema; `scaler.json` `names` has as many entries as the model's feature count | Compile and every load | `GLT-E0907` |
 | Every operator is on the allowed list (spec §10) | Compile (packaging) | `GLT-E0901` |
-| File size ≤ 50 MB | Compile | `GLT-E0903` |
+| `model.onnx` ≤ 50 MB uncompressed; the `.glotml` file ≤ 54 MB | Compile | `GLT-E0903` |
 | Float tensors are `float32` or `float64`; `int32`/`int64` tensors only as shapes, axes and indices (§1.7) and as the label output of `TreeEnsembleClassifier` | Compile | `GLT-E0901` |
 | No random operators (`RandomNormal`, `RandomUniform`, `RandomNormalLike`, `RandomUniformLike`, `Multinomial`, `Bernoulli`, `Dropout` in training mode) | Compile | `GLT-E0901` |
 | Fits in the program package's memory (spec §13) | Load | `GLT-E0401` |
@@ -118,7 +129,22 @@ struct ValidationReport {
 }
 ```
 
-`metadata` is readable at run time and does not change per bar. The marketplace shows `validation` on the product page; a product missing `oos_range` or with `leakage_check = false` cannot be listed (consistent with spec §18).
+`metadata` is readable at run time and does not change per bar. `validation` is read from `report.json`; without it every field is empty. The marketplace shows `validation` on the product page; a product missing `oos_range` or with `leakage_check = false` cannot be listed (consistent with spec §18).
+
+**Marketplace check for a model (decision 1.121).** Publishing a product that loads a model runs the checks of §1.2 on every model it loads, then the listing checks below. Every error blocks the listing; warnings are shown on the product page.
+
+| Finding | Code |
+| --- | --- |
+| The package or one of its files is unreadable or invalid (archive format, missing `meta.json` or `SHA256SUMS`, bad JSON) | `GLT-E0907` |
+| A file does not match its hash | `GLT-E0902` |
+| An operator or data type outside the allowed list (spec §10) | `GLT-E0901` |
+| `model.onnx` over 50 MB, or the `.glotml` over 54 MB | `GLT-E0903` |
+| No usable validation report: a bare `.onnx`, a `.glotml` without `report.json`, or a `report.json` with an empty `train_range` or `oos_range`, `samples_oos = 0` or `leakage_check = false` | `GLT-E1015` |
+| `oos_range` overlaps or precedes `train_range` | `GLT-E0906` |
+| The code's features do not match the training list | `GLT-W0902` |
+| One `predict` call costs more than 25% of the step limit of the minimum resource level shown on the listing | `GLT-W0903` |
+
+All findings are reported together, in the order of the table, not only the first one.
 
 ### 1.4 Training workflow (export/import interface only)
 

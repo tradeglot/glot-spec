@@ -138,7 +138,7 @@ trade.buy(size = risk_pct(1%), sl = dist.atr(14, 1.5), reason = "pullback_long")
 
 - Direction is inferred: for a buy, SL is below the entry price and TP above; for a sell, the opposite. Distances are always positive. An absolute level on the wrong side (buy SL above the entry price): `GLT-R2106`.
 - A distance smaller than the symbol's `stops_level`: `GLT-R2105` (it is not widened automatically).
-- **Reference prices for `stops_level` and `freeze_level`** (as MT5; decision 1.100). The SL and TP of a buy position are measured from `bid`, those of a sell position from `ask` (the price each one closes at). A pending order's own price is measured from the price that triggers it (4.17): `ask` for buy `limit` and buy `stop`, `bid` for sell `limit` and sell `stop`; a `stop_limit` measures `trigger` the same way before it triggers and `price` after. The SL and TP attached to a pending order are measured from that order's `price`. A level passes `stops_level` when its distance is at or above it. A level whose distance is at or below `freeze_level` is frozen and cannot be modified or cancelled (4.13).
+- **Reference prices for `stops_level` and `freeze_level`** (as MT5; decision 1.100). The SL and TP of a buy position are measured from `bid`, those of a sell position from `ask` (the price each one closes at). A pending order's own price is measured from the price that triggers it (4.17): `ask` for buy `limit` and buy `stop`, `bid` for sell `limit` and sell `stop`; a `stop_limit` measures `trigger` the same way before it triggers and `price` after. The SL and TP attached to a pending order are measured from that order's `price`. A level passes `stops_level` when its distance is at or above it. A level whose distance is at or below `freeze_level` is frozen and cannot be modified or cancelled (4.13, 4.15); a `freeze_level` of 0 freezes nothing (decision 1.126).
 - `tp` of kind `dist.r(n)` (or shorthand `r(n)`) needs an `sl` in the same order; without `sl`: `GLT-E0313`.
 - Market order: distance-based SL/TP are **recomputed from the fill price** and then sent to the broker (in the same order if the broker allows, or in a modify order right after the fill when the broker does not allow attaching). The time between those two steps is the risk window; the runtime records it and `risk.max_slippage` applies.
 
@@ -216,9 +216,10 @@ trade.buy(size = risk_pct(1%), sl = dist.atr(14, 1.5), tp = r(3),
 | --- | --- |
 | `gtc` | Valid until cancelled (default) |
 | `day` | Expires when the exchange closes the trading session (per `symbol_info().session`), or at the end of the UTC day for 24/7 symbols |
-| `30m`, `4h`, `2d` (type `duration`) | Expires after that duration from the time of placement, by the VM's `time` |
+| `30m`, `4h`, `2d` (type `duration`) | Expires after that duration from the moment of placement (below) |
 | `until(t)` | Expires at moment `t` (`time`) |
 
+- **Moment of placement** (decision 1.125). `day` and a `duration` are counted from the moment the `trade.*` call runs: `timenow` of that run (a bar run in history: the bar's `time_close`; `on_tick`: the tick's `time`; `on_timer`: the timer's moment; `on_bar(tf)`: see §9.2), not from the bar or path point where the order becomes active (4.17). The expiry moment is fixed then and stored in `Order.expiry`; a `trade.modify` with a new `day` or `duration` counts from the moment the modify call runs. An expiry moment at or before the moment of placement is `GLT-R2109`.
 - Meaningful only for pending orders. A `market` order carrying an `expiry` other than `gtc`: warning `GLT-W0311`, the value is ignored.
 - Expiring before a fill: an `expired` event, and if it is the next bar (strategy), `orders` no longer contains the order.
 - `expiry` in the past: `GLT-R2109`.
@@ -382,6 +383,7 @@ fn trade.cancel_all(symbol: symbol? = na, side: Side? = na, tag: string? = na, r
 - Cancels only **unfilled pending orders** (or the unfilled part). To cancel an opened position: use `trade.close`.
 - Order already fully filled: `GLT-R2003`.
 - Cancelling an order always passes the risk gate.
+- **Inside the freeze level** (decision 1.126). A cancel is a broker check, not a risk check: a pending order whose own price (`trigger` for a `stop_limit` that has not triggered) is at or within `freeze_level` of its reference price (4.4) cannot be cancelled. The cancel is rejected with `GLT-R2105`, the order stays and can still fill; the program may try again on a later run. The distance is measured, like a modify's, from the prices current when the call runs (in a bar run, the bar's close and the matching `ask`). `freeze_level = 0` freezes nothing. `trade.cancel_all` checks each order alone: the frozen ones are rejected, the others are cancelled, and the result has `ok = false` with the number rejected in `detail`. In backtests and paper trading, cancels made by the runtime itself (expiry, OCO, the attached orders of a closed position) are not checked against `freeze_level`; live, the broker's answer decides.
 
 ### 4.16 Which TGS-13 message each order produces
 

@@ -419,7 +419,7 @@ if p > 0.62 and trend == Trend.up {
 
   The structural group covers what common exporters (PyTorch, scikit-learn through skl2onnx) emit around the layers (decision 1.86).
 - Random operators (RandomNormal, RandomUniform, RandomNormalLike, RandomUniformLike, Multinomial, Bernoulli, Dropout in training mode) and operators outside the list are forbidden: error `GLT-E0901` at packaging.
-- Models are at most 50 MB. Float data is `float32` or `float64`; `int32` and `int64` tensors are allowed only as shapes, axes and indices (Reshape shape, Gather indices, Slice starts, ends, axes and steps, Squeeze and Unsqueeze axes, the output of Shape) and as the label output of TreeEnsembleClassifier (decisions 1.85, 1.87). Inference cost counts toward the step limit.
+- Models are at most 50 MB (`model.onnx` uncompressed; the `.glotml` archive format and its caps: `stdlib/ml-and-testing.md` §1.1, decision 1.119). Float data is `float32` or `float64`; `int32` and `int64` tensors are allowed only as shapes, axes and indices (Reshape shape, Gather indices, Slice starts, ends, axes and steps, Squeeze and Unsqueeze axes, the output of Shape) and as the label output of TreeEnsembleClassifier (decisions 1.85, 1.87). Inference cost counts toward the step limit.
 - No network calls, no LLM calls.
 - Training is done outside Glot (Python SDK, GPU cloud); the model is then packaged together with a validation report.
 
@@ -480,6 +480,8 @@ A hosted service runs programs at one of three resource levels. Level names, pri
 
 Running on the user's machine (desktop, browser): level 3 limits apply, because a local run uses no server capacity (decision 1.53).
 
+**Which level a run uses (decision 1.122).** The level is a run option, never part of the program's code. Over the [Glot Engine Protocol](https://github.com/tradeglot/glot-engine-protocol) every method that compiles or runs code (`compile/check`, `compile/build`, `test/run`, `backtest/*`, `profile/run`, `replay/open`) takes an optional integer `resourceLevel`, `1`, `2` or `3`; the project's `glot.toml` may set `resource_level` in `[backtest]`. The parameter wins over `glot.toml`; with neither, the level is 3 (a local run, decision 1.53). A hosted service decides the highest level an account may use: a request for a higher level runs at that highest level, and a request for a lower one is honored, so a developer can check that a program fits level 1 or 2 before publishing it. Any other value is rejected before the run starts (`GLT-E0211` in `glot.toml`, invalid parameters over the Engine Protocol). The level changes only the limits of the table above, the threshold of `GLT-W0903` (decision 1.89) and the level named by `GLT-E0401` and `GLT-E0402`; it is not part of the run contract, and the same run at two levels gives the same results or stops with `GLT-E0401`.
+
 The maximum history applies to every series alike: program-level series, function parameters and locals, the hidden series of `(expr)[n]`, and `history(x, max)` (`max` at most 50,000). A program whose deepest index or `history` cap is above the run's level does not start (`GLT-E0401` before the first bar); there is no smaller limit inside functions (decision 1.115).
 
 **Limits only decide whether a program can run; they never change results.** The same code package, if it runs at two levels, gives identical results. The compiler estimates cost at compile time and emits a cost record (95th-percentile steps per bar, peak memory, and the minimum level that can run the program); a published program's listing shows the minimum level plus the two numbers. There is no new syntax in the language: cost is a build artifact, not source code (decision 1.2).
@@ -509,7 +511,7 @@ Exceeding a limit: the run stops and error `GLT-E0401` is logged with the most e
 | `GLT-E0802` | Comparison of two values with different units | Same as above |
 | `GLT-E0803` | Adding `money` and `float` | `money(x, currency)` or `.to_float()` |
 | `GLT-E0901` | ONNX operator or data type outside the allowed list (including random operators, and integer tensors outside shapes, axes and indices) | Re-export the model with only allowed operators and types |
-| `GLT-E0907` | Model package content unreadable or invalid: `model.onnx` does not decode, or `meta.json` / `scaler.json` is not valid JSON or does not match its schema (decision 1.90) | Repackage the model with the SDK |
+| `GLT-E0907` | Model package content unreadable or invalid: the `.glotml` archive does not follow its format, `meta.json` or `SHA256SUMS` is missing, `model.onnx` does not decode, or `meta.json` / `scaler.json` / `report.json` is not valid JSON or does not match its schema (decisions 1.90, 1.119, 1.120) | Repackage the model with the SDK |
 | `GLT-E0908` | `ml.load` or `ml.scaler.load` outside the initializer of a program-level `const` or `let` (decision 1.92) | Load the model once at program level: `const model = ml.load("...")` |
 | `GLT-E1001` | Marketplace product is missing `test` blocks | Add at least 3 tests (§16) |
 | `GLT-W1101` | Portability score below 80 | See the portability score report (§19) |

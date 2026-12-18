@@ -80,7 +80,7 @@ New codes are **proposals**; the library-wide error registry (including these co
 | `GLT-R2101` | `QTY_BELOW_MIN` | Volume after rounding is below `min_qty` |
 | `GLT-R2102` | `QTY_ABOVE_MAX` | Exceeds `max_qty` or `max_qty_total` |
 | `GLT-R2104` | `SL_NA` | `risk_pct` but `sl` is `na` |
-| `GLT-R2105` | `STOPS_LEVEL` | SL/TP/price too close to the price (below `stops_level`) or inside `freeze_level` |
+| `GLT-R2105` | `STOPS_LEVEL` | SL/TP/price too close to the price (below `stops_level`), or a modify or cancel inside `freeze_level` (4.15) |
 | `GLT-R2106` | `PRICE_SIDE` | Price on the wrong side of the market, or SL/TP on the wrong side |
 | `GLT-R2107` | `NOT_TRADABLE` | Symbol `disabled`, `close_only`, or the exchange is closed |
 | `GLT-R2108` | `REDUCE_ONLY_NO_POSITION` | `reduce_only` with no position to reduce |

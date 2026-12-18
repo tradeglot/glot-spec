@@ -35,8 +35,8 @@ fn math.clamp(x: T, lo: T, hi: T) -> T       where T: Ord
 ```
 fn math.round(x: T, digits: int = 0) -> T    where T: float<U>
    [na: na → na; digits outside [-15, 15] → GLT-E0211] [reference: Pine v6 math.round · MQL5 MathRound]
-fn math.round_to_step(x: T, step: S) -> T    where T: float<U>, S: float<dist> if T is px, otherwise S has the same label as T
-   [na: na → na; step ≤ 0 → GLT-E0211] [reference: Pine v6 math.round_to_mintick · MQL5 NormalizeDouble + _Point]
+fn math.round_to_step(x: T, step: S, mode = nearest) -> T    where T: float<U>, S: float<dist> if T is px, otherwise S has the same label as T
+   [na: na → na; step ≤ 0 or mode = toward_safety → GLT-E0211] [reference: Pine v6 math.round_to_mintick · MQL5 NormalizeDouble + _Point]
 fn math.floor(x: T) -> T                     where T: float<U>
    [reference: Pine v6 math.floor · MQL5 MathFloor]
 fn math.ceil(x: T) -> T                      where T: float<U>
@@ -47,7 +47,8 @@ fn math.trunc(x: T) -> T                     where T: float<U>
 
 - `round(x)` and `round(x, digits)`: **nearest, exact halves go away from 0** (`round(2.5) = 3`, `round(-2.5) = -3`). Computed exactly: take the exact binary value of `x`, multiply by 10^digits with rational numbers, round, divide back, then convert to the nearest `float`. Therefore `round(1.005, 2)` gives `1.0` (the true binary value of `1.005` is 1.00499999999999989...), unlike multiplying and dividing in `float`. This may differ from Pine on near-half cases; those cases are listed in conformance (decision 1.24).
 - A negative `digits` rounds to tens, hundreds: `round(1234.0, -2) = 1200.0`.
-- `round_to_step(x, step)`: the nearest multiple of `step` (exact halves away from 0), computed exactly with rational numbers. Returns a labeled `float` so it works with any grid; for a real `price` use `price(x)` (§2.5).
+- `round_to_step(x, step, mode)`: a multiple of `step`, computed exactly (decision 1.127). `step` is read as the decimal number it stands for: the shortest decimal that converts back to the same `float` (so `0.01` is exactly 1/100, as a catalog's `qty_step` or `tick_size` is written); `x` is read as its exact binary value, as in `round` and `price(...)` (§2.4). The quotient `x / step` is computed exactly as a rational number and rounded to a whole number `n` by `mode`: `nearest` (default; exact halves away from 0), `up` (toward +∞) or `down` (toward −∞); `toward_safety` needs a side and is only for `price(...)`. The result is the exact decimal `n × step` converted to the nearest `float` (ties to even), so printing it with the step's decimal places shows exactly `n × step`. Returns a labeled `float` so it works with any grid; for a real `price` or `qty` use `price(x)` or `qty(x)` (§2.5, §2.7), which round the same way.
+- Because `x` is read exactly, a value just below a multiple stays below it: `round_to_step(0.285, 0.01) = 0.28` (the `float` nearest 0.285 is 0.28499999999999998...), and `round_to_step(0.7, 0.1, mode = down) = 0.6` (0.69999999999999996...). To floor a computed value that may sit a rounding error below a multiple, add a small tolerance yourself: `round_to_step(x + step * 1e-9, step, mode = down)`.
 - `floor`, `ceil`, `trunc` return `float` (not `int`); for an `int` wrap with `int(...)`.
 
 ```glot

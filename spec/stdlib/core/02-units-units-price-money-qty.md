@@ -67,7 +67,7 @@ let wide2 = ratio.raw > pct(0.5).raw      // correct but a label escape; better 
 
 **One rounding rule everywhere: half away from zero** (decision 1.24). It applies to `price`, `money`, `round`, `:.2f` formatting, and `account.convert`. `qty` rounds `down` by default.
 
-There are four standard rounding modes, shared by `price(...)`, `qty(...)` and `round_to_step`:
+There are four standard rounding modes, shared by `price(...)`, `qty(...)` and `math.round_to_step` (which takes every mode but `toward_safety`, decision 1.127):
 
 | Mode | Rule |
 | --- | --- |

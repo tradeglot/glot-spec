@@ -15,7 +15,7 @@ Part of [core.md](../core.md) (index, conventions and contents).
 **There is no `now()` and no system time** (spec §12): a program must give the same result when run again (backtest, replay, disputes). Time comes from data:
 
 - `time` (the open time of the current bar) and `time_close` (the close time of the bar) are built-in series.
-- `timenow: time` is the time of the latest event the VM has processed: in history it is the close time of the bar being computed; in real time it is the time of the tick or bar. This value is recorded in the replay log, so replay gives the same result (decision 1.29).
+- `timenow: time` is the time of the latest event the VM has processed: in history it is the close time of the bar being computed; in real time it is the time of the tick or bar. This value is recorded in the replay log, so replay gives the same result (decision 1.29). Inside a higher-timeframe `on_bar(tf)`, `time` and `time_close` belong to the `tf` bar and `timenow` is the moment the block runs (`data-and-trading.md` §9.2, decision 1.128).
 - In an `expert`, `on_tick(t)` has `t.time`; `on_timer` has the timer's time.
 
 ```
