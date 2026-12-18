@@ -90,41 +90,41 @@ Source column: the file and section where the item is specified (paths relative 
 
 ## Group 2: numeric behaviour to verify
 
-All items: **default as written in the stdlib; must be verified numerically in the reference implementation's conformance suite before 1.0.** Status for every row: verify.
+All items: **default as written in the stdlib; must be verified numerically in the reference implementation's conformance suite before 1.0.** Status is verify unless the row says otherwise; a decided row names the conformance case in [TradeGlot Standards](https://github.com/tradeglot/tgs) (TGS-1) that pins it.
 
-| ID | Item | Source |
-| --- | --- | --- |
-| 2.1 | MT5 `iADX` smoothing and seed bar; how close `iADXWilder` is to `style = pine`. | `stdlib/ta.md` |
-| 2.2 | `ta.alma` `floor` default in Pine v6 (Glot: `floor_m = true`). | `stdlib/ta.md` |
-| 2.3 | `ta.pivothigh` / `pivotlow` ties (Glot: left strict, right non-strict). | `stdlib/ta.md` |
-| 2.4 | MT5 `iFractals` equal-high patterns. | `stdlib/ta.md` |
-| 2.5 | Ichimoku displacement: MT5 26 vs TradingView 25. | `stdlib/ta.md` |
-| 2.6 | MT5 Parabolic SAR initial trend, first bar, two-bar clamp. | `stdlib/ta.md` |
-| 2.7 | MT5 `iTriX` denominator and ×100 factor. | `stdlib/ta.md` |
-| 2.8 | MT5 KAMA/AMA and VIDYA seed values. | `stdlib/ta.md` |
-| 2.9 | Pine `ta.rising` / `ta.falling` definition; `ta.cross` on touch. | `stdlib/ta.md` |
-| 2.10 | `ta.highestbars` / `lowestbars` ties (Glot: most recent bar). | `stdlib/ta.md` |
-| 2.11 | `na` inside `ta.highest` / `lowest` windows (Glot: `na`). | `stdlib/ta.md` |
-| 2.12 | Zero denominators in CCI, Stochastic, WPR, MFI (Glot: `na`). | `stdlib/ta.md` |
-| 2.13 | `ta.iii` zero denominator (Glot: contribution 0). | `stdlib/ta.md` |
-| 2.14 | `ta.nvi` / `ta.pvi` start value in Pine. | `stdlib/ta.md` |
-| 2.15 | Pivot points: far levels of `traditional`, `classic`, `camarilla`; `woodie` PP. | `stdlib/ta.md` |
-| 2.16 | `ta.percentile_linear_interpolation` variant. | `stdlib/ta.md` |
-| 2.17 | `ta.percentrank` window and comparison. | `stdlib/ta.md` |
-| 2.18 | `ta.hma` rounding of `len/2` and `sqrt(len)`. | `stdlib/ta.md` |
-| 2.19 | `ta.stochrsi` vs TA-Lib `STOCHRSI` (compare `fast` only). | `stdlib/ta.md` |
-| 2.20 | MT5 `ta.gator` lower-histogram colour rule. | `stdlib/ta.md` |
-| 2.21 | `ta.frama` odd `len` (MT5 allows, Glot rejects) and flat windows. | `stdlib/ta.md` |
-| 2.22 | `ml.features.rank` vs Pine `ta.percentrank` (no direct cross-check). | `stdlib/ml-and-testing.md` |
-| 2.23 | Overnight swap conventions per venue (triple Wednesday, `SWAP_MODE`). | `stdlib/ml-and-testing.md`; `stdlib/compatibility.md` |
-| 2.24 | Python SDK names and ONNX exporter versions (`skl2onnx`, `onnxmltools`, `torch.onnx`). | `stdlib/ml-and-testing.md` |
-| 2.25 | MT4/MT5 `iATR` (simple average of TR) and `iMomentum` (ratio × 100) vs Pine. | `stdlib/compatibility.md` |
-| 2.26 | Warm-up of `iRSI`, `iStochastic`, `iStdDev`, `iEnvelopes`, DEMA/TEMA, `iMAOnArray`. | `stdlib/compatibility.md` |
-| 2.27 | Sign of `ma_shift` / `bands_shift` when reading values. | `stdlib/compatibility.md` |
-| 2.28 | Rare Pine parameters listed from memory (`input.enum`, `ta.dc`, `request.footprint`, some `strategy.*`, 9,000-trade limit of `closedtrades`, `ticker.modify`, `request.quandl`). | `stdlib/compatibility.md` |
-| 2.29 | `lookahead_on` handling inside `indicator` with the "look-ahead" label. | `stdlib/compatibility.md` |
-| 2.30 | Rows marked "verify" in the conversion tables: `pyramiding`, Pine `math.round`, v6 `strategy.exit` and margin, MQL4 `OrderProfit`, `DEAL_ENTRY`, `MarketInfo(MODE_LOW/HIGH)`, MQL4 `WebRequest`, Pine v4 `group`/`inline`. | `stdlib/compatibility.md` |
-| 2.31 | Exporter targets in Pine v6: current limits (request calls, plots, loop time, compile size), the Pine built-ins whose formula equals Glot's, and `map` iteration order (decision 1.69). | `stdlib/export.md` §1, §2 |
+| ID | Item | Source | Status |
+| --- | --- | --- | --- |
+| 2.1 | MT5 `iADX` smoothing and seed bar; how close `iADXWilder` is to `style = pine`. | `stdlib/ta.md` | verify |
+| 2.2 | `ta.alma` `floor` default in Pine v6 (Glot: `floor_m = true`). | `stdlib/ta.md` | verify |
+| 2.3 | `ta.pivothigh` / `pivotlow` ties (Glot: left strict, right non-strict). | `stdlib/ta.md` | verify: Glot rule pinned by [`tgs-01/ta-pivot-ties`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-pivot-ties); Pine side still to check. |
+| 2.4 | MT5 `iFractals` equal-high patterns. | `stdlib/ta.md` | verify |
+| 2.5 | Ichimoku displacement: MT5 26 vs TradingView 25. | `stdlib/ta.md` | verify |
+| 2.6 | MT5 Parabolic SAR initial trend, first bar, two-bar clamp. | `stdlib/ta.md` | verify |
+| 2.7 | MT5 `iTriX` denominator and ×100 factor. | `stdlib/ta.md` | verify |
+| 2.8 | MT5 KAMA/AMA and VIDYA seed values. | `stdlib/ta.md` | verify |
+| 2.9 | Pine `ta.rising` / `ta.falling` definition; `ta.cross` on touch. | `stdlib/ta.md` | verify |
+| 2.10 | `ta.highestbars` / `lowestbars` ties (Glot: most recent bar). | `stdlib/ta.md` | decided: nearest bar wins ties, result k ≥ 0; matches TA-Lib `MAXINDEX` / `MININDEX`. Pine's tie rule still to check (`compat.pine` flips the sign). Case [`tgs-01/ta-highestbars-ties`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-highestbars-ties). |
+| 2.11 | `na` inside `ta.highest` / `lowest` windows (Glot: `na`). | `stdlib/ta.md` | verify: Glot rule pinned by [`tgs-01/ta-highest-lowest-na`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-highest-lowest-na); Pine side still to check. |
+| 2.12 | Zero denominators in CCI, Stochastic, WPR, MFI (Glot: `na`). | `stdlib/ta.md` | decided: a zero denominator gives `na` in CCI, Stochastic, WPR, and in MFI when P = N = 0; MFI with N = 0 and P > 0 gives 100; Pine-style RSI on a flat window gives 100. TA-Lib returns 0 in these cases (50 for a flat RSI): a documented Glot choice. Case [`tgs-01/ta-zero-denominators`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-zero-denominators). |
+| 2.13 | `ta.iii` zero denominator (Glot: contribution 0). | `stdlib/ta.md` | decided: a bar with zero range or zero volume adds 0 to `ta.iii`. Case [`tgs-01/ta-iii-zero-range`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-iii-zero-range). |
+| 2.14 | `ta.nvi` / `ta.pvi` start value in Pine. | `stdlib/ta.md` | verify |
+| 2.15 | Pivot points: far levels of `traditional`, `classic`, `camarilla`; `woodie` PP. | `stdlib/ta.md` | verify |
+| 2.16 | `ta.percentile_linear_interpolation` variant. | `stdlib/ta.md` | decided: type 7 variant (both ends included, like NumPy `linear` and Excel `PERCENTILE.INC`). Pine check still optional. Case [`tgs-01/ta-percentile-linear`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-percentile-linear). |
+| 2.17 | `ta.percentrank` window and comparison. | `stdlib/ta.md` | verify: Glot rule pinned by [`tgs-01/ta-percentrank`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-percentrank); Pine side still to check. |
+| 2.18 | `ta.hma` rounding of `len/2` and `sqrt(len)`. | `stdlib/ta.md` | verify: Glot uses `round(sqrt(len))`; Hull's original and TradingView's script may use `floor`. Case [`tgs-01/ta-hma-rounding`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-hma-rounding) pins the current rule. |
+| 2.19 | `ta.stochrsi` vs TA-Lib `STOCHRSI` (compare `fast` only). | `stdlib/ta.md` | decided: with `k_smooth = 1`, `stochrsi.k` equals TA-Lib `STOCHRSI` `fastk`; with `k_smooth = n`, `k` equals TA-Lib `fastd` (`n`, SMA). Case [`tgs-01/ta-stochrsi-talib`](https://github.com/tradeglot/tgs/tree/main/conformance/tgs-01/ta-stochrsi-talib). |
+| 2.20 | MT5 `ta.gator` lower-histogram colour rule. | `stdlib/ta.md` | verify |
+| 2.21 | `ta.frama` odd `len` (MT5 allows, Glot rejects) and flat windows. | `stdlib/ta.md` | verify |
+| 2.22 | `ml.features.rank` vs Pine `ta.percentrank` (no direct cross-check). | `stdlib/ml-and-testing.md` | verify |
+| 2.23 | Overnight swap conventions per venue (triple Wednesday, `SWAP_MODE`). | `stdlib/ml-and-testing.md`; `stdlib/compatibility.md` | verify |
+| 2.24 | Python SDK names and ONNX exporter versions (`skl2onnx`, `onnxmltools`, `torch.onnx`). | `stdlib/ml-and-testing.md` | verify |
+| 2.25 | MT4/MT5 `iATR` (simple average of TR) and `iMomentum` (ratio × 100) vs Pine. | `stdlib/compatibility.md` | verify |
+| 2.26 | Warm-up of `iRSI`, `iStochastic`, `iStdDev`, `iEnvelopes`, DEMA/TEMA, `iMAOnArray`. | `stdlib/compatibility.md` | verify |
+| 2.27 | Sign of `ma_shift` / `bands_shift` when reading values. | `stdlib/compatibility.md` | verify |
+| 2.28 | Rare Pine parameters listed from memory (`input.enum`, `ta.dc`, `request.footprint`, some `strategy.*`, 9,000-trade limit of `closedtrades`, `ticker.modify`, `request.quandl`). | `stdlib/compatibility.md` | verify |
+| 2.29 | `lookahead_on` handling inside `indicator` with the "look-ahead" label. | `stdlib/compatibility.md` | verify |
+| 2.30 | Rows marked "verify" in the conversion tables: `pyramiding`, Pine `math.round`, v6 `strategy.exit` and margin, MQL4 `OrderProfit`, `DEAL_ENTRY`, `MarketInfo(MODE_LOW/HIGH)`, MQL4 `WebRequest`, Pine v4 `group`/`inline`. | `stdlib/compatibility.md` | verify |
+| 2.31 | Exporter targets in Pine v6: current limits (request calls, plots, loop time, compile size), the Pine built-ins whose formula equals Glot's, and `map` iteration order (decision 1.69). | `stdlib/export.md` §1, §2 | verify |
 
 ## Group 3: provisional numbers
 

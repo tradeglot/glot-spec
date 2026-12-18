@@ -232,7 +232,7 @@ kama_len = src_{len−1} + sc_len·(src_len − src_{len−1})                  
 kama_t   = kama_{t−1} + sc_t·(src_t − kama_{t−1})
 ```
 
-Notes: Kaufman Adaptive Moving Average. MQL5 calls it AMA, with default `ama_period = 9`; Glot uses 10 following Kaufman, and `compat.mql5` passes the user's exact parameters. Uncertain point: the MT5 seed bar (verify in conformance, decision 2.8; see `decisions.md`, group 2).
+Notes: Kaufman Adaptive Moving Average. MQL5 calls it AMA, with default `ama_period = 9`; Glot uses 10 following Kaufman, and `compat.mql5` passes the user's exact parameters. TA-Lib `KAMA` uses `er = 1` when the denominator is 0; Glot uses `er = 0`. Uncertain point: the MT5 seed bar (verify in conformance, decision 2.8; see `decisions.md`, group 2).
 
 ### ta.zlema
 

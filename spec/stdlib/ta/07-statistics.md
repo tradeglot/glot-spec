@@ -95,7 +95,7 @@ lo   = floor(pos);   frac = pos − lo
 value = x_[lo] + frac·( x_[min(lo+1, len−1)] − x_[lo] )
 ```
 
-Notes: Example `x = [15, 20, 35, 40, 50]`, `p = 40`: `pos = 1.6`, `value = 20 + 0.6·15 = 29`. The "linear interpolation between the two nearest ranks" method has several variants in statistics; Glot picks the variant that includes both ends (like `PERCENTILE.INC` and the NumPy default). Pine claims linear interpolation but the exact variant has not been verified by the author (verify in conformance, decision 2.16; see `decisions.md`, group 2). `p` outside [0, 100] is error `GLT-E0211`.
+Notes: Example `x = [15, 20, 35, 40, 50]`, `p = 40`: `pos = 1.6`, `value = 20 + 0.6·15 = 29`. The "linear interpolation between the two nearest ranks" method has several variants in statistics; Glot picks the variant that includes both ends (like `PERCENTILE.INC` and the NumPy default). The variant is decided (decision 2.16; see `decisions.md`, group 2); a check that Pine uses the same variant is optional. `p` outside [0, 100] is error `GLT-E0211`.
 
 ### ta.percentile_nearest_rank
 

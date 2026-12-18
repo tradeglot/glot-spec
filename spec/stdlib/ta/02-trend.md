@@ -58,7 +58,7 @@ sar_t is the result
 
 (`firstTrendBar` is reset to `false` at the start of each bar, except bar 1.)
 
-Notes: The formula above follows the Pine implementation. MT5 `iSAR` is also Wilder's SAR with `step = start = inc`, but it picks the initial trend and handles the first bars differently, so the two lines can differ until the first reversal and then coincide. The MT5 default parameters are `step = 0.02`, `maximum = 0.2`. Trend direction: `sar < close` is up (verify in conformance, decision 2.6; see `decisions.md`, group 2).
+Notes: The formula above follows the Pine implementation. MT5 `iSAR` is also Wilder's SAR with `step = start = inc`, but it picks the initial trend and handles the first bars differently, so the two lines can differ until the first reversal and then coincide. The MT5 default parameters are `step = 0.02`, `maximum = 0.2`. Trend direction: `sar < close` is up (verify in conformance, decision 2.6; see `decisions.md`, group 2). TA-Lib `SAR` picks the first trend from the directional movement of bar 1 (+DM against −DM), while Glot uses `close_1 > close_0`; the two can start in opposite directions and then coincide after the first reversal.
 
 ### ta.dmi
 
@@ -85,7 +85,7 @@ adx_t  = 100·ta.rma(dx, adx_len)_t
 
 `style = mt5`: every `ta.rma` above is replaced by `ta.ema(·, n, style = mt5)` (factor `2/(n+1)`); the rest stays the same.
 
-Notes: This is the largest difference between platforms. MT5 `iADX` smooths `+DM`, `−DM`, `TR` and DX with an EMA, so MT5's ADX reacts faster than Wilder's and the two series differ clearly, not only in warm-up. `iADXWilder` (MT5), Pine `ta.dmi` and TA-Lib use Wilder smoothing (`α = 1/n`); the differences among them are only in the seed bar (TA-Lib seeds with the sum, Pine with an SMA; the DI ratio does not change). The author has not checked the exact formula of `iADX` line by line against the MT5 source (verify in conformance, decision 2.1; see `decisions.md`, group 2). `di_len` and `adx_len` default to 14.
+Notes: This is the largest difference between platforms. MT5 `iADX` smooths `+DM`, `−DM`, `TR` and DX with an EMA, so MT5's ADX reacts faster than Wilder's and the two series differ clearly, not only in warm-up. `iADXWilder` (MT5), Pine `ta.dmi` and TA-Lib use Wilder smoothing (`α = 1/n`); the differences among them are only in the seed. TA-Lib seeds its running sums with the first `len − 1` values and then applies one Wilder step, Pine seeds with an SMA, so +DI and −DI differ on the early bars and converge. The author has not checked the exact formula of `iADX` line by line against the MT5 source (verify in conformance, decision 2.1; see `decisions.md`, group 2). `di_len` and `adx_len` default to 14.
 
 ### ta.adx
 
