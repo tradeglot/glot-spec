@@ -4,7 +4,7 @@ The Glot language is designed in the open. This repository is the source of trut
 
 ## Status first
 
-The specification is a **draft being settled for the Glot 1.0 release candidate**. A reference implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs); where it differs from this text, the difference is settled by a recorded decision. Syntax forms, function names and error codes may still change before Glot 1.0 is released. The grammar of 0.3 is frozen for 1.0: a grammar change needs a recorded language decision (below).
+The specification is at **release candidate 1 for Glot 1.0** (`1.0-rc1`). A reference implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs); where it differs from this text, the difference is settled by a recorded decision. Before Glot 1.0 is released, a change to a syntax form, function name or error code needs a recorded decision. The grammar of 0.3 is frozen for 1.0: a grammar change needs a recorded language decision (below).
 
 ## Ways to help
 
