@@ -36,7 +36,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-E0214` | Integer (`int`) division or remainder by 0 | `README.md` §3; `core.md` §1.5, §3.3 | Check the denominator, or use `math.safe_div` |
 | `GLT-E0215` | Key not found in `map` when read with `m[k]` | `README.md` §3; `core.md` §8 | Use `map.get`, `get_or` or `contains` first |
 | `GLT-E0216` | Matrix dimension mismatch (or row or column index out of range) | `README.md` §3; `core.md` §9 | Check `rows` and `cols` before the operation |
-| `GLT-E0217` | Size limit exceeded (array, `map`, `matrix` over 100,000 elements; string over 1,000,000 code points) | `README.md` §3; `core.md` §11 | Reduce the size, remove old elements, compute over a sliding window |
+| `GLT-E0217` | Size limit exceeded (array, `map`, `matrix` over 100,000 elements; string over 1,000,000 code points; `table.new` over 20 columns or 50 rows) | `README.md` §3; `core.md` §11 | Reduce the size, remove old elements, compute over a sliding window |
 | `GLT-E0218` | 64-bit integer overflow, or a `float` to `int` conversion outside the representable range | `README.md` §3; `core.md` §11 | Use `float`, reduce the magnitude, check the domain before computing |
 | `GLT-E0219` | Reference cycle between `class` instances (reported where detectable at compile time) | `core.md` §10.2 | Use `weak<T>` for the back-reference |
 | `GLT-E0221` | Canonical code `TG:...` is not in the catalog | `data-and-trading.md` §2.4, A.1 | Check the symbol name |
