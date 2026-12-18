@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Conventions and Table of Contents
+# Glot 0.3 Standard Library: Conventions and Table of Contents
 
 Status: complete draft for review · 2026-12-02 · Accompanies `../glot-spec-0.3.md` and `../grammar.ebnf`.
 

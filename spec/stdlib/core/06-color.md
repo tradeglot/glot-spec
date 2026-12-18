@@ -1,4 +1,4 @@
-# Glot 0.2 Core Library: Types, Operators and Utilities: 6. `color`
+# Glot 0.3 Core Library: Types, Operators and Utilities: 6. `color`
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

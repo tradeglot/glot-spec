@@ -560,7 +560,7 @@ The compiler gives each `strategy`/`expert` a score from 0 to 100:
 
 ## 20. Open items
 
-There is no open-items list in this file. Every decision on the 0.2 draft, with its status, is in the decision log: [stdlib/decisions.md](stdlib/decisions.md).
+There is no open-items list in this file. Every decision on the draft, with its status, is in the decision log: [stdlib/decisions.md](stdlib/decisions.md).
 
 ## 21. Changes in 0.3
 

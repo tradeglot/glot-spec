@@ -1,4 +1,4 @@
-# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.2: 4. MQL4 to Glot
+# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.3: 4. MQL4 to Glot
 
 Part of [compatibility.md](../compatibility.md) (index, conventions and contents).
 

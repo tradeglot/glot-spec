@@ -1,6 +1,6 @@
-# Glot 0.2 decision log
+# Glot 0.3 decision log
 
-Status: decided · 2026-12-02 · Replaces the former open-questions list. The project owner delegated every open item; the choices below are now normative for the 0.2 draft.
+Status: decided · 2026-12-02 · Replaces the former open-questions list. The project owner delegated every open item; the choices below are now normative for the 0.3 draft (first decided for 0.2; meaning unchanged in 0.3).
 
 **Status values**
 

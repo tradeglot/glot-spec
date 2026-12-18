@@ -1,4 +1,4 @@
-# Glot 0.2 standard library: machine learning, testing, replay, logging, backtest: 3. `ml.scaler`: frozen-parameter normalization
+# Glot 0.3 standard library: machine learning, testing, replay, logging, backtest: 3. `ml.scaler`: frozen-parameter normalization
 
 Part of [ml-and-testing.md](../ml-and-testing.md) (index, conventions and contents).
 

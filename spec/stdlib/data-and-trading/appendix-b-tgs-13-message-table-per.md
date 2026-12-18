@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Data, Trading, Risk, Events, Drawing: Appendix B: TGS-13 message table per order
+# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: Appendix B: TGS-13 message table per order
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 

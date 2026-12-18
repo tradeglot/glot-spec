@@ -1,4 +1,4 @@
-# Glot 0.2 Core Library: Types, Operators and Utilities: 11. Error codes used in this file
+# Glot 0.3 Core Library: Types, Operators and Utilities: 11. Error codes used in this file
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

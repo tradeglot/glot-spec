@@ -15695,7 +15695,7 @@
    {
     "section": "1.1 Program declaration",
     "source": "`//@version=5` or `//@version=6`",
-    "glot": "`glot 0.2` (first line)",
+    "glot": "`glot 0.3` (first line)",
     "note": "The Pine version is recorded in the report; it does not appear in Glot code",
     "use": "native"
    },

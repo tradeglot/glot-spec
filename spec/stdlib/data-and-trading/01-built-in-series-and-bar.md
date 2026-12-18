@@ -1,4 +1,4 @@
-# Glot 0.2 Standard Library: Data, Trading, Risk, Events, Drawing: 1. Built-in series and bar state
+# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 1. Built-in series and bar state
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 

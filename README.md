@@ -16,7 +16,7 @@
 
 <a id="status"></a>
 
-**Status: draft, in development. No implementation is available yet.** Every syntax form, function name and error code in this repository is a proposal and may change before Glot 1.0. Current draft: **0.3** (grammar frozen for 1.0; the standard library documents were written for 0.2 and apply to 0.3 unchanged).
+**Status: draft, in development.** An early implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/); it may differ from this draft. Every syntax form, function name and error code in this repository is a proposal and may change before Glot 1.0. Current draft: **0.3** (grammar frozen for 1.0; the standard library documents are part of the 0.3 draft).
 
 Glot is a programming language for trading indicators, strategies and automated trading programs, by [TradeGlot](https://tradeglot.com). It is designed to:
 

@@ -1,4 +1,4 @@
-# Glot 0.2 Core Library: Types, Operators and Utilities: 7. `array<T>`
+# Glot 0.3 Core Library: Types, Operators and Utilities: 7. `array<T>`
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

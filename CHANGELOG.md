@@ -2,8 +2,10 @@
 
 Drafts are tagged `X.Y-draft`. Every change between tags is visible in the commit history.
 
-## Unreleased
+## 0.4-draft (unreleased)
 
+- Status: an early implementation runs in Glot Studio (Beta) and may differ from this draft. The standard library documents are labeled as part of the 0.3 draft (titles only; no change in meaning); converted programs and examples declare `glot 0.3`.
+- `scripts/check_links.py` also checks `#anchor` links against the headings of the target file (GitHub slug rules) and explicit `<a id>` anchors; links inside code blocks are ignored.
 - Real-money safety §12.2: AI and MCP act on real money only within the level the user grants per account (read, draft, approve each order, signed mandate), checked by the application's agent order gateway and the risk gate outside the model; new `GLT-R3004` reason `OUTSIDE_MANDATE`. A Glot program's `trade.*` stays uncallable by AI. No change to the language.
 - Viewer theme colors `color.text` and `color.background` (decision 1.59): drawn in the viewer's theme, read as their dark-theme value by every color function; Pine `chart.fg_color` and `chart.bg_color` convert to them.
 - Standard library additions for Pine Script v6 parity (decisions 1.54–1.58): more `matrix` functions with fixed algorithms, including `matrix.eigen_sym` for symmetric matrices; `map.set_all`; `linefill` and `label.all()`-style object lists; `session.is_last_bar`, `session.is_premarket`, `session.is_postmarket`; percent, bar index and exit id fields on trade records and run-up and size fields in `trades.stats`; conversion table rows for these and for Pine names that stay out of scope on purpose.
