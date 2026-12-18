@@ -22,17 +22,27 @@ The hash of the `.glotml` is recorded in the `.glotpkg` manifest. Run contract =
 
 ```
 fn ml.load(path: string, allow_na: bool = true, scaler: bool = true) -> Model
-   [callable only at program level, outside every branch; declare it with const]
+   [callable only as the initializer of a program-level const or let (decision 1.92)]
+```
+
+**Where `ml.load` may be called (decision 1.92).** Only as the whole initializer of a program-level `const` (preferred) or program-level `let`: outside every function, method, lambda, event handler (`on_bar`, `on_tick`, `on_trade`, `on_timer`, `on_init`, ...), branch and loop. The model is resolved from the package at compile time, so a program-level `let` holds the same model on every bar. Any other call site, including `var`, `mut` and `varip` initializers, is compile error `GLT-E0908`. The same rule applies to `ml.scaler.load` (§3).
+
+```glot
+const model = ml.load("gold_breakout.glotml")    // allowed
+let backup = ml.load("gold_breakout_v2.glotml")   // allowed: program level
+// inside a fn, method, lambda, on_* handler, branch or loop: GLT-E0908; pass the Model as a parameter instead
 ```
 
 | Check | When | Error |
 | --- | --- | --- |
 | `path` is inside the `.glotpkg` (no absolute path, no `..`, no URL) | Compile | `GLT-E0501` |
+| `ml.load` is the initializer of a program-level `const` or `let` | Compile | `GLT-E0908` |
 | `model.onnx` hash matches `SHA256SUMS` and the manifest | Compile and every load | `GLT-E0902` |
+| `model.onnx` decodes as an ONNX model; `meta.json` and `scaler.json` (when present) are valid UTF-8 JSON that match their schema; `scaler.json` `names` has as many entries as the model's feature count | Compile and every load | `GLT-E0907` |
 | Every operator is on the allowed list (spec §10) | Compile (packaging) | `GLT-E0901` |
 | File size ≤ 50 MB | Compile | `GLT-E0903` |
-| Data type is `float32` or `float64` | Compile | `GLT-E0901` |
-| No random operators (`RandomNormal`, `RandomUniform`, `Dropout` in training mode) | Compile | `GLT-E0901` |
+| Float tensors are `float32` or `float64`; `int32`/`int64` tensors only as shapes, axes and indices (§1.7) and as the label output of `TreeEnsembleClassifier` | Compile | `GLT-E0901` |
+| No random operators (`RandomNormal`, `RandomUniform`, `RandomNormalLike`, `RandomUniformLike`, `Multinomial`, `Bernoulli`, `Dropout` in training mode) | Compile | `GLT-E0901` |
 | Fits in the program package's memory (spec §13) | Load | `GLT-E0401` |
 
 `path` is either a full `.glotml` package (as in the table above) or a bare `.onnx` file as in the example in spec §10 (no `meta.json`, `scaler.json`, or `report.json`: `Model.metadata` is empty and it cannot be listed on the marketplace). `ml.load` does not read disk at run time: the model is already in the package. This preserves the "no file reads or writes" rule of spec §12.
@@ -73,11 +83,15 @@ fn Model.predict_proba(x: array<float> | matrix<float>) -> array<float>
 
 Class order comes from `metadata.classes`.
 
+**Tree classifiers (decision 1.87).** `TreeEnsembleClassifier` has two outputs: the `int64` label and the probabilities. The label output is allowed and ignored: `predict` and `predict_proba` read only the probabilities. A binary tree classifier whose probability output has one column `p` (the class-1 probability) gives `predict = [p]` and `predict_proba = [1 - p, p]`; one with two columns gives both as they are, after the sum check. The same `[1 - p, p]` rule applies to any binary model with a single sigmoid output.
+
 ```
-Model.input_shape  -> array<int>     // e.g. [3] or [30, 8] (steps x features); batch dimension not counted
-Model.output_shape -> array<int>     // e.g. [1] or [3]
+Model.input_shape  -> array<int>     // e.g. [3] or [30, 8] (steps x features); batch axis not counted; dynamic sizes are -1
+Model.output_shape -> array<int>     // e.g. [1] or [3]; a leading batch axis of size 1 is dropped
 Model.metadata     -> ModelMeta
 ```
+
+**Batch axis (decision 1.91).** The batch axis is axis 0 of the model's first input. For a model whose first operator on that input is `LSTM` or `GRU` with the ONNX default `layout = 0` (`[steps, batch, features]`), the batch axis is axis 1; with `layout = 1` it is axis 0. `input_shape` lists the input's axes without the batch axis, in order, and shows a dynamic size (a symbolic or missing dimension) as `-1`; `predict` fills the batch axis itself (1 for an `array`, `R` for `predict_batch`). `output_shape` is the first output's shape with a leading batch axis of size 1 (or a dynamic one) dropped; for `TreeEnsembleClassifier` the first output read is the probability output. Shape checks against `input_shape` treat `-1` as any length of at least 1.
 
 ```
 struct ModelMeta {
@@ -139,8 +153,35 @@ Cost counts toward the package's step limit (spec §13) and appears in the perfo
 | 1-D `Conv` | `ceil(in_channels * out_channels * kernel_size * out_length / 16)` |
 | `LSTM`, `GRU` | `ceil(steps * 4 * hidden * (hidden + input) / 16)` (LSTM), factor 3 instead of 4 (GRU) |
 | `TreeEnsemble*` | `tree_count * max_depth` |
+| `Constant`, `Shape`, `Identity`, `Dropout` (inference), `Squeeze`, `Unsqueeze` (decision 1.86) | `0` (no element is computed; the shape subgraph is evaluated once) |
+| `Transpose`, `Cast` (decision 1.86) | `output_element_count` |
 | Everything else | `output_element_count` |
 
-The compiler estimates the total cost of one `predict` call from `input_shape` and records it in the report. A single call above 25% of the package step limit raises warning `GLT-W0903`. Exceeding the limit: `GLT-E0401`, naming the most expensive layer.
+The compiler estimates the total cost of one `predict` call from `input_shape` (a `-1` size counts as 1) and records it in the report. A single call above 25% of the step limit of the resource level the run uses raises warning `GLT-W0903` (decision 1.89): for a hosted run, the level that runs it (spec §13); for a local run (desktop, browser) and for `glot check` without a level, level 3 (decision 1.53). Exceeding the limit: `GLT-E0401`, naming the most expensive layer.
+
+### 1.7 Integer tensors and structural operators
+
+Glot computes in `float32` or `float64` only. Integer tensors (`int32`, `int64`) are allowed in an ONNX model only in its *shape subgraph* (decision 1.85): an integer tensor (an initializer, a `Constant`, the output of `Shape`, or a `Cast` to an integer type) is allowed when every path from it ends at one of these inputs:
+
+| Operator | Integer inputs |
+| --- | --- |
+| `Reshape` | `shape` |
+| `Gather` | `indices` |
+| `Slice` | `starts`, `ends`, `axes`, `steps` |
+| `Squeeze`, `Unsqueeze` | `axes` |
+
+Inside the shape subgraph, allowed operators (`Shape`, `Gather`, `Concat`, `Slice`, `Squeeze`, `Unsqueeze`, `Cast`, `Add`, `Sub`, `Mul`, `Div`, `Identity`) work on integers with ONNX semantics (`Div` truncates toward zero); the compiler evaluates the shape subgraph once from `input_shape` when it can. The `int64` label output of `TreeEnsembleClassifier` is also allowed (§1.3). An integer tensor anywhere else (an integer model input, an integer output other than that label, integer data flowing into `MatMul`, `Relu` and similar) is `GLT-E0901`.
+
+Structural operators (decision 1.86):
+
+| Operator | Rule |
+| --- | --- |
+| `Constant` | Same type rules as an initializer: float data `float32`/`float64`, integers only in the shape subgraph |
+| `Shape` | Output is `int64` and belongs to the shape subgraph |
+| `Transpose`, `Squeeze`, `Unsqueeze`, `Identity` | ONNX semantics |
+| `Cast` | Only between allowed types: `float32` and `float64` either way, `int32` and `int64` either way, and a float to an integer type only when the result is in the shape subgraph; any other `to` type (`float16`, `bool`, `string`, ...) is `GLT-E0901` |
+| `Dropout` | Allowed only in inference mode, and runs as `Identity` (the mask output, if used, is all `true`). Inference mode means no `training_mode` input, or a constant `false` one; any other `training_mode` is `GLT-E0901` |
+
+Random operators stay forbidden.
 
 ---

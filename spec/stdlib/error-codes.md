@@ -100,12 +100,14 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-E0901` | ONNX model uses an operator or data type outside the allowed list (including random operators, types other than `float32`/`float64`) | spec §10, §14; `ml-and-testing.md` §1.2 | Re-export the model using only allowed operators and types |
+| `GLT-E0901` | ONNX model uses an operator or data type outside the allowed list (including random operators, training-mode `Dropout`, float types other than `float32`/`float64`, a `Cast` to a type outside the list, and `int32`/`int64` tensors outside shapes, axes and indices; decisions 1.85, 1.86) | spec §10, §14; `ml-and-testing.md` §1.2, §1.7 | Re-export the model using only allowed operators and types |
 | `GLT-E0902` | `model.onnx` hash does not match `SHA256SUMS` or the manifest | `ml-and-testing.md` §1.2 | Repackage the model with the SDK; never edit files in the package by hand |
 | `GLT-E0903` | Model file larger than 50 MB | `ml-and-testing.md` §1.2 (limit in spec §10) | Shrink the model (fewer trees, fewer layers) and re-export |
-| `GLT-E0904` | Invalid input to `Model.predict`/`predict_proba`/`Scaler` at run time (wrong length, `na` when `allow_na = false`, `predict_proba` on a regression model) | `ml-and-testing.md` §1.3, §1.5, §3 | Provide all `F` features per `input_shape`; handle `na` before the call |
+| `GLT-E0904` | Invalid input to `Model.predict`/`predict_proba`/`Scaler` at run time (wrong length, `na` when `allow_na = false`, `predict_proba` on a regression model), or an `na` or non-finite `params` value in `ml.features.spec` | `ml-and-testing.md` §1.3, §1.5, §2.9, §3 | Provide all `F` features per `input_shape`; handle `na` before the call |
 | `GLT-E0905` | A series fed into `predict` depends on a not-yet-closed bar (future-data leakage) | `ml-and-testing.md` §2.10 | Use only closed bars or index `[1]` onward; use higher timeframes through `data.series(..., lookahead = off)` |
 | `GLT-E0906` | The model's `oos_range` overlaps or precedes `train_range` | `ml-and-testing.md` §2.10 | Retrain with the out-of-sample segment placed after the training segment |
+| `GLT-E0907` | Model package content unreadable or invalid: `model.onnx` does not decode as an ONNX model, or `meta.json` / `scaler.json` is not valid UTF-8 JSON, does not match its schema, or its feature count differs from the model's (decision 1.90). A hash mismatch stays `GLT-E0902` | `ml-and-testing.md` §1.2, §3 | Repackage the model with the SDK; never edit files in the package by hand |
+| `GLT-E0908` | `ml.load` or `ml.scaler.load` called anywhere other than as the initializer of a program-level `const` or `let` (inside a function, method, lambda, event handler, branch or loop, or as a `var`/`mut`/`varip` initializer; decision 1.92) | `ml-and-testing.md` §1.2, §3 | Load the model once at program level: `const model = ml.load("...")`, and pass the `Model` to functions |
 
 ## E10xx: Errors: marketplace publishing and tests
 
@@ -173,7 +175,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-W0805` | `dist.pips` used with crypto, stocks or a symbol with no `pip` in the catalog | `data-and-trading.md` §7.5, A.1 | Use `dist.price` or `dist.atr` |
 | `GLT-W0806` | `alert` carries an order string (code converted from Pine) | `data-and-trading.md` §10.4, A.1 | Use `trade.*` |
 | `GLT-W0902` | Features in the code do not match the training-time list (`feature_spec_hash` mismatch) | `ml-and-testing.md` §1.4 | Fix the feature order and formulas to match `feature_names` |
-| `GLT-W0903` | A single `predict` call costs more than 25% of the resource level's step limit | `ml-and-testing.md` §1.6 | Use a smaller model or call it less often |
+| `GLT-W0903` | A single `predict` call costs more than 25% of the step limit of the resource level the run uses (level 3 for local runs and for `glot check` without a level; decision 1.89) | `ml-and-testing.md` §1.6 | Use a smaller model or call it less often |
 | `GLT-W1101` | Portability score below 80 | spec §14, §19 | See the list of fixes in the portability score report |
 | `GLT-W1205` | Number of parameter trials is large relative to the number of trades (prone to overfitting) | `ml-and-testing.md` §6.9 | Reduce the number of parameters tried or add data |
 | `GLT-W1301` | Exporter: exported code behaves differently from Glot (level `approx`); details in the export report | `export.md` §4.2 | Compare a backtest on the target with the Glot run |

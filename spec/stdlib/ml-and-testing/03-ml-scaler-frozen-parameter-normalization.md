@@ -7,7 +7,7 @@ Part of [ml-and-testing.md](../ml-and-testing.md) (index, conventions and conten
 Parameters are computed by the SDK on the **training set**, written to `scaler.json`, and included in the package hash. They are never recomputed on run-time data (this avoids leakage and avoids results that change with the start time).
 
 ```
-fn ml.scaler.load(path: string) -> Scaler            // same constraints as ml.load
+fn ml.scaler.load(path: string) -> Scaler            // same constraints as ml.load, including program level only (GLT-E0908)
 Model.scaler -> Scaler?                              // present when the package includes scaler.json
 fn Scaler.transform(x: array<float>) -> array<float>
 fn Scaler.inverse(x: array<float>) -> array<float>
@@ -35,5 +35,6 @@ struct ScalerParams {
 - `na` in gives `na` out.
 - `inverse` reverses `transform` (it does not reverse `clip`).
 - Length of `x` different from `names.size()`: `GLT-E0904`.
+- `scaler.json` that is not valid UTF-8 JSON, does not match `ScalerParams` (unknown `kind`, `center`, `scale` or `clip` of the wrong length, a value that is not a finite number), or has a `names` count different from the model's feature count: `GLT-E0907` at compile time and at load (decision 1.90).
 
 ---

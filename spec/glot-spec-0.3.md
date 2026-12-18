@@ -410,12 +410,14 @@ if p > 0.62 and trend == Trend.up {
   | Group | Operators |
   | --- | --- |
   | Basic | MatMul, Gemm, Add, Sub, Mul, Div, Relu, LeakyRelu, Sigmoid, Tanh, Softmax, LayerNormalization, BatchNormalization (inference), Concat, Reshape, Flatten, Gather, Slice, Clip |
+  | Structural | Constant, Shape, Transpose, Unsqueeze, Squeeze, Identity, Cast (between allowed types only), Dropout (inference mode only, runs as Identity) |
   | Sequence | LSTM, GRU |
   | Convolution | Conv (1-D), MaxPool, AveragePool (1-D) |
   | Trees | TreeEnsembleClassifier, TreeEnsembleRegressor (ONNX-ML; gradient boosting models exported from LightGBM, XGBoost) |
 
-- Random operators (RandomNormal, RandomUniform, Dropout in training mode) and operators outside the list are forbidden: error `GLT-E0901` at packaging.
-- Models are at most 50 MB; data is `float32` or `float64`. Inference cost counts toward the step limit.
+  The structural group covers what common exporters (PyTorch, scikit-learn through skl2onnx) emit around the layers (decision 1.86).
+- Random operators (RandomNormal, RandomUniform, RandomNormalLike, RandomUniformLike, Multinomial, Bernoulli, Dropout in training mode) and operators outside the list are forbidden: error `GLT-E0901` at packaging.
+- Models are at most 50 MB. Float data is `float32` or `float64`; `int32` and `int64` tensors are allowed only as shapes, axes and indices (Reshape shape, Gather indices, Slice starts, ends, axes and steps, Squeeze and Unsqueeze axes, the output of Shape) and as the label output of TreeEnsembleClassifier (decisions 1.85, 1.87). Inference cost counts toward the step limit.
 - No network calls, no LLM calls.
 - Training is done outside Glot (Python SDK, GPU cloud); the model is then packaged together with a validation report.
 
@@ -502,7 +504,9 @@ Exceeding a limit: the run stops and error `GLT-E0401` is logged with the most e
 | `GLT-E0801` | Unit error in an operation (for example `px + unitless variable`, a sum of prices not divided back) | Check the formula; strip the label explicitly if truly needed |
 | `GLT-E0802` | Comparison of two values with different units | Same as above |
 | `GLT-E0803` | Adding `money` and `float` | `money(x, currency)` or `.to_float()` |
-| `GLT-E0901` | ONNX operator or data type outside the allowed list (including random operators) | Re-export the model with only allowed operators and types |
+| `GLT-E0901` | ONNX operator or data type outside the allowed list (including random operators, and integer tensors outside shapes, axes and indices) | Re-export the model with only allowed operators and types |
+| `GLT-E0907` | Model package content unreadable or invalid: `model.onnx` does not decode, or `meta.json` / `scaler.json` is not valid JSON or does not match its schema (decision 1.90) | Repackage the model with the SDK |
+| `GLT-E0908` | `ml.load` or `ml.scaler.load` outside the initializer of a program-level `const` or `let` (decision 1.92) | Load the model once at program level: `const model = ml.load("...")` |
 | `GLT-E1001` | Marketplace product is missing `test` blocks | Add at least 3 tests (§16) |
 | `GLT-W1101` | Portability score below 80 | See the portability score report (§19) |
 

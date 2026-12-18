@@ -111,14 +111,27 @@ fn ml.features.day_of_week(tz: string = "UTC", days: simple int = 7) -> array<se
 
 ```
 fn ml.features.spec(items: array<string>) -> string
-   // items are description strings such as "returns(close,1)", "zscore(close,20)"; returns the SHA-256 of the normalized list
+   // items are description strings such as "returns(close,1)", "zscore(close,20)"; returns the hash of the list (below)
 ```
 
-**Custom features (decision 1.50).** A custom feature declares itself with `ml.features.spec(name, version, inputs, params)`. The hash covers the spec plus the source of the function that computes it, so any change to the formula changes the hash and train/serve skew is detected.
+**Custom features (decisions 1.50, 1.88).** A custom feature declares itself with `ml.features.spec(name, version, inputs, params)`. `version` is the feature's formula version: any change to the formula of the function that computes it must raise `version`, so the hash changes and train/serve skew is detected.
 
 ```
 fn ml.features.spec(name: string, version: int, inputs: array<string>, params: map<string, float>) -> string
-   // returns the SHA-256 over (name, version, inputs, params) plus the source text of the function that computes the feature
+   // returns the hash of {name, version, inputs, params} (below)
+```
+
+**How the hash is computed (decision 1.88).** Both forms hash a JSON value written in canonical form, so Glot and the Python SDK produce the same string without any whitespace or ordering rules of their own:
+
+1. Build the JSON value. List form: a JSON array of the `items` strings in the given order. Custom form: the object `{"inputs": [...], "name": ..., "params": {...}, "version": ...}`, with `inputs` in the given order, `params` as a JSON object of numbers, and `version` as a JSON integer.
+2. Serialize it with the JSON Canonicalization Scheme (RFC 8785): object members sorted by key (UTF-16 code units), no insignificant whitespace, strings with the minimal escapes, numbers in the ECMAScript shortest round-trip form of the `float64` value (`1.0` is written `1`, `0.5` stays `0.5`).
+3. Hash the UTF-8 bytes of the result with SHA-256 and return 64 lowercase hexadecimal characters.
+
+Strings are hashed exactly as written: `"returns(close,1)"` and `"returns(close, 1)"` are different features. A `params` value that is `na` or not finite has no JSON form and is run-time error `GLT-E0904`.
+
+```
+ml.features.spec("session_range", 2, ["high", "low"], {"len": 20.0})
+// hashes {"inputs":["high","low"],"name":"session_range","params":{"len":20},"version":2}
 ```
 
 ### 2.10 Preventing future-data leakage

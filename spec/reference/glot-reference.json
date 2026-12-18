@@ -13798,7 +13798,7 @@
     "fn ml.load(path: string, allow_na: bool = true, scaler: bool = true) -> Model"
    ],
    "examples": [
-    "let load_value = ml.load(\"text\")"
+    "const model = ml.load(\"gold_breakout.glotml\")    // allowed\nlet backup = ml.load(\"gold_breakout_v2.glotml\")   // allowed: program level\n// inside a fn, method, lambda, on_* handler, branch or loop: GLT-E0908; pass the Model as a parameter instead"
    ],
    "id": "ml.load"
   },
@@ -14309,7 +14309,7 @@
    "page": "ml-scaler",
    "section": "3. `ml.scaler`: frozen-parameter normalization",
    "source": "spec/stdlib/ml-and-testing/03-ml-scaler-frozen-parameter-normalization.md#3-mlscaler-frozen-parameter-normalization",
-   "summary": "same constraints as ml.load",
+   "summary": "same constraints as ml.load, including program level only (GLT-E0908)",
    "signatures": [
     "fn ml.scaler.load(path: string) -> Scaler"
    ],
