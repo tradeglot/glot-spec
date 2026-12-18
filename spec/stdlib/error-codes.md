@@ -103,12 +103,12 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
 | `GLT-E0901` | ONNX model uses an operator or data type outside the allowed list (including random operators, training-mode `Dropout`, float types other than `float32`/`float64`, a `Cast` to a type outside the list, and `int32`/`int64` tensors outside shapes, axes and indices; decisions 1.85, 1.86) | spec §10, §14; `ml-and-testing.md` §1.2, §1.7 | Re-export the model using only allowed operators and types |
-| `GLT-E0902` | `model.onnx` hash does not match `SHA256SUMS` or the manifest | `ml-and-testing.md` §1.2 | Repackage the model with the SDK; never edit files in the package by hand |
-| `GLT-E0903` | Model file larger than 50 MB | `ml-and-testing.md` §1.2 (limit in spec §10) | Shrink the model (fewer trees, fewer layers) and re-export |
+| `GLT-E0902` | A file in the model package does not match its hash in `SHA256SUMS`, or `model.onnx` does not match the manifest (decision 1.119) | `ml-and-testing.md` §1.1, §1.2 | Repackage the model with the SDK; never edit files in the package by hand |
+| `GLT-E0903` | `model.onnx` larger than 50 MB uncompressed, or the `.glotml` file larger than 54 MB (decision 1.119) | `ml-and-testing.md` §1.1, §1.2 (limit in spec §10) | Shrink the model (fewer trees, fewer layers) and re-export |
 | `GLT-E0904` | Invalid input to `Model.predict`/`predict_proba`/`Scaler` at run time (wrong length, `na` when `allow_na = false`, `predict_proba` on a regression model), or an `na` or non-finite `params` value in `ml.features.spec` | `ml-and-testing.md` §1.3, §1.5, §2.9, §3 | Provide all `F` features per `input_shape`; handle `na` before the call |
 | `GLT-E0905` | A series fed into `predict` depends on a not-yet-closed bar (future-data leakage) | `ml-and-testing.md` §2.10 | Use only closed bars or index `[1]` onward; use higher timeframes through `data.series(..., lookahead = off)` |
 | `GLT-E0906` | The model's `oos_range` overlaps or precedes `train_range` | `ml-and-testing.md` §2.10 | Retrain with the out-of-sample segment placed after the training segment |
-| `GLT-E0907` | Model package content unreadable or invalid: `model.onnx` does not decode as an ONNX model, or `meta.json` / `scaler.json` is not valid UTF-8 JSON, does not match its schema, or its feature count differs from the model's (decision 1.90). A hash mismatch stays `GLT-E0902` | `ml-and-testing.md` §1.2, §3 | Repackage the model with the SDK; never edit files in the package by hand |
+| `GLT-E0907` | Model package content unreadable or invalid: the `.glotml` does not follow the archive format (not a ZIP archive, an entry other than `model.onnx`, `meta.json`, `scaler.json`, `report.json` and `SHA256SUMS`, a duplicate entry or a folder, a compression method other than stored or deflate, a size or CRC-32 mismatch, a JSON file over 1 MB, a malformed `SHA256SUMS`); `meta.json` or `SHA256SUMS` is missing (both are required in a `.glotml`); `model.onnx` does not decode as an ONNX model; or `meta.json`, `scaler.json` or `report.json` is not valid UTF-8 JSON, does not match its schema, or its feature count differs from the model's (decisions 1.90, 1.119, 1.120). A hash mismatch stays `GLT-E0902` | `ml-and-testing.md` §1.1, §1.2, §3 | Repackage the model with the SDK; never edit files in the package by hand |
 | `GLT-E0908` | `ml.load` or `ml.scaler.load` called anywhere other than as the initializer of a program-level `const` or `let` (inside a function, method, lambda, event handler, branch or loop, or as a `var`/`mut`/`varip` initializer; decision 1.92) | `ml-and-testing.md` §1.2, §3 | Load the model once at program level: `const model = ml.load("...")`, and pass the `Model` to functions |
 
 ## E10xx: Errors: marketplace publishing and tests
@@ -126,6 +126,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-E1012` | A closed version reuses a third-party file whose license requires source disclosure | `script-sharing.md` §7.2 | Publish `open`, or replace the file |
 | `GLT-E1013` | Converted code published without confirming the right to share the original | `script-sharing.md` §7.3 | Confirm authorship or the original license |
 | `GLT-E1014` | Package exceeds the hosted run limits (CPU, memory, size) | `script-sharing.md` §4.3 | Reduce `cost` (bars, series, memory) |
+| `GLT-E1015` | A marketplace product loads a model with no usable validation report: a bare `.onnx`, a `.glotml` without `report.json`, or a `report.json` with an empty `train_range` or `oos_range`, `samples_oos = 0` or `leakage_check = false` (decision 1.121) | `ml-and-testing.md` §1.3; spec §18 | Export the model with the SDK's validation report (out-of-sample range and leakage check) |
 
 ## E11xx: Compile errors: libraries and imports
 
@@ -228,7 +229,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-R2102` | `QTY_ABOVE_MAX`: exceeds `max_qty` or `max_qty_total` | `data-and-trading.md` §4.10, A.2 | Use `oversize = cap` or `split`, or reduce the quantity |
 | `GLT-R2103` | Reserved, unused | `data-and-trading.md` A.2 | Not applicable |
 | `GLT-R2104` | `SL_NA`: `risk_pct` used but `sl` is `na` at run time | `data-and-trading.md` §4.3, A.2 | Make sure there are enough bars to compute `sl` |
-| `GLT-R2105` | `STOPS_LEVEL`: SL, TP or order price too close to the price (below `stops_level`), or inside `freeze_level` | `data-and-trading.md` §4.4, §4.13, A.2 | Place it farther from the price |
+| `GLT-R2105` | `STOPS_LEVEL`: SL, TP or order price too close to the price (below `stops_level`), or a modify or cancel of an order inside `freeze_level` (decision 1.126) | `data-and-trading.md` §4.4, §4.13, §4.15, A.2 | Place it farther from the price |
 | `GLT-R2106` | `PRICE_SIDE`: pending order price on the wrong side of the market, or SL, TP on the wrong side | `data-and-trading.md` §4.2, §4.4, A.2 | Change the order type or fix the price level |
 | `GLT-R2107` | `NOT_TRADABLE`: the symbol is `disabled`, `close_only`, or the market is closed | `data-and-trading.md` §2.4, A.2 | Wait for the market to open or choose another symbol |
 | `GLT-R2108` | `REDUCE_ONLY_NO_POSITION`: `reduce_only` with no position to reduce | `data-and-trading.md` §4.11, A.2 | Remove `reduce_only` or check the position first |

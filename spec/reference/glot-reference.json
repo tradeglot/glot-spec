@@ -5347,10 +5347,10 @@
    "source": "spec/stdlib/core/03-math.md#32-rounding",
    "summary": "Rounds to the nearest multiple of a step, such as a price grid.",
    "signatures": [
-    "fn math.round_to_step(x: T, step: S) -> T where T: float<U>, S: float<dist> if T is px, otherwise S has the same label as T"
+    "fn math.round_to_step(x: T, step: S, mode = nearest) -> T where T: float<U>, S: float<dist> if T is px, otherwise S has the same label as T"
    ],
    "attributes": {
-    "na": "na → na; step ≤ 0 → GLT-E0211"
+    "na": "na → na; step ≤ 0 or mode = toward_safety → GLT-E0211"
    },
    "pine": [
     "math.round_to_mintick"
@@ -11855,7 +11855,7 @@
    "page": "positions",
    "section": "5.5 Quick statistics `trades.stats`",
    "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#55-quick-statistics-tradesstats",
-   "summary": "Sum of realized `pnl` (after fees, swap)",
+   "summary": "Sum of realized `pnl` (after fees, swap); exact, no second rounding (decision 1.124)",
    "type": "money",
    "id": "Stats.net_profit"
   },
@@ -12085,7 +12085,7 @@
    "page": "positions",
    "section": "5.4 Closed-order history `trades.closed`",
    "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#54-closed-order-history-tradesclosed",
-   "summary": "Realized, after fees and swap",
+   "summary": "Realized, after fees and swap; the exact sum of the trade's amounts, each rounded once to the account currency's minor unit when booked (decision 1.124)",
    "type": "money",
    "id": "TradeRec.pnl"
   },

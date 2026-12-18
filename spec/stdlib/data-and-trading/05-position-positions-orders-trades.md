@@ -115,7 +115,7 @@ fn trades.closed_since(t: time) -> array<ClosedTrade>
 | `entry_price`, `exit_price` | `price` | price | |
 | `entry_time`, `exit_time` | `time` | ms UTC | |
 | `sl`, `tp` | `price?` | price | SL and TP in force at close; `na` if none |
-| `pnl` | `money` | money | **Realized**, after fees and swap |
+| `pnl` | `money` | money | **Realized**, after fees and swap; the exact sum of the trade's amounts, each rounded once to the account currency's minor unit when booked (decision 1.124) |
 | `pnl_r` | `float?` | multiple of R | |
 | `commission`, `swap` | `money` | money | |
 | `mae`, `mfe` | `money` | money | Largest loss / largest profit while open |
@@ -149,7 +149,7 @@ fn trades.stats_by(tag: string) -> Stats                 // by tag
 | `count` | `int` | trades | Number of closed trades |
 | `wins`, `losses`, `breakeven` | `int` | | Profit, loss, breakeven (`pnl == 0`) |
 | `win_rate` | `float<pct>?` | percent | `wins / count`; `na` when `count = 0`. Breakeven trades count in the denominator |
-| `net_profit` | `money` | money | Sum of realized `pnl` (after fees, swap) |
+| `net_profit` | `money` | money | Sum of realized `pnl` (after fees, swap); exact, no second rounding (decision 1.124) |
 | `gross_profit`, `gross_loss` | `money` | money | Total profit, total loss (loss is negative) |
 | `profit_factor` | `float?` | unitless number | `gross_profit / |gross_loss|`; `na` when there is no loss yet |
 | `avg_win`, `avg_loss` | `money?` | money | |
