@@ -186,7 +186,7 @@ Costs: costs.none
 
 - `commission.tiered` uses the monthly traded notional, and tiers apply marginally: each portion of the month's notional is charged at the rate of the tier it falls in (decision 1.51).
 - Spread is included in the fill price: a buy fills at `ask = bid + spread`; a close fills at `bid`. For data with only a bid price, `ask = bid + spread`.
-- Slippage is always adverse (buy higher, sell lower), including stop orders; limit orders do not slip (they fill at the exact price or better) unless `slippage.limit = true`.
+- Slippage is always adverse (buy higher, sell lower), including stop orders; limit orders do not slip (they fill at the exact price, or at a better gap price with `fill = pine`; `data-and-trading.md` §4.17, decision 1.84) unless `slippage.limit = true`.
 - `swap`: `swap.per_day(long, short)` charges overnight fees at the symbol's day-rollover time, tripled on Wednesday if the symbol uses that rule (verify per venue in conformance, decision 2.23); the default is `swap.none()` with a warning in the report.
 - All costs flow into `ClosedTrade.pnl` (net of costs).
 

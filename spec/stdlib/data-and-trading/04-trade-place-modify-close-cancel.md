@@ -80,7 +80,7 @@ Parameter table:
 | `id` | `string?` | No | If omitted, the runtime assigns `"g-<sequence number>"` deterministically |
 | `oco` | `string?` | No | §4.9 |
 | `reduce_only` | `bool` | No | `true`: the order only reduces or closes a position, and never opens a new one or reverses (4.11) |
-| `max_slippage` | `float<dist>?` | Recommended | §4.12; if missing, taken from `risk.max_slippage`; if both are missing: portability score deduction (15 points, spec §19) |
+| `max_slippage` | `float<dist>?` | Recommended | §4.12; if missing, taken from `risk.max_slippage`; if both are missing on any order: portability score deduction (15 points, spec §19, decision 1.78) |
 | `reason` | `string` | **Yes** for `strategy` and `expert` listed on the marketplace | Missing: compile error `GLT-E1002` in a marketplace product; in a personal build it runs and records `"(no reason given)"` |
 | `tag` | `string?` | No | Not exported to TGS-13 |
 | `round` | `RoundMode` | No | §4.10 |
@@ -422,7 +422,14 @@ The first point of every bar (and every real tick) is a **jump**: price did not 
 | SL of a position | as a `stop` on the closing side at the SL level |
 | TP of a position | as a `limit` on the closing side at the TP level |
 
-**Fill price.** An order triggered on a segment fills at its level exactly. An order whose condition already holds at a jump fills at the price of that point: a gap through a `limit` or a TP gives a better price, a gap through a `stop` or an SL gives a worse price. `stop` orders and SL fills then take adverse slippage from the cost model; `limit` orders and TP fills never slip (`ml-and-testing.md` §6.7). A `stop_limit` triggered at a point where its limit condition already holds fills at that point's price. Backtests fill every pending order in full; `partial` comes only from a broker.
+**Fill price.** An order triggered on a segment fills at its level exactly. An order whose condition already holds at a jump depends on its kind and the fill model (decision 1.84, which amends 1.60):
+
+| Order reached through a gap | `fill = pine` | `fill = mt5` |
+| --- | --- | --- |
+| `limit`, TP, `stop_limit` working as a limit | the price of the point (better than the level), as TradingView | its own level, as the MT5 Strategy Tester |
+| `stop`, SL | the price of the point (worse than the level) | the price of the point (worse than the level) |
+
+`stop` orders and SL fills then take adverse slippage from the cost model; `limit` orders and TP fills never slip (`ml-and-testing.md` §6.7). A `stop_limit` triggered at a point where its limit condition already holds is a limit reached through a gap (table above). Backtests fill every pending order in full; `partial` comes only from a broker.
 
 **Activation.** An order placed while the program runs on a bar takes part from the **next** path point after the run: with `fill = pine`, the next bar's `open` (so an order placed at a bar's close can never fill on that bar); with `fill = mt5`, the next tick. `process_on_close` changes only market orders.
 

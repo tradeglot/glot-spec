@@ -318,7 +318,7 @@ trade.cancel("pb", reason = "setup_expired")
 | `pine` | Next bar's open price; SL/TP checked along an assumed OHLC path, as in TradingView | Code converted from Pine, when matching TradingView numbers |
 | `mt5` | Real ticks if available, or ticks simulated from M1 like the Strategy Tester | Code converted from MQL, running with real money |
 
-Live trading always fills at the broker; `fill` affects only backtests and paper trading. The price path inside a bar, pending-order triggers, gaps and the order of fills on one bar are defined in `stdlib/data-and-trading.md` §4.17 (decision 1.60).
+Live trading always fills at the broker; `fill` affects only backtests and paper trading. The price path inside a bar, pending-order triggers, gaps and the order of fills on one bar are defined in `stdlib/data-and-trading.md` §4.17 (decision 1.60). A `limit` order or a TP reached through a gap fills at its own level with `fill = mt5` (as the MT5 Strategy Tester does) and at the gap price with `fill = pine` (decision 1.84).
 
 Option `process_on_close` (backtest only, `fill = pine` only): `strategy (..., fill = pine, process_on_close = true)`. Market orders created on a bar fill at that bar's close. It maps Pine `process_orders_on_close` and `strategy.close(immediately = true)`; `GLT-W0201` no longer fires for these. Live trading ignores it and always fills at the broker (decision 1.10).
 
@@ -374,10 +374,18 @@ each s in universe {
 let breadth = count(s in universe where close(s) > ta.ema(close(s), 50))   // basket-wide indicator
 ```
 
-- Bars of all symbols are lined up in time before running; `align` decides how a symbol missing a bar is handled.
+- **The chart is the clock** (decision 1.79). The program runs once per bar of the running symbol and timeframe. A universe symbol's bars at times the chart has no bar are dropped: neither the program nor the fill model sees them.
+- When the chart has a bar and a universe symbol has none, `align` decides:
+  - `fill_forward` (default): the symbol gets a flat bar, `open = high = low = close` = its last real close, `volume = 0`; stateful functions see it like any bar.
+  - `skip`: the `each` body does not run for that symbol on that bar, its stateful functions do not advance, and `count`, `all`, `any` over the universe leave it out.
+  - `na`: the body runs with `open high low close volume` equal to `na` for that symbol.
+  - Before a symbol's first real bar there is nothing to repeat, so `fill_forward` behaves like `skip`.
+- **Fills use real bars only.** The fill model (§9.4) checks and fills a symbol's orders only on that symbol's real bars; filled-forward and `na` bars never trigger or fill anything. A market order placed on such a bar fills on the symbol's next real bar.
+- A universe symbol with no bars in the run's data range stops the run before the first bar with `GLT-R0201`.
+- Using `each`, or `count`, `all`, `any` over `universe`, in a program that declares no `universe` is error `GLT-E0706`.
 - Inside an `each` block, every stateful function has its own instance per symbol. Rule `GLT-E0201` still applies inside the block.
 - `universe` is fixed at load time; an `expert` cannot add symbols while running. `on_tick(t)` fires for the primary symbol only; other symbols are read with `data.tick(s)` (decision 1.4).
-- `universe` holds at most 50 symbols at resource level 3 (§13).
+- `universe` holds at most 3, 10 or 50 symbols at resource levels 1, 2 and 3 (§13). A literal list of more than 50 symbols is compile error `GLT-E0402`; a list above the running level's limit does not start at that level, with the same code.
 - Risk limits are computed over the whole basket and enforced by the risk gate.
 
 ## 10. Machine learning (Glot ML)
@@ -486,9 +494,11 @@ Exceeding a limit: the run stops and error `GLT-E0401` is logged with the most e
 | `GLT-E0301` | `risk_pct` without SL | Add `sl` |
 | `GLT-W0301` | Uses `lots`, bot is not portable | Use `risk_pct` or `equity_pct` |
 | `GLT-E0401` | VM resource limit exceeded (compute steps, memory, `on_init` time) | See the performance report |
+| `GLT-E0402` | `universe` lists more symbols than the resource level allows (a literal list over 50 can never run) | Split the basket, or run at a higher resource level |
 | `GLT-E0501` | Forbidden I/O: files, network, processes or native libraries, environment and identity, wall clock, `ml.load` path outside the package (full list in the registry, decision 1.76) | Remove it, or use `data.*`, `time`, `timenow` |
 | `GLT-W0601` | `while` without a visible stop condition | Add a condition or use `for` |
 | `GLT-E0701` | `trade.*` or a `risk` block in `indicator` | Change to `strategy` |
+| `GLT-E0706` | `each` (or `count`, `all`, `any` over `universe`) in a program that declares no `universe` | Add `universe = [...]` to the program declaration |
 | `GLT-E0801` | Unit error in an operation (for example `px + unitless variable`, a sum of prices not divided back) | Check the formula; strip the label explicitly if truly needed |
 | `GLT-E0802` | Comparison of two values with different units | Same as above |
 | `GLT-E0803` | Adding `money` and `float` | `money(x, currency)` or `.to_float()` |
@@ -574,6 +584,17 @@ The compiler gives each `strategy`/`expert` a score from 0 to 100:
 | Does not depend on broker server time (uses explicit time zones) | 10 |
 | Has `max_slippage` and a `risk` block | 15 |
 | Does not use `compat.*` | 10 |
+
+The score is the sum of the criteria the program passes in full; a criterion is never split into partial points (decision 1.78):
+
+- **Size:** every order uses `risk_pct` or `equity_pct`; one `lots(...)` loses the 30 points.
+- **SL/TP:** every `sl` and `tp` given is a `dist.*` value (including `dist.points`, which follows the symbol's own price step), any expression labeled `dist`, or `level(x)` with `x` computed from data. A bare number or `level(<number literal>)` loses the 20 points.
+- **Symbols:** a raw broker symbol string (`GLT-W0802`) loses the 15 points.
+- **Server time:** a `time.*` call or `session(...)` without an explicit `tz` loses the 10 points.
+- **Slippage and risk:** the program has a `risk` block, and every order has an effective `max_slippage`: either `max_slippage` in the `risk` block or `max_slippage` on every `trade.*` order call.
+- **`compat.*`:** any `use compat.*` loses the 10 points.
+
+Results:
 
 - 80 points or more: can export TGS-13 signals and gets the "Runs on every broker" badge on the marketplace.
 - Below 80: warning `GLT-W1101` with a list of what to fix to raise the score.

@@ -197,7 +197,7 @@ on_bar(M15) {
 - `iMA` + `CopyBuffer` + `ArraySetAsSeries` become `ta.ema` on a series (add `style = mt5` when MT5's warm-up numbers must match). The `[1]`/`[0]` indexes of the reversed array are translated correctly to closed bars.
 - **Size change:** `RiskLots = 0.10` is a fixed lot size (warning `GLT-W0301`). The converter can keep a faithful version with `lots(0.10)`, but proposes `risk_pct(1.0)` so the bot is portable across brokers. The user chooses in the comparison tool.
 - Compared with the Strategy Tester (every-tick mode, 2025): the trade list matches the `lots(0.10)` version exactly.
-- **Portability score:** the `lots(0.10)` version scores 60/100 (cannot export TGS-13); the `risk_pct(1%)` version scores 85/100.
+- **Portability score** (spec §19, decision 1.78): the `risk_pct(1%)` version scores 85/100: size 30, SL by `dist.points` 20, symbols 15, no server time 10, no `compat` 10; it loses the 15 slippage points because it has neither a `risk` block nor `max_slippage`. The `lots(0.10)` version also loses the 30 size points and scores 55/100 (cannot export TGS-13).
 
 ---
 
@@ -275,7 +275,7 @@ on_tick(t) {
 - `OrdersTotal() == 0` becomes `position.size != 0` plus the block `risk { max_open_positions = 1 }`. This limit is enforced by the risk gate, not just by the code.
 - Slippage of `3` points becomes `max_slippage`. `Lots = 0.05` is proposed as `risk_pct(0.5%)` (warning `GLT-W0301` if lots are kept).
 - **Units:** `hi - lo` is inferred as a distance (`dist`), so it is used directly for `tp`. MQL4's `Buffer * Point` becomes `dist.points(buffer)`. `sl = level(lo)` is converted to `price` and rounded to the right price step, so there is no "invalid stops" error when the broker has a different price step.
-- **Portability score:** 95/100 (5 points lost because the Asian session hours are written in server time; declaring `session("0000-0700", tz = "UTC")` is proposed).
+- **Portability score** (spec §19, decision 1.78): 90/100. The 10 server-time points are lost because the Asian session hours are read with `time.hour(time)` and `time.day(time)` without a `tz`, that is in server time; declaring `session("0000-0700", tz = "UTC")` or passing `tz` to the `time.*` calls is proposed. The other criteria pass: `risk_pct`, `level(lo)` and `range * 2` computed from data, no raw symbol, a `risk` block with `max_slippage` on every order, no `compat`.
 - Compared with the Strategy Tester on H1: exact match.
 
 ---
