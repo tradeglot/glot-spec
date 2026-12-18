@@ -14,7 +14,7 @@ Part of [export.md](../export.md) (index, levels and workflow). This table is th
 | Rule R (`na` mid-series keeps the previous value, `ta.md` §0.4) | Pine re-seeds after `na`. When the compiler proves the input has no mid-series `na` (plain OHLC, or a chain of `na`-free functions), the Pine built-in is used (`exact`); otherwise a `glot_rt_*` version that applies rule R is inlined (`helper`) |
 | Unit-label escapes (`x.raw`, `as_px`, `as_dist`) | Removed; no runtime effect |
 | Glot-only names | Inlined as Pine functions prefixed `glot_rt_`, each with a comment pointing to the Glot spec section |
-| Pine limits | The report checks the script against known Pine limits (request calls, plot count 64, loop time, `max_bars_back`, compile size) and warns `GLT-W1302`; values to verify against the current TradingView documentation |
+| Pine limits | The report checks the script against known Pine limits (request calls, plot count 64, loop time, `max_bars_back`, compile size) and warns `GLT-W1302`; for history depth the warning fires when a literal index `x[n]` or a `history(x, max = N)` cap is at least 4,000, 80% of Pine's 5,000-bar limit per series (decision 1.116); values to verify against the current TradingView documentation |
 
 ### 2.2 Exceptions and Glot-only functions
 

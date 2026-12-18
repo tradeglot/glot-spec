@@ -184,7 +184,7 @@ Three kinds of `na` handling, written in the `[na: ...]` tag:
 | `[na: C]` | Accumulating function (`cum`, `obv`, ...). An `na` input counts as no contribution: the total is unchanged |
 
 - `[warmup: N]` is the number of leading bars that return `na` when the data has no `na`. The first valid bar has index `N` (counting from 0).
-- **Division by 0:** if the formula states a replacement value (for example RSI when there are no down moves), use it. Otherwise, a zero denominator gives `na`. `inf` or `NaN` is never returned outside the library.
+- **Division by 0:** if the formula states a replacement value (for example RSI when there are no down moves), use it. Otherwise, a zero denominator gives `na`. Glot has no infinity and no observable NaN (core §1.4), so neither is ever returned.
 - **Fixed summation order (deterministic, README §2.4):** every sum and average over a window is added from the oldest bar to the newest, recomputing the whole window on each bar. No sliding sums of the "add the new bar, subtract the old bar" kind, because rounding error makes the bits differ between implementations. An incremental implementation is valid only if it can be proven bit-identical to the recompute method. Fused multiply-add (FMA) is forbidden (spec §12).
 - **Default recursive seeding (`style = pine`):** the SMA of the first `len` valid values is placed at bar number `len`; after that, recursion. Many nested functions (DEMA, TEMA, T3, TSI) seed each layer separately.
 - For a function with several recursive layers, `[warmup]` is the sum of the delays of the layers.

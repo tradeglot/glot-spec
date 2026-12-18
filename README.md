@@ -5,7 +5,7 @@
 
 **The specification and grammar of the Glot language for trading indicators, strategies and automated trading programs.**
 
-[![Status](https://img.shields.io/badge/status-draft%200.3-lightgrey)](#status)
+[![Status](https://img.shields.io/badge/status-draft%200.3%2C%20toward%201.0%20RC-lightgrey)](#status)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0-blue)](LICENSE)
 [![Part of TradeGlot](https://img.shields.io/badge/part%20of-TradeGlot-0b1f3a)](https://github.com/tradeglot)
 
@@ -16,7 +16,7 @@
 
 <a id="status"></a>
 
-**Status: draft, in development.** An early implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/); it may differ from this draft. Every syntax form, function name and error code in this repository is a proposal and may change before Glot 1.0. Current draft: **0.3** (grammar frozen for 1.0; the standard library documents are part of the 0.3 draft).
+**Status: draft, being settled for the Glot 1.0 release candidate.** Current draft: **0.3** (grammar frozen for 1.0; the standard library documents are part of the 0.3 draft), with the changes listed under 0.4-draft in the [changelog](CHANGELOG.md). A reference implementation exists: an early implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs). Where it and this text disagree, the gap is settled by a recorded decision ([decision log](spec/stdlib/decisions.md)) and fixed on one side, not left open. Names, behavior and error codes may still change until 1.0 is released; after that, 1.x changes are additions only.
 
 Glot is a programming language for trading indicators, strategies and automated trading programs, by [TradeGlot](https://tradeglot.com). It is designed to:
 

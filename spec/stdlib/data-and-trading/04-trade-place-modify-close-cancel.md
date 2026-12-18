@@ -88,7 +88,8 @@ Parameter table:
 
 Type conditions:
 
-- `type = market` with `price` or `trigger` passed: error `GLT-E0311`. `type = limit` or `stop` missing `price`: error `GLT-E0312`. `type = stop_limit` missing `trigger` or `price`: `GLT-E0312`.
+- `type = market` with `price` or `trigger` passed: error `GLT-E0311`. The literal `na` is not a value here: `price = na` or `trigger = na` on a market order is allowed and means the same as leaving the argument out (decision 1.109). `type = limit` or `stop` missing `price`: error `GLT-E0312`. `type = stop_limit` missing `trigger` or `price`: `GLT-E0312`. A `price` or `trigger` given as the literal `na` counts as missing.
+- When these are checked (decision 1.110): if `type` is a literal (or left out), `GLT-E0311` and `GLT-E0312` are compile errors. If `type` is computed (`type = use_limit ? limit : market`), the check runs when the call runs: a market order whose `price` or `trigger` is not `na`, or a pending order whose `price` (or `trigger` for `stop_limit`) is `na`, is a run-time error with the same code; the order is not placed and the current event stops.
 - Price direction: a `buy limit` order must be below the current ask; `buy stop` above the ask; `sell limit` above the bid; `sell stop` below the bid. Wrong direction: `GLT-R2106` (the order type is not changed automatically).
 - With `stop_limit`: the runtime checks that `trigger` is on the correct side as for a `stop` order and sends `price` (the limit) as given; the relation between `price` and `trigger` follows the broker's rule, checked before sending (decision 1.42).
 

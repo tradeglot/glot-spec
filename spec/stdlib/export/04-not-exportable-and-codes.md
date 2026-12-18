@@ -30,6 +30,6 @@ The exporter marks the construct in the report and keeps going, so the user sees
 | Code | Meaning | Hint |
 | --- | --- | --- |
 | `GLT-W1301` | Exporter: behavior differs from Glot (level `approx`): sizing at signal time, ATR at signal time, random sequence, dropped `max_slippage`, MT5 indicator formula in `idiomatic` style, ONNX not bit-identical, risk guard not enforced by a risk gate | Read the differences in the export report; compare a backtest on the target with the Glot run |
-| `GLT-W1302` | Exporter: the script is close to a soft target limit (Pine request calls, loop time, `max_bars_back`, compile size) | Test on the target; simplify if it fails |
+| `GLT-W1302` | Exporter: the script is close to a soft target limit (Pine request calls, loop time, `max_bars_back`, compile size); history depth warns from a literal index or `history` cap of 4,000 (decision 1.116) | Test on the target; simplify if it fails |
 | `GLT-W1303` | Exporter: MQL code reads another timeframe or symbol; the terminal must have that history loaded | Open the chart or call the history download once before running |
 | `GLT-W1304` | Exporter: `reason` is longer than the MQL order comment limit (31 characters) and was truncated | Shorten `reason` |

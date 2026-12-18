@@ -30,8 +30,8 @@ Part of [export.md](../export.md) (index, levels and workflow). Spec section num
 | `time` (UTC ms) | `time` (UTC ms) | exact | `datetime` (seconds, broker server time) plus a `GmtOffset` input | approx (DST handled only if the user sets the offset rule) | same | approx |
 | `duration`, `timeframe`, `color` (`#RRGGBBAA`) | int ms, `timeframe.*` strings, `color.new(c, transp)` with `transp = 100 - round(AA * 100 / 255)` | exact | `long`, `ENUM_TIMEFRAMES`, `color` (alpha dropped; transparency only on objects that support it) | approx for alpha | same | approx |
 | `symbol` (`TG:FX:XAUUSD`) | `syminfo.tickerid` for the running symbol; other symbols become a string `input` the user fills in (`"OANDA:XAUUSD"`) | approx | running symbol `_Symbol`; others become string inputs (broker names) | approx | same | approx |
-| `series<T>`, `x[n]` | native series | exact | ring buffer per series in `GlotRuntime.mqh`, depth from the compiler's history analysis | helper | same | helper |
-| `history(x, max = N)` | `max_bars_back(x, N)` | exact | ring buffer of N | helper | same | helper |
+| `series<T>`, `x[n]` | native series | exact (`GLT-W1302` when a literal `n` ≥ 4,000, decision 1.116) | ring buffer per series in `GlotRuntime.mqh`, depth from the compiler's history analysis | helper | same | helper |
+| `history(x, max = N)` | `max_bars_back(x, N)` | exact (`GLT-W1302` when `N` ≥ 4,000, decision 1.116) | ring buffer of N | helper | same | helper |
 | `na`, `x is na`, `x ?? y` | `na`, `na(x)`, `nz(x, y)` | exact | `EMPTY_VALUE` for buffers, `NaN` (`GlotNa`) elsewhere; `GlotIsNa`, `GlotNz` | helper | same | helper |
 | `T?` optional for non-series values | `na` | exact | `struct` with a `has` flag | helper | same | helper |
 | `struct`, `enum` | `type`, `enum` | exact | `struct`, `enum` | exact | same | exact |

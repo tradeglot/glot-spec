@@ -4987,16 +4987,6 @@
    "id": "math.idiv"
   },
   {
-   "name": "math.inf",
-   "kind": "constant",
-   "namespace": "math",
-   "page": "math",
-   "section": "3.6 Constants",
-   "source": "spec/stdlib/core/03-math.md#36-constants",
-   "summary": "Value +∞ (`-math.inf` is −∞).",
-   "id": "math.inf"
-  },
-  {
    "name": "math.int_max",
    "kind": "constant",
    "namespace": "math",
@@ -5023,7 +5013,7 @@
    "page": "math",
    "section": "3.7 `na` and numeric safety",
    "source": "spec/stdlib/core/03-math.md#37-na-and-numeric-safety",
-   "summary": "True when x is a finite number (not infinite and not na).",
+   "summary": "True when x is not na (Glot has no infinity, so every other float is finite).",
    "signatures": [
     "fn math.is_finite(x: float) -> bool"
    ],
