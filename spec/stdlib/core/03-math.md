@@ -148,9 +148,11 @@ fn math.sum(a: array<T>) -> T                where T: Num (excluding px)
    [na: skips na elements; empty array → 0 of the same type] [reference: Pine v6 math.sum (series) / array.sum · MQL5 (loop)]
 fn math.avg(a: array<T>) -> T?               where T: Num | float<px>
    [na: skips na elements; no elements left → na] [reference: Pine v6 math.avg / array.avg · MQL5 (loop)]
+fn math.avg(a: T, b: T, ...rest: T) -> T     where T: Num | float<px>
+   [na: any argument na → na] [reference: Pine v6 math.avg(a, b, ...) · MQL5 ((a + b + ...) / n)]
 ```
 
-These are aliases of `array.sum` and `array.avg` (§7.5). Summation is in increasing index order, with a single accumulator, no compensated summation and no grouping (see `array.sum`).
+The array forms are aliases of `array.sum` and `array.avg` (§7.5). The variadic `math.avg(a, b, ...)` takes two or more values of one type and label, sums them left to right with a single accumulator and divides by their count; unlike the array form it does not skip `na`, so it equals `(a + b + ...) / n` written out, which is also valid for `px` (decision 1.73, §1.2). Summation is in increasing index order, with a single accumulator, no compensated summation and no grouping (see `array.sum`).
 
 ### 3.9 Deterministic random numbers
 

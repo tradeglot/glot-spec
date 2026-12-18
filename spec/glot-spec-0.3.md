@@ -35,7 +35,7 @@ indicator "Double EMA" (overlay = true)
 | --- | --- |
 | Comments | `// single line`, `/* multi-line */`, `/// documentation` (goes into generated docs and editor hints) |
 | Names | ASCII letters, digits, `_`; must not start with a digit; case-sensitive. Strings and comments may use any Unicode character. Unicode is not allowed in names, to avoid look-alike characters with different code points |
-| Numbers | `42`, `1_000_000`, `3.14`, `1.5e-3`, percent `1.5%` (type `pct`, §4.4) |
+| Numbers | `42`, `1_000_000`, `3.14`, `1.5e-3`, percent `1.5%` (type `pct`, §4.4). A number without `%` has no unit label of its own; next to a labeled value it takes that label (§4.4, decision 1.72) |
 | Strings | `"..."`, interpolation `"Price {close:.2f}"` |
 | Timeframes | `M1 M3 M5 M15 M30 H1 H4 D1 W1 MN1` and `tf("90m")` |
 | Durations | `30s 5m 2h 1d` |
@@ -135,8 +135,13 @@ Main rules:
 | `dist / dist`, `dist / px` | unitless number (ratio) |
 | `px / px` | unitless number |
 | `px * pct` | `dist` |
-| `px + px`, `px * px`, `px + number`, `px + money` | **error `GLT-E0801`** |
+| `px ± literal` (`close + 1`) | `px`: the literal is read as `dist` (decision 1.72) |
+| `(px + px) / 2`, `(px + px + px) / 3`, `math.avg(px, px, ...)` | `px`: a price average (decision 1.73) |
+| `px + px` not divided back, `px * px`, `px + unlabeled variable`, `px + money` | **error `GLT-E0801`** |
+| Comparing with a literal (`close > 0`, `position.size == 0`) | allowed: the literal takes the other side's label (decision 1.74) |
 | Comparing different labels (`close > ta.rsi(close, 14)`) | **error `GLT-E0802`** |
+
+**Literals and averages.** A number written in the source has no unit of its own. A numeric literal (or an unlabeled numeric `input`) next to a labeled value in `+`, `-` or a comparison takes that value's label: `close + 1` adds one unit of price (a `dist`), `position.size == 0` compares quantities. Named unlabeled values and unitless results are not lifted: `close + ta.rsi(close, 14)` stays an error. Prices joined by `+` form a price sum that is only valid divided back by its weight, the number of prices (`hl2 = (high + low) / 2`); the exact rule is in [stdlib/core.md §1.2](stdlib/core/01-operators-and-type-rules.md#12-arithmetic-operators).
 
 `ta.*` preserves labels: the average of `px` is `px`; the standard deviation of `px` is `dist`; an oscillator such as RSI is a unitless number. To strip a label (rare), write it explicitly: `x.raw` (drop the label), `as_px(x)`, `as_dist(x)`; the validation report counts the number of label escapes.
 
@@ -151,6 +156,8 @@ Main rules:
 ```glot
 let range = high[1] - low[1]                 // dist
 let entry = close + range * 0.1              // px
+let mid   = (high + low) / 2                 // px: a price average
+let above = close + 1                        // px: the literal 1 is read as dist
 let bad   = close + ta.rsi(close, 14)        // error GLT-E0801: px + unitless number
 trade.buy(size = risk_pct(1%), sl = level(low[1]), tp = range * 2)   // level → price, rounded to the price step
 ```
@@ -443,7 +450,7 @@ Code that uses `compat` runs with its original meaning. The "modernize code" too
 - There is no system clock: `time` and `timenow` are supplied by the VM per bar or tick.
 - The only random numbers come from `math.random(seed)`; the same seed gives the same sequence.
 - `map` iterates in insertion order.
-- No file I/O, no network, no threads.
+- No file I/O, no network, no processes, no environment reads, no threads (`GLT-E0501`, decision 1.76).
 
 ## 13. Resource limits
 
@@ -470,6 +477,8 @@ Exceeding a limit: the run stops and error `GLT-E0401` is logged with the most e
 | Code | Meaning | Suggested fix |
 | --- | --- | --- |
 | `GLT-E0001` | Syntax error: the source does not match the grammar (§2, `grammar.ebnf`); the message names the expected token and the position | Fix the source at the reported line and column |
+| `GLT-E0002` | Unknown name (a name, a module member such as `ta.emaa`, or a named argument); the message gives the nearest known name (decision 1.77) | Use the suggested name, or declare the name |
+| `GLT-E0003` | Type mismatch: the message names the expected and the found type (argument, assignment, return value, condition, operand); unit-only mismatches use `GLT-E0801` to `GLT-E0803` | Convert explicitly (`float(x)`, `int(x)`, `str.to_string(x)`) or fix the value |
 | `GLT-E0101` | `lookahead = on` in `strategy`/`expert` | Use `lookahead = off` |
 | `GLT-E0102` | Uses a value from a not-yet-closed higher-timeframe bar | Use `[1]` or `lookahead = off` |
 | `GLT-E0201` | Stateful function called in a branch or loop | Compute outside the branch |
@@ -477,10 +486,10 @@ Exceeding a limit: the run stops and error `GLT-E0401` is logged with the most e
 | `GLT-E0301` | `risk_pct` without SL | Add `sl` |
 | `GLT-W0301` | Uses `lots`, bot is not portable | Use `risk_pct` or `equity_pct` |
 | `GLT-E0401` | VM resource limit exceeded (compute steps, memory, `on_init` time) | See the performance report |
-| `GLT-E0501` | Forbidden I/O function called | Remove it, or use `data.*` |
+| `GLT-E0501` | Forbidden I/O: files, network, processes or native libraries, environment and identity, wall clock, `ml.load` path outside the package (full list in the registry, decision 1.76) | Remove it, or use `data.*`, `time`, `timenow` |
 | `GLT-W0601` | `while` without a visible stop condition | Add a condition or use `for` |
 | `GLT-E0701` | `trade.*` or a `risk` block in `indicator` | Change to `strategy` |
-| `GLT-E0801` | Unit error in an operation (for example `px + unitless number`) | Check the formula; strip the label explicitly if truly needed |
+| `GLT-E0801` | Unit error in an operation (for example `px + unitless variable`, a sum of prices not divided back) | Check the formula; strip the label explicitly if truly needed |
 | `GLT-E0802` | Comparison of two values with different units | Same as above |
 | `GLT-E0803` | Adding `money` and `float` | `money(x, currency)` or `.to_float()` |
 | `GLT-E0901` | ONNX operator or data type outside the allowed list (including random operators) | Re-export the model with only allowed operators and types |

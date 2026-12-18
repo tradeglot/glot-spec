@@ -129,7 +129,7 @@ fn array.percentile(a: array<T>, p: float, method: string = "linear") -> T?   wh
 - `variance`: two passes: `m = sum/n`, then `Σ (x - m)^2` summed in index order, divided by `n` (`biased = true`, population, same as Pine) or `n - 1`. A squared unit cannot be represented, so the result is a plain unitless `float` (the label is dropped and does not count as a label escape). `stdev = sqrt(variance)` keeps the measurement label (`dist` for `px`, `U` for `U`). `variance` returns a unitless `float` (decision 1.36).
 - `percentile` with `method = "linear"`: `rank = p / 100 * (n - 1)`, `lo = floor(rank)`, `hi = min(lo + 1, n - 1)`, `f = rank - lo`, result `s[lo] + (s[hi] - s[lo]) * f`. With `method = "nearest_rank"`: `k = max(ceil(p / 100 * n), 1)`, result `s[k - 1]`.
 - With `T = money`, `qty`, `duration`: `avg`, `median`, `percentile` round the result to the smallest unit with `nearest` (qty: `down`); `sum` is exact (integers).
-- `px` arrays: `avg`, `median`, `percentile`, `min`, `max` give `px` (each is a linear operation, consistent with `ta.sma`); `sum` is an error (`GLT-E0801`) because `px + px` is forbidden. A sum of prices has no meaning; averages do (decision 1.36).
+- `px` arrays: `avg`, `median`, `percentile`, `min`, `max` give `px` (each is a linear operation, consistent with `ta.sma`); `sum` is an error (`GLT-E0801`) because a sum of prices that is not divided back is forbidden (decision 1.73). A sum of prices has no meaning; averages do (decision 1.36).
 
 ```glot
 let closes = array.from(4100.0, 4102.5, 4098.0)      // unitless float in this example
