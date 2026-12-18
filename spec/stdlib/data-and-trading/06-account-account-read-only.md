@@ -28,7 +28,7 @@ Rules:
 
 - The unit of money is the **account currency**; type `money` is a fixed-point decimal in that currency's smallest unit (cent, satoshi). `money` cannot be added directly to `float` (`GLT-E0803`).
 - `equity` and `margin_*` are updated per bar (`strategy`) or per tick (`expert`, `calc_on = tick`).
-- Backtest: a simulated account per the backtest configuration (initial capital, currency, leverage); `margin_*` follow the symbol's formula (`currency_margin`, `leverage`).
+- Backtest: a simulated account per the backtest configuration (initial capital, currency, leverage); `margin_*` follow the symbol's formula (`currency_margin`, `leverage`). With `account = hedging`, every position takes margin for its full volume, with no hedged-margin discount unless the symbol's catalog entry states one (`trade` §4.10, decision 1.104).
 - Paper trading: a simulated account with real price data.
 - Live: values are read from the broker; delayed at most by the latency of the broker's interface (usually a few hundred milliseconds).
 - Margin fields (`margin_used`, `margin_free`, `margin_level`, `margin_call_level`, `stop_out_level`, `credit`) and `symbol_info().margin_long`/`margin_short` are read-only (decision 1.14).

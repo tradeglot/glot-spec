@@ -79,6 +79,26 @@ The compiler and `glot test` read the `[backtest]` section when the program does
 | Fill model | The program's `fill` |
 | Parameter optimization | Looks only at the in-sample part; the number of trials is counted and recorded in the report |
 | Report | In-sample and out-of-sample figures always appear together; a lone in-sample number is never shown |
+| Account | Starting capital 10,000 in the account currency; account currency `USD` (decision 1.108) |
+
+**A symbol with no catalog entry** (decision 1.108). A run on data that has no catalog entry (a local data file, a `fixture`) takes these values for every symbol setting the run configuration does not give, and the report lists each value taken from this table:
+
+| Setting | Default |
+| --- | --- |
+| `currency_profit`, `currency_margin` | The account currency, so `fx = 1` |
+| `contract_size` | 1 |
+| `tick_size`, `point`, `digits` | 0.01 and 2; when the data's prices have `d > 2` decimal places, `10^-d` and `d` |
+| `qty_step`, `min_qty` | 0.0001 |
+| `max_qty`, `max_qty_total` | No limit |
+| `stops_level`, `freeze_level` | 0 |
+| `pip` | None: `dist.pips` uses `tick_size` with `GLT-W0805` (`data-and-trading.md` §7.5) |
+| `asset_class` | None (no kind rule applies) |
+| `margin_long`, `margin_short`, `account.leverage` | `na`: margin is not checked (`data-and-trading.md` §4.10 step 7 passes) |
+| `trade_mode` | `full` |
+| `tz`, `session`, `is_24x7` | `UTC`, every hour of every day, `true` |
+| `price_basis` | `last` |
+
+Costs have no default: `GLT-E1201` still applies, so the run states its costs or `costs.none`. A canonical symbol written in the program that is not in the catalog is still `GLT-E0221` (`data-and-trading.md` §2.4).
 
 ### 6.3 `split`
 
@@ -216,6 +236,10 @@ Conventions: `N` closed trades; `pnl_i` is the profit and loss of trade `i` **af
 - Daily return `d_t = E_day_t / E_day_{t-1} - 1`; days follow the configured time zone (default `UTC`). Days with no bars are skipped. Sharpe/Sortino are not computed when `n < 30` days (they return `na`).
 - The report records everything: data range, fill model, cost set, number of parameter trials (`trials`), in-sample and out-of-sample results side by side, and the `repaint_check` result. A report missing any item cannot be listed (spec §18).
 - Every `money` metric uses fixed decimals; ratio metrics use `float` with a fixed accumulation order (deterministic).
+- **Report contents and formatting** (decision 1.106). The report file is glot-report 1.0, a separate open format ([glot-report-schema](https://github.com/tradeglot/glot-report-schema)); the Glot side fixes what goes in it:
+  - **Numbers as strings.** Money amounts have exactly the currency's minor-unit digits (`"11.00"` in USD, `"11"` in JPY), prices exactly the symbol's `digits` (`"2034.50"` for a 2-digit symbol), quantities exactly the decimals of `qty_step`. Plain digits and one `.`, a leading `-` for negative values, no `+`, no exponent, no group separator (the international format 4,116.40 is for display only). Each value is rounded once, half away from zero (decisions 1.24, 1.25).
+  - **Trade order.** Closed trades are listed by exit time; trades that close at the same moment (several exits at one path point, a `close_all`, `end_of_data`) are ordered by entry time, then by entry `order_id`. `trades.closed` uses the same order (`data-and-trading.md` §5.4).
+  - **Warnings.** `warnings` lists the run's `GLT-W` codes. Rejections (`GLT-R` codes from the risk gate or the order checks) are not listed one by one: the report has one `warnings` entry per rejection code that occurred, in order of first occurrence, whose message gives the number of orders it rejected. Each rejection itself is in the replay log and in `trade.events`.
 
 ### 6.9 Error codes (proposed)
 

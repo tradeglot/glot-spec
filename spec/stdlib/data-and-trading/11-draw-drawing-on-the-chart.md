@@ -257,6 +257,6 @@ Backdrawing means drawing something on a bar **older** than the current bar usin
 5. **Editing old objects** (`label.set_xy`, `box.set_right`...) is valid; changes onto old bars are also tagged "late" when the creation uses new information.
 6. **`data.series` data with `lookahead = on`** (`indicator` only): every `plot` that uses that value is tagged "look-ahead" (§2.6).
 7. **The repaint detector** (spec §18) reports every place where the historical picture differs from the real-time picture because of rules 1 and 2.
-8. Errors/warnings: `GLT-E0614` (forbidden), `GLT-W0612` (warning for too many late objects: more than 50 per 1,000 bars).
+8. Errors/warnings: `GLT-E0614` (forbidden), `GLT-W0612` (warning for too many late objects: more than 50 per 1,000 bars). The count is over the whole run: the warning fires when late objects exceed `50 × max(bars, 1,000) / 1,000`, so a run shorter than 1,000 bars is measured against 1,000 and warns above 50 late objects (decision 1.95).
 
 ---

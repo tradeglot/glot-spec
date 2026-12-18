@@ -127,6 +127,7 @@ fn trades.closed_since(t: time) -> array<ClosedTrade>
 | `reason`, `exit_reason`, `tag` | `string?` | | Entry reason, exit reason (from `trade.close`), label |
 
 - Each partial close produces **one** separate `ClosedTrade` for the closed part (like Pine `closedtrades`).
+- Trades that close at the same moment (several exits at one path point, a `close_all`, `end_of_data`) are listed by entry time, then by entry `order_id` (decision 1.106).
 - Memory: at most the 5,000 most recent trades are kept in the VM (level 1: 1,000); older trades remain in the replay log and the cumulative `trades.stats` statistics still count them fully (provisional, decision 3.9).
 
 [reference: Pine `strategy.closedtrades.profit(i)`, `.entry_price`, `.exit_price`, `.entry_time`, `.exit_time`, `.size`, `.entry_bar_index`, `.exit_bar_index`, `.exit_id`, `.max_runup`, `.max_drawdown`, `.profit_percent` · MQL5 `HistorySelect`, `HistoryDealGetDouble/Integer`, `HistoryOrderGet*`]
