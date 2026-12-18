@@ -9611,7 +9611,7 @@
    "source": "spec/stdlib/data-and-trading/02-data-data-symbols-symbol-info.md#22-dataintrabar-and-the-other-read-functions",
    "summary": "Lower-timeframe bars that make up the current bar.",
    "signatures": [
-    "fn data.intrabar(symbol: symbol, tf: timeframe) -> array<Bars1>"
+    "fn data.intrabar(symbol: symbol = symbol, tf: timeframe) -> array<Bars1>"
    ],
    "attributes": {
     "stateful": true
@@ -9620,7 +9620,7 @@
     "request.security_lower_tf"
    ],
    "examples": [
-    "let m5 = data.intrabar(symbol, M5)"
+    "let m5     = data.intrabar(tf = M5)               // running symbol: symbol omitted\nlet dxy_m5 = data.intrabar(\"TG:IX:DXY\", M5)       // another symbol"
    ],
    "id": "data.intrabar"
   },
@@ -12873,7 +12873,7 @@
    "source": "spec/stdlib/data-and-trading/09-expert-events.md#94-tradeevent",
    "summary": "An order or position event passed to on_trade.",
    "signatures": [
-    "struct TradeEvent {\n    kind:          TradeEventKind   // filled | partial | closed | rejected | modified | cancelled | expired | stopped_out | tp_hit\n    time:          time\n    order_id:      string?\n    id:            string?\n    position_id:   string?\n    symbol:        symbol\n    side:          Side\n    qty:           qty              // volume of the event (how much filled, how much closed)\n    price:         price?           // fill price or close price\n    pnl:           money?           // realized profit or loss of the event (when closing)\n    qty_remaining: qty?             // position volume remaining after the event\n    tp_index:      int?             // tp level index (1, 2, ...) when kind = tp_hit\n    cause:         string?          // detailed cause (see table)\n    reason:        Reason?          // only when kind = rejected\n    tag:           string?\n}"
+    "struct TradeEvent {\n    kind:          TradeEventKind   // filled | partial | closed | rejected | modified | cancelled | expired | stopped_out | tp_hit\n    time:          time\n    order_id:      string?\n    id:            string?\n    position_id:   string?\n    symbol:        symbol\n    side:          Side             // order side; for closed, stopped_out, tp_hit the position's side (decision 1.83)\n    qty:           qty              // volume of the event (how much filled, how much closed)\n    price:         price?           // fill price or close price\n    pnl:           money?           // realized profit or loss of the event (when closing)\n    qty_remaining: qty?             // position volume remaining after the event\n    tp_index:      int?             // tp level index (1, 2, ...) when kind = tp_hit\n    cause:         string?          // detailed cause (see table)\n    reason:        Reason?          // only when kind = rejected\n    tag:           string?\n}"
    ],
    "type": "struct",
    "id": "TradeEvent"
@@ -12995,7 +12995,7 @@
    "page": "events",
    "section": "9.4 `TradeEvent`",
    "source": "spec/stdlib/data-and-trading/09-expert-events.md#94-tradeevent",
-   "summary": "Field side of TradeEvent.",
+   "summary": "order side; for closed, stopped_out, tp_hit the position's side (decision 1.83)",
    "type": "Side",
    "id": "TradeEvent.side"
   },

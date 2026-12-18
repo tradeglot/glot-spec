@@ -44,7 +44,8 @@ Note on `on_tick`: the `universe` is fixed at load time, and an `expert` cannot 
 - A timer is declared only by its block: `on_timer(every = 5m) { ... }`. `every` is a constant `duration` (a literal, `const` or `input`), a whole number of seconds and at least 1 second; otherwise `GLT-E0210`. A program cannot start, stop or change a timer while running; to pause, check a flag inside the block.
 - **Schedule:** a timer fires at every moment `T` with `T mod every == 0`, counted in milliseconds from the Unix epoch (UTC), from the first such moment after `on_init` ends. `every = 1h` fires on the hour, `every = 1d` at 00:00 UTC, whatever the start time.
 - **Clock:** backtests and catch-up use the data clock (the `time` of bars or ticks); paper and live use the runtime clock. `timenow` inside the handler is `T`. The data seen is the state after the last event before `T`.
-- **Missed firings are merged:** when the clock moves past several due moments at once (a bar-only backtest, a market gap, a slow handler), the timer fires **once**, for the latest due moment. In backtests this happens before the events of the data point that moved the clock, unless the due moment equals that point's time, in which case the priority table below applies.
+- **Missed firings are merged:** when the clock moves past several due moments at once (a bar-only backtest, a market gap, a slow handler), the timer fires **once**, for the latest due moment. In backtests this happens before the events of the data point that moved the clock, unless the due moment equals that point's time.
+- **Due exactly at a data point** (decision 1.81): when the due moment equals the `time` of a bar close or a tick, the timer fires **after** every other event of that point: its `on_trade`, its `on_tick`, and the `on_bar` of every timeframe that closes then (priority table in 9.3). The handler sees the state after those events. A due moment strictly before the point fires before them.
 - Timers fire while the market is closed in paper and live, but a backtest has no clock between data points. Do not count timer firings to measure time; compare `timenow` with a stored `time`.
 
 ### 9.3 Call order when several events arrive at once
@@ -78,7 +79,7 @@ struct TradeEvent {
     id:            string?
     position_id:   string?
     symbol:        symbol
-    side:          Side
+    side:          Side             // order side; for closed, stopped_out, tp_hit the position's side (decision 1.83)
     qty:           qty              // volume of the event (how much filled, how much closed)
     price:         price?           // fill price or close price
     pnl:           money?           // realized profit or loss of the event (when closing)
@@ -111,7 +112,7 @@ Meaning of `kind` (each cause maps to **exactly one** `kind`, no overlap; decisi
 - `cause = "external"` marks changes made by the user or the broker **outside** the program (the user closes an order manually in the application, the broker liquidates); it accompanies the kind that describes the change (for a closure, `closed`).
 - A stock split during a run sends `kind = modified, cause = "corporate_action"` (2.1, decision 1.39).
 
-**Fields set for each `kind` (decision 1.65).** `kind`, `time`, `symbol`, `side` are always set. `side` is the side of the order, or of the position for `closed`, `stopped_out`, `tp_hit`. `time` is when the change happened (with `fill = pine`, the bar's `time`, `trade` §4.17). A field not listed for a kind is `na`.
+**Fields set for each `kind` (decision 1.65).** `kind`, `time`, `symbol`, `side` are always set. `side` is the side of the order, or of the position for `closed`, `stopped_out`, `tp_hit`: for these exits it is the side of the position that closed, **not** the direction of the closing deal, so a long position stopped out by a sell gives `side = buy` (decision 1.83). `time` is when the change happened (with `fill = pine`, the bar's `time`, `trade` §4.17). A field not listed for a kind is `na`.
 
 | `kind` | `order_id` | `id` | `position_id` | `qty` | `price` | `pnl` | `qty_remaining` | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

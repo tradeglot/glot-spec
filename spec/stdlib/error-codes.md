@@ -60,6 +60,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
 | `GLT-E0401` | Exceeded the VM resource limits for the resource level (compute steps, memory, `on_init` time, checkpoint size, model run cost) | spec §13, §14; `data-and-trading.md` §9.2, §9.5; `ml-and-testing.md` §1.2, §1.6 | See the performance report and fix the most expensive spot, or run at a higher resource level |
+| `GLT-E0402` | `universe` lists more symbols than the resource level allows (3 / 10 / 50 for levels 1 / 2 / 3). A literal list of more than 50 symbols is a compile error at every level; a list within 50 but above the running level's limit does not start at that level (decision 1.79) | spec §9.7, §13 | Split the basket into several programs, or run at a higher resource level |
 
 ## E05xx: Compile errors: forbidden I/O
 
@@ -85,6 +86,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-E0703` | Duplicate declaration of an `on_*` block (at most one block per event, except `on_bar(tf)` per timeframe and `on_timer(every)` with at most 4 periods) | `data-and-trading.md` §9.1, A.1 | Merge the duplicate blocks |
 | `GLT-E0704` | `expert` with no `on_*` block | `data-and-trading.md` §9.1, A.1 | Add at least one `on_*` block |
 | `GLT-E0705` | `alertcondition` used outside an `indicator` | `data-and-trading.md` §10.2, A.1 | Use `alert` |
+| `GLT-E0706` | `each s in universe`, or `count`, `all`, `any` over `universe`, in a program that declares no `universe` (decision 1.79) | spec §9.7 | Add `universe = [...]` to the program declaration, or loop over an array with `for` |
 
 ## E08xx: Compile errors: units
 
@@ -183,7 +185,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-R0201` | `SYMBOL_UNAVAILABLE` / `AMBIGUOUS`: the symbol is not at the broker, or there are several indistinguishable candidates | `data-and-trading.md` §2.4, A.2 | Check with `data.available(s)`; choose another symbol |
+| `GLT-R0201` | `SYMBOL_UNAVAILABLE` / `AMBIGUOUS`: the symbol is not at the broker, or there are several indistinguishable candidates; in a backtest, also a `universe` symbol with no bars in the run's data range (decision 1.79) | `data-and-trading.md` §2.4, A.2 | Check with `data.available(s)`; choose another symbol |
 | `GLT-R0202` | `SERIES_LIMIT`: exceeded the `data.series` count at run time | `data-and-trading.md` §2.5, A.2 | Reduce the number of symbols or timeframes |
 | `GLT-R0203` | `INTRABAR_LIMIT`: the `data.intrabar` array is too large | `data-and-trading.md` §2.2, A.2 | Use a larger lower timeframe |
 | `GLT-R0301` | `ACCOUNT_TYPE_MISMATCH`: the declared `netting`/`hedging` differs from the real account | `data-and-trading.md` §4.11, A.2 | Fix the `account` declaration to match the account type |
@@ -284,4 +286,4 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-X0404` | Pine: a hard target limit is exceeded | `export.md` §4.1 | Split the script or reduce outputs |
 
 
-Total: 156 codes.
+Total: 158 codes.

@@ -53,7 +53,7 @@ New codes are **proposals**; the library-wide error registry (including these co
 
 | Code | Short name | Meaning |
 | --- | --- | --- |
-| `GLT-R0201` | `SYMBOL_UNAVAILABLE` / `AMBIGUOUS` | Symbol not at the broker, or several candidates that cannot be told apart |
+| `GLT-R0201` | `SYMBOL_UNAVAILABLE` / `AMBIGUOUS` | Symbol not at the broker, or several candidates that cannot be told apart; in a backtest, a `universe` symbol with no bars in the data range |
 | `GLT-R0202` | `SERIES_LIMIT` | Exceeds the `data.series` count at run time |
 | `GLT-R0203` | `INTRABAR_LIMIT` | `data.intrabar` array too large |
 | `GLT-R0301` | `ACCOUNT_TYPE_MISMATCH` | Declared `netting/hedging` differs from the real account |

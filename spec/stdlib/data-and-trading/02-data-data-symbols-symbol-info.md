@@ -54,7 +54,7 @@ let bull = h4.close > h4.open and close > h4.high[0]
 ### 2.2 `data.intrabar` and the other read functions
 
 ```
-fn data.intrabar(symbol: symbol, tf: timeframe) -> array<Bars1>
+fn data.intrabar(symbol: symbol = symbol, tf: timeframe) -> array<Bars1>
    [stateful]
 ```
 Returns the array of smaller-timeframe `tf` bars inside the current bar, already closed, in chronological order. `Bars1` is a single bar: `open high low close volume time time_close spread` (single values, not series). Empty if `tf` is not smaller than the program's timeframe. The array holds at most 1,000 elements; beyond that, error `GLT-R0203`.
@@ -67,6 +67,12 @@ Rules (decision 1.63):
 4. **Other symbols** use the same rule by time: `data.intrabar("TG:IX:DXY", M5)` holds the DXY `M5` bars that closed during the current program bar.
 5. **`expert`:** the "current bar" is the bar of the enclosing `on_bar(tf)` block's timeframe; in other handlers it is the forming bar of the chart timeframe (rule 2 applies).
 6. `symbol` and `tf` must be `simple` (`GLT-E0212`), and the call is stateful (top level, `GLT-E0201`), as for `data.series`.
+7. **The running symbol** (decision 1.82). `symbol` defaults to the built-in `symbol`, so the running symbol is read by omitting it, `data.intrabar(tf = M5)`, or by writing it, `data.intrabar(symbol, M5)`; both mean the same. `chart` is a `Bars` value, not a symbol name, and the string `"chart"` is not a symbol (`GLT-E0221`).
+
+```glot
+let m5     = data.intrabar(tf = M5)               // running symbol: symbol omitted
+let dxy_m5 = data.intrabar("TG:IX:DXY", M5)       // another symbol
+```
 
 ```
 fn data.available(symbol: symbol) -> bool
@@ -175,7 +181,7 @@ Fees and spread are not in `symbol_info`: spread is in `data.spread`, and tradin
 2. **Programs use only canonical symbols.** `symbol` (the built-in variable) is the chart's canonical symbol. Raw broker symbol strings (`"XAUUSD.m"`, `"GOLD"`) in `data.series` or `trade.*` get `GLT-W0802` (except under `use compat.mql5` / `compat.mql4`, where a raw symbol is reverse-mapped to the canonical symbol at compile time if the match is unique, otherwise error `GLT-E0221`). Using raw symbols costs portability score (spec §19, 15 points).
 3. **Choosing the broker symbol.** The runtime uses the mapping table in the catalog (`broker_names`) by broker and the connected **account type**. One canonical symbol may have several names at one broker (`XAUUSD`, `XAUUSD.m`). The mapping table records which name applies to which account type. If an account has several valid candidates and the table cannot tell them apart: do not guess; stop with `GLT-R0201` (reason `AMBIGUOUS`).
 4. **Backtest:** the "broker" is the run's data source (data profile), with the same mapping table.
-5. **When it is checked:** every canonical symbol that appears as a constant string, `input`, or `universe` is resolved **before the first bar** (preflight). A symbol not in the catalog: compile error `GLT-E0221`. A symbol in the catalog but not sold by the broker: the session **does not start**, returning `GLT-R0201` with the symbol name and broker name. Symbols chosen at run time (an `each` variable from a `universe` is known in advance; dynamically concatenated strings) are checked at first use.
+5. **When it is checked:** every canonical symbol that appears as a constant string, `input`, or `universe` is resolved **before the first bar** (preflight). A symbol not in the catalog: compile error `GLT-E0221`. A symbol in the catalog but not sold by the broker: the session **does not start**, returning `GLT-R0201` with the symbol name and broker name. In a backtest, a `universe` symbol with no bars in the run's data range is treated the same way (spec §9.7, decision 1.79). Symbols chosen at run time (an `each` variable from a `universe` is known in advance; dynamically concatenated strings) are checked at first use.
 6. **Run-time errors:** calling `data.series`, `trade.*`, `symbol_info` with a symbol that the broker does not have: the order is rejected with `GLT-R0201`; `data.series` and `symbol_info` stop the session with the same code (no guessed value is returned). Wrap in `data.available(s)` to branch gracefully, but remember `data.series` must be called at the top level (2.1): for an optional symbol, put it in an `input` and check at start-up with `on_init` (expert) or `if not data.available(...) { halt }`.
 7. **Symbols not open for trading** (`trade_mode = disabled`/`close_only`) can still be read for data; `trade.buy` on a `disabled` symbol returns `GLT-R2107`.
 
