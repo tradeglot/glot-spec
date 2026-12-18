@@ -11133,6 +11133,17 @@
    "id": "Order.trigger"
   },
   {
+   "name": "Order.triggered",
+   "kind": "field",
+   "namespace": "Order",
+   "page": "positions",
+   "section": "5.3 The `Order` type and `orders`",
+   "source": "spec/stdlib/data-and-trading/05-position-positions-orders-trades.md#53-the-order-type-and-orders",
+   "summary": "`stop_limit` only: `true` once `trigger` was reached and the order works as a `limit` (decision 1.60); `false` for other types",
+   "type": "bool",
+   "id": "Order.triggered"
+  },
+  {
    "name": "Order.type",
    "kind": "field",
    "namespace": "Order",

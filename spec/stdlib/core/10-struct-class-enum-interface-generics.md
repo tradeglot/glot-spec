@@ -37,6 +37,26 @@ let b = Breakout { level: 4110.0 }
 - A `class` only `impl`s `interface`s and has no inheritance (spec §4.5). There is no `null`: use `T?`.
 - The order of reclamation and the moment a destructor would run are not observable from code (there are no destructors), so they do not affect determinism.
 
+**Methods (decision 1.67).**
+
+- A `fn` declared in a `class` body whose **first** parameter is `self` is a **method**, called as `x.name(args)`; `self` has the class type and its fields are read and changed only through `self.field` (no implicit field names). A `fn` in a class body without `self` is an **associated function**, called as `ClassName.name(args)` (for example a constructor helper `Breakout.at(level)`).
+- `self` anywhere but the first parameter of a `fn` in a `class` or `interface` body: `GLT-E0225`. A method and a field, or two `fn`s, with the same name in one class: `GLT-E0225` (there is no overloading). The built-in `clone` and `deep_clone` (above) cannot be redefined.
+- A method may change fields through `self` (a class is a reference, §10.2), and the change is visible through every reference.
+- **Stateful methods.** A method that is stateful (spec §7.1) keeps its state per **call site**, as a free function does; the state does not belong to the object. The call site follows `GLT-E0201` (top level, every bar). Through an interface, one call site keeps a separate state for each concrete class that it reaches.
+- Generic classes: `class Box<T> { ... }` methods may use `T`; each concrete type is monomorphized (§10.5).
+
+```glot
+class Level impl Signal {
+    price: float
+    hits: int = 0
+    fn at(price: float) -> Level { Level { price: price } }
+    fn score(self) -> float { (close - self.price) / self.price }
+    fn touch(self) { self.hits += 1 }
+}
+let lv = Level.at(4110.0)
+if high >= lv.price and low <= lv.price { lv.touch() }
+```
+
 ### 10.3 `enum`
 
 ```glot
@@ -66,8 +86,9 @@ fn Trend.count() -> int
 interface Signal { fn score(self) -> float }
 ```
 
-- Only declares function signatures. `class X impl Signal` must implement all of them; a missing one is a compile error.
-- A variable of type `Signal` holds any `class` object that implements `Signal`; calls go through a virtual table, deterministically (not dependent on memory addresses). When the concrete type is known at compile time the call is direct.
+- Only declares function signatures. `class X impl Signal` must implement all of them; a missing one is a compile error (`GLT-E0224`).
+- **Conformance (decision 1.67).** A class method implements an interface method when the name is the same, both take `self`, and the other parameter types and the return type are **exactly** equal (units included; no variance). Parameter names and default values may differ; a call through the interface uses the interface's defaults. A missing method or a signature that differs: `GLT-E0224`. A generic interface is implemented for concrete types: `class X impl Source<float>`. When a class implements two interfaces with the same method name, one method must satisfy both signatures, else `GLT-E0224`. Only methods with `self` can appear in an interface.
+- A variable of type `Signal` holds any `class` object that implements `Signal`; calls go through a virtual table, deterministically (not dependent on memory addresses). When the concrete type is known at compile time the call is direct. A `struct` cannot implement an interface (it has no methods).
 - **Built-in interfaces:** `Eq` (`fn eq(self, other: Self) -> bool`), `Ord` (`fn cmp(self, other: Self) -> int`, returns `-1`, `0`, `1`; `Ord` implies `Eq`), `Num` (§10.6), `Display` (`fn to_string(self) -> string`). A `class` can `impl Eq`/`Ord`/`Display` itself to be used with `sort`, `contains`, interpolation.
 - `==` on a `class` is still identity; `array.contains` and `array.index_of` use `Eq.eq` if the `class` has `impl Eq`, otherwise identity.
 

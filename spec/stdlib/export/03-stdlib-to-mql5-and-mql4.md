@@ -29,7 +29,7 @@ Part of [export.md](../export.md) (index, levels and workflow). This table is th
 | `ta.highest/lowest`, `ta.highestbars/lowestbars`, `ta.crossover/under`, `ta.valuewhen`, `ta.barssince`, `ta.pivothigh/low`, `ta.zigzag`, statistics (`correlation`, `linreg`, `percentrank`, `median`, `mode`, `percentile_*`) | helper (`iHighest`/`iLowest` give the same index but are bar-shift based) | helper | `iHighest`, `iLowest` where possible | helper | helper |
 | `math.*` | `Math*` / `MathRound` with Glot's half-away-from-zero rule in the helper | exact / helper | | same | exact / helper |
 | `str.*` | `StringFormat`, `StringFind`, `StringSubstr`, helper for the rest | exact | | same | exact |
-| `array<T>`, `map`, `matrix` | dynamic arrays, `CHashMap<K,V>` (`Generic/HashMap.mqh`), `matrix`/`vector` | exact | | arrays, helper map, helper matrix | helper |
+| `array<T>`, `map`, `matrix` | dynamic arrays, helper map in `GlotRuntime.mqh` that keeps insertion order (`CHashMap` does not promise an order; decision 1.69), `matrix`/`vector` | helper | | arrays, helper map, helper matrix | helper |
 | `input.*` | `input` / `sinput` with `group` comments; enums for option lists | exact | | `extern`/`input` | exact |
 | `trade.*` | `CTrade` (`Trade/Trade.mqh`) with magic number and deviation | exact | | `OrderSend`, `OrderModify`, `OrderClose`, `OrderDelete` | exact |
 | `position(s).*`, `account.*`, `orders` | `PositionSelectByTicket`, `PositionGet*`, `AccountInfo*`, `OrderGet*` | exact | | `OrderSelect` loop, `AccountEquity()` | exact |

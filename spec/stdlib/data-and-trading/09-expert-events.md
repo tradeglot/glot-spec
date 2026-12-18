@@ -29,15 +29,23 @@ on_deinit(reason: string) { ... }                // once at the end
 | Event | Runs when | Parameters | Notes |
 | --- | --- | --- | --- |
 | `on_init` | Once, before every other event | | Time limit: 2 seconds (levels 1 and 2), 5 seconds (level 3); exceeding it gives `GLT-E0401`. Check the symbol, `input`, data readiness. If data is not enough for warm-up, wait (trading does not begin). Call `halt` if preflight (2.4) fails |
-| `on_tick(t)` | Every tick of the **primary symbol** (see the note under the table) | `t: Tick` (2.3): `bid`, `ask`, `last`, `volume`, `time`, `spread` | A backtest with no real ticks uses ticks simulated from M1 per `fill = mt5` (spec §9.4) |
+| `on_tick(t)` | Every tick of the **primary symbol** (see the note under the table) | `t: Tick` (2.3): `bid`, `ask`, `last`, `volume`, `time`, `spread` | A backtest with no real ticks uses ticks simulated from M1 per `fill = mt5` (spec §9.4, decision 1.52); simulated ticks have `volume = na` and `last = na`. `t` is the same value `data.tick()` returns during the handler |
 | `on_bar(tf)` | A bar of timeframe `tf` **closes** (confirmed) | `tf` constant | `tf` ≥ the smallest timeframe of the data. At call time, the built-in data and `data.series` see the bar that just closed |
-| `on_timer(every)` | Every `every` by the VM clock (`timenow`), minimum 1 second | | Backtest: by bar/tick time |
+| `on_timer(every)` | Every `every` by the VM clock (`timenow`), minimum 1 second | | Backtest: by bar/tick time. Schedule and missed firings: see "Timers" below |
 | `on_trade(ev)` | Every change in order or position state (9.4) | `ev: TradeEvent` | |
 | `on_deinit(reason)` | Once on stop | `reason: string` | Limit 2 seconds. `reason` values: `"user_stop"`, `"error"`, `"kill_switch"`, `"end_of_data"` (end of data in a backtest), `"version_change"`, `"limit_exceeded"`, `"broker_disconnect"` |
 
 Note on `on_tick`: the `universe` is fixed at load time, and an `expert` cannot add symbols while running. `on_tick(t)` fires for the primary symbol only; other symbols are read with `data.tick(s)` (decision 1.4).
 
 `on_bar(tf)` and the `each` block (spec §9.7): put `each s in universe` **inside** `on_bar`, not `on_bar` inside `each`.
+
+**Timers (decision 1.64).**
+
+- A timer is declared only by its block: `on_timer(every = 5m) { ... }`. `every` is a constant `duration` (a literal, `const` or `input`), a whole number of seconds and at least 1 second; otherwise `GLT-E0210`. A program cannot start, stop or change a timer while running; to pause, check a flag inside the block.
+- **Schedule:** a timer fires at every moment `T` with `T mod every == 0`, counted in milliseconds from the Unix epoch (UTC), from the first such moment after `on_init` ends. `every = 1h` fires on the hour, `every = 1d` at 00:00 UTC, whatever the start time.
+- **Clock:** backtests and catch-up use the data clock (the `time` of bars or ticks); paper and live use the runtime clock. `timenow` inside the handler is `T`. The data seen is the state after the last event before `T`.
+- **Missed firings are merged:** when the clock moves past several due moments at once (a bar-only backtest, a market gap, a slow handler), the timer fires **once**, for the latest due moment. In backtests this happens before the events of the data point that moved the clock, unless the due moment equals that point's time, in which case the priority table below applies.
+- Timers fire while the market is closed in paper and live, but a backtest has no clock between data points. Do not count timer firings to measure time; compare `timenow` with a stored `time`.
 
 ### 9.3 Call order when several events arrive at once
 
@@ -58,7 +66,7 @@ In summary, the order is `on_trade`, then `on_tick`, then `on_bar` (smaller time
 - A tick that fills an order: `on_trade(filled)` runs before the `on_tick` of that same tick.
 - While an `on_*` is running, new events are **queued** and do not interrupt. The queue holds at most 1,000 events; on overflow, old ticks are dropped (merged) and `on_trade` events are **never** dropped. Dropped ticks are logged; `GLT-R0501` when `on_tick` is persistently too slow (provisional, decision 3.11).
 - An `on_trade` produced by your own order in the same event (for example `trade.buy` in `on_tick` followed by an immediate fill) runs **after** the current `on_tick` ends, not nested inside it.
-- Several `on_trade` at the same moment: by increasing `order_id`.
+- Several `on_trade` at the same moment: by increasing `order_id`. Fills and exits found on one bar's price path (`trade` §4.17) are delivered in path order; at one path point, exits of open positions come before entries (decision 1.65).
 
 ### 9.4 `TradeEvent`
 
@@ -102,6 +110,18 @@ Meaning of `kind` (each cause maps to **exactly one** `kind`, no overlap; decisi
 - OCO cancellation sends `cancelled` with `cause = "oco_cancel"`.
 - `cause = "external"` marks changes made by the user or the broker **outside** the program (the user closes an order manually in the application, the broker liquidates); it accompanies the kind that describes the change (for a closure, `closed`).
 - A stock split during a run sends `kind = modified, cause = "corporate_action"` (2.1, decision 1.39).
+
+**Fields set for each `kind` (decision 1.65).** `kind`, `time`, `symbol`, `side` are always set. `side` is the side of the order, or of the position for `closed`, `stopped_out`, `tp_hit`. `time` is when the change happened (with `fill = pine`, the bar's `time`, `trade` §4.17). A field not listed for a kind is `na`.
+
+| `kind` | `order_id` | `id` | `position_id` | `qty` | `price` | `pnl` | `qty_remaining` | Other |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `filled`, `partial` | yes | yes | yes (the position opened or increased) | filled now | fill price | | position volume after | |
+| `closed`, `stopped_out`, `tp_hit` | yes (the closing order) | position's `id` | yes | closed now | close price | yes | position volume after | `cause`; `tp_index` for `tp_hit` |
+| `modified` | for a pending order | yes | for a position | `0` | | | | `cause` |
+| `cancelled`, `expired` | yes | yes | | unfilled volume | | | | `cause` for `cancelled` |
+| `rejected` | yes, if one was issued | yes | | requested volume | | | | `reason` |
+
+`tag` is set whenever the order or position has one.
 
 ```glot
 expert "Safety Net" (account = hedging)

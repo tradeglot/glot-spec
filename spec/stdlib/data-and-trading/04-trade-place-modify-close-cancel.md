@@ -309,6 +309,23 @@ fn trade.modify(
 - With `tp` as multiple levels: replaces the whole list of remaining levels; levels already hit are skipped, and percentages are computed on the volume still remaining.
 - Netting: `target` is the position's `id` (or the symbol), and modifying SL/TP applies to the whole position.
 
+**What can be modified (decision 1.62):**
+
+| Parameter | Open position | Pending order (not yet filled) | Partly filled pending order |
+| --- | --- | --- | --- |
+| `sl`, `tp`, `trailing`, `break_even` | Yes | Yes | Yes (apply to the filled part's position and to the rest when it fills) |
+| `price` | No | Yes | Yes (the unfilled rest) |
+| `trigger` | No | `stop_limit` before it triggers | No |
+| `size` | No (use `trade.close` or a new order) | Yes: the new total volume, computed and rounded as in 4.3 and 4.10 at modify time | No |
+| `expiry` | No | Yes | Yes |
+| `max_slippage` | Yes (used by the closing fills of SL, trailing) | Yes | Yes |
+
+- A parameter marked "No" that is passed with a value other than `keep`: rejected with `GLT-R2111` (`MODIFY_FIELD`); nothing changes. The side, the `type`, `id`, `oco` and `symbol` of an order cannot be modified: cancel and place a new order.
+- A modify is all or nothing: every new value is checked (price side `GLT-R2106`, `stops_level` and `freeze_level` `GLT-R2105`, past `expiry` `GLT-R2109`, risk gate) before any is applied.
+- A pending order keeps a distance `sl`/`tp` as a distance: when `price` changes, the provisional levels in `orders` are recomputed from the new `price`, and the final levels from the fill price (4.4).
+- A modify that changes nothing (every value equals the current one): `ok = true`, no `modified` event and no TGS-13 message.
+- **When it takes effect:** see 4.18.
+
 ```glot
 if position.size > 0 and position.pnl_r >= 1 {
     trade.modify("pb", sl = level(position.avg_price), reason = "move_to_be")
@@ -379,5 +396,55 @@ Summary (full detail in Appendix B). A message is emitted only when: the program
 | `trade.cancel`, `trade.cancel_all`, expiry, OCO cancel | `cancel` | |
 | Broker fills a pre-attached SL/TP | None | Followers have their own SL/TP from the distances sent in `open` |
 | Order blocked by the risk gate | None | Logged only |
+
+### 4.17 Pending orders in backtests and paper trading
+
+Live trading always triggers and fills pending orders at the broker. Backtests and paper trading follow these rules for `limit`, `stop`, `stop_limit` and for the SL and TP of positions (decision 1.60).
+
+**Price path.** The fill model walks a price path through each bar:
+
+| `fill` | Path inside one bar |
+| --- | --- |
+| `pine` | Four points: `open`, then the extreme nearer to `open`, then the other extreme, then `close`. When `high` and `low` are equally far from `open`, `low` comes first. Consecutive points are joined by straight segments: price passes through every value between them |
+| `mt5` | The ticks of the bar in time order. Real ticks are separate points with nothing between them. Ticks simulated from M1 (decision 1.52) are joined by straight segments like `pine` |
+
+The first point of every bar (and every real tick) is a **jump**: price did not pass through the values between it and the previous point. Path prices are bid prices; `ask = bid + spread` from the cost model (`ml-and-testing.md` §6.7). With spread 0, `fill = pine` gives TradingView's numbers.
+
+**Trigger conditions** (buy orders and the SL/TP of sell positions compare `ask`; sell orders and the SL/TP of buy positions compare `bid`):
+
+| Order | Triggers when |
+| --- | --- |
+| buy `limit` at `P` | `ask <= P` |
+| sell `limit` at `P` | `bid >= P` |
+| buy `stop` at `P` | `ask >= P` |
+| sell `stop` at `P` | `bid <= P` |
+| `stop_limit` | its `trigger` is reached as for a `stop`; from that point on it is a `limit` at `price` |
+| SL of a position | as a `stop` on the closing side at the SL level |
+| TP of a position | as a `limit` on the closing side at the TP level |
+
+**Fill price.** An order triggered on a segment fills at its level exactly. An order whose condition already holds at a jump fills at the price of that point: a gap through a `limit` or a TP gives a better price, a gap through a `stop` or an SL gives a worse price. `stop` orders and SL fills then take adverse slippage from the cost model; `limit` orders and TP fills never slip (`ml-and-testing.md` §6.7). A `stop_limit` triggered at a point where its limit condition already holds fills at that point's price. Backtests fill every pending order in full; `partial` comes only from a broker.
+
+**Activation.** An order placed while the program runs on a bar takes part from the **next** path point after the run: with `fill = pine`, the next bar's `open` (so an order placed at a bar's close can never fill on that bar); with `fill = mt5`, the next tick. `process_on_close` changes only market orders.
+
+**Several things on one bar.** The path is walked point by point, and everything is decided in path order:
+
+1. An entry that fills on the path gets its SL and TP at once (computed from the fill price, 4.4); they are checked on the rest of the same path, starting right after the fill (the rest of the segment the fill happened on counts).
+2. When several orders trigger at the same point, exits of open positions (SL, TP, trailing SL) go first, then pending entries by increasing `order_id`. SL and TP of one position cannot both hold at one point; if a level equals both, SL wins.
+3. A fill cancels the other orders of its `oco` group at once (4.9); they cannot fill later on the same path.
+4. Trailing SL and break-even move only at bar close (`fill = pine`) or per tick (`fill = mt5`), as in 4.6; a move takes effect from the next path point.
+
+**Expiry.** With `fill = mt5`, an order can fill on ticks with `time` before its expiry moment and expires at the first tick at or after it. With `fill = pine` the bar has no times inside it, so an order takes part in a bar only if its expiry is at or after the bar's `time_close`; otherwise it expires before the bar's path is walked. The `expired` event carries the expiry moment as `time`.
+
+**Event times.** With `fill = pine`, fills and exits on a bar's path carry the bar's `time` (TradingView convention); with `fill = mt5`, the tick's `time`.
+
+### 4.18 When changes take effect, and what `orders` shows
+
+Decision 1.61.
+
+- `trade.*` calls are applied in the order they are made. A `trade.modify` or `trade.cancel` may target an order placed earlier in the same run (by its `id`); the order is changed or removed before it ever becomes active.
+- In backtests and paper trading, a modify or cancel takes effect from the next path point (4.17): the next bar's `open` with `fill = pine`, the next tick with `fill = mt5`. An order cancelled on a bar cannot fill on the next bar. Live: when the broker confirms; until then the old values apply at the broker.
+- `orders`, `position`, `positions` are a **snapshot** taken when the program body or an `on_*` handler starts. Changes made by `trade.*` during that run appear in the next run (next bar, next event). Live, a new pending order appears once the broker has accepted it.
+- An order leaves `orders` when it fills in full, is cancelled, expires or is rejected. A `stop_limit` whose trigger was reached stays in `orders` with `triggered = true` (§5.3); there is no event for the trigger itself.
+- Each change produces its `on_trade` event (`expert`) and a `trade.events` entry (`strategy`): `modified` with `cause = "modify"`, `cancelled`, `expired`, `filled`, `partial` (§9.4).
 
 ---
