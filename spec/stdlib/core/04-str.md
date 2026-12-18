@@ -4,7 +4,7 @@ Part of [core.md](../core.md) (index, conventions and contents).
 
 ## 4. `str`
 
-`string` is an immutable UTF-8 string. **Indexes and lengths count Unicode characters (code points, "scalar values"), not bytes**, and not displayed grapheme clusters. Indexes start at 0. The maximum length of a string is 1,000,000 code points; exceeding it is error `GLT-E0217` (provisional, decision 3.7). There is no automatic Unicode normalization: a precomposed `"é"` and `"e" + combining acute` are two different strings; `str.normalize` is explicit (decision 1.32).
+`string` is an immutable UTF-8 string. **Indexes and lengths count Unicode characters (code points, "scalar values"), not bytes**, and not displayed grapheme clusters. Indexes start at 0. The maximum length of a string is 1,000,000 code points; exceeding it is error `GLT-E0217` (decision 3.7). There is no automatic Unicode normalization: a precomposed `"é"` and `"e" + combining acute` are two different strings; `str.normalize` is explicit (decision 1.32).
 
 ### 4.1 Basics
 

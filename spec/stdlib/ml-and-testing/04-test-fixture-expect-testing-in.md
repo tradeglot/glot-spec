@@ -160,18 +160,18 @@ test "SL is always below the entry price for buy orders" {
 ```
 
 - `forall(x in a..=b) { ... }` runs the body for each integer value of `x`. Under the common convention (`a..b` half-open, `a..=b` includes `b`; spec §6), `1..=100` gives exactly 100 cases (1 to 100); `1..100` gives only 99.
-- At most 1,000 cases per `forall` and 3 nested `forall` blocks in total (provisional, decision 3.2).
+- At most 1,000 cases per `forall` and 3 nested `forall` blocks in total (decision 3.2).
 - On failure it reports the smallest failing `seed` and the input values; rerunning with exactly that seed reproduces the failure.
 - It can iterate over several parameters: `forall(seed in 1..=20, len in [10, 20, 50])`.
 - Commonly useful properties: orders do not exceed `max_open_positions`; no orders outside `trading_hours`; risk per trade `<= risk_pct` plus lot-rounding tolerance; equity is never negative when no leverage is used; two runs give identical results (determinism).
 
 ### 4.7 Time and step limits
 
-| Item | Default (provisional, decision 3.2) |
+| Item | Default (decision 3.2) |
 | --- | --- |
 | Time per `test` (wall clock, marketplace reference machine) | 10 seconds; adjustable with `timeout` up to 60 seconds |
 | Steps per bar | Per the program's package (spec §13) |
-| Total bars per `test` | 200,000 |
+| Total bars per `test` (every `run` of the test counted together, `forall` cases included) | 200,000 |
 | Total time of a package's test suite on the marketplace | 120 seconds |
 
 Exceeding a limit: the test fails with `GLT-E1006`. The wall clock only decides pass or fail and never changes the result of any run (same principle as the step limit).

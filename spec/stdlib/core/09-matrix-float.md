@@ -59,7 +59,7 @@ fn matrix.avg(m: matrix<float>) -> float
 
 - `mul`: `c[i][j] = Σ_k a[i][k] × b[k][j]`, three loops `i`, `j`, `k` increasing, accumulating from `0.0`.
 - `det`, `inverse`, `solve`: **Doolittle LU decomposition with partial pivoting**. At step `k` choose the row `p ≥ k` with the largest `|a[p][k]|`, and **on a tie choose the row with the smallest index**; swap rows, then eliminate. `det = permutation sign × product of the diagonal of U`, multiplied in increasing `k` order. `inverse` and `solve` do forward and backward substitution for each column. No other algorithm is used.
-- **Singular** when a pivot has `|u[k][k]| ≤ n × epsilon × max|a|` (`epsilon = 2.220446049250313e-16`, `max|a|` is the largest absolute element of the original matrix). An all-zero matrix is singular. In other words, a nearly singular (ill-conditioned) matrix also counts as singular; to inspect it, `det` still returns a value near 0 without reporting an error (provisional, decision 3.6).
+- **Singular** when a pivot has `|u[k][k]| ≤ 100 × n × epsilon × max|a|` (`epsilon = 2.220446049250313e-16`, `max|a|` is the largest absolute element of the original matrix; for `rank` of a rectangular matrix `n = max(rows, cols)`). An all-zero matrix is singular. In other words, a nearly singular (ill-conditioned) matrix also counts as singular; to inspect it, `det` still returns a value near 0 without reporting an error. The factor 100 absorbs the rounding left in the pivot of an exactly rank-deficient matrix, which reaches about 80 × n × epsilon × max|a| (decision 3.6).
 - `sum` adds in row-then-column order; `avg = sum / (rows × cols)`.
 
 ### 9.1 Shape, copies and element order (decision 1.54)

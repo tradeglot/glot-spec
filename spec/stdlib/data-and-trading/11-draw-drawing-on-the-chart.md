@@ -48,7 +48,7 @@ fn plot(
 - Value `na`: not drawn (or a break if `join = false`).
 - `color` accepts a color series to change per bar: `color = close > open ? color.up : color.down`.
 - The return type `PlotHandle` is used for `fill`.
-- At most **64** `plot*` calls per program (shared across `plot`, `plotshape`, `plotchar`, `plotcandle`, `plotbar`); exceeding: `GLT-E0613` (provisional, decision 3.13).
+- At most **64** `plot*` calls per program (shared across `plot`, `plotshape`, `plotchar`, `plotcandle`, `plotbar`); exceeding: `GLT-E0613` (decision 3.13).
 - Values are written to the data window (`display.data_window`); users turn off individual plots in settings.
 
 ### 11.3 `plotshape`, `plotchar`, `plotcandle`, `plotbar`
@@ -220,7 +220,7 @@ fn table.delete(t: Table) -> void
 ```
 
 - `TablePos`: `top_left`, `top_center`, `top_right`, `middle_left`, `middle_center`, `middle_right`, `bottom_left`, `bottom_center`, `bottom_right`. **One table** per position; creating a second table at an occupied position replaces the old one.
-- Cell indexes start at 0. A cell out of range: `GLT-E0213`.
+- Cell indexes start at 0. A cell out of range: `GLT-E0213`. At most 20 columns and 50 rows: a larger `table.new` is `GLT-E0217` (decision 3.13).
 - A table is pinned to the chart frame and does not drift with bars.
 - Colors: `bgcolor = na` means transparent.
 - Information displayed in a table (for example `trades.stats` statistics) is for viewing only; it contains **no** sensitive data (the account number is not available, §6.2).
@@ -232,9 +232,9 @@ fn table.delete(t: Table) -> void
 | `label` | 500 | Oldest deleted (spec §9.2) |
 | `line` | 500 | Oldest deleted |
 | `box` | 500 | Oldest deleted |
-| `polyline` | 100 (each at most 10,000 points) (provisional, decision 3.13) | Oldest deleted |
+| `polyline` | 100 (each at most 10,000 points) (decision 3.13) | Oldest deleted |
 | `linefill` | 500 | Oldest deleted |
-| `table` | 9 (one per position); at most 20 columns × 50 rows, 1,000 cells (provisional, decision 3.13) | Cell out of range: `GLT-E0213` |
+| `table` | 9 (one per position); at most 20 columns × 50 rows, 1,000 cells (decision 3.13) | Cell out of range: `GLT-E0213`; `table.new` with more columns or rows: `GLT-E0217` |
 | `plot*` (combined) | 64 | `GLT-E0613` |
 | `hline` | 32 | `GLT-E0613` |
 | `fill` | 32 | `GLT-E0613` |

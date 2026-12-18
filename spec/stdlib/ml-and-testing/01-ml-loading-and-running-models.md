@@ -145,9 +145,9 @@ const model = ml.load("gold_breakout.glotml", allow_na = true, scaler = true)
 
 ### 1.6 Step cost
 
-Cost counts toward the package's step limit (spec §13) and appears in the performance report. Step-cost constants per operator and the warning at 25% of the step limit are provisional (decision 3.1).
+Cost counts toward the package's step limit (spec §13) and appears in the performance report. Step-cost constants per operator and the warning at 25% of the step limit are decided (decision 3.1): a step of a model operator is priced to take about as long as a step of the rest of the program, so one step limit bounds both.
 
-| Operator | Cost (step units; provisional, decision 3.1) |
+| Operator | Cost (step units; decision 3.1) |
 | --- | --- |
 | `MatMul`, `Gemm` | `ceil(m * k * n / 16)` |
 | 1-D `Conv` | `ceil(in_channels * out_channels * kernel_size * out_length / 16)` |

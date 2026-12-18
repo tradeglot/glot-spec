@@ -18,7 +18,7 @@ fn log.error<F: Display>(msg: string, fields: F = {})
 - `log.error` does **not** stop the program; to stop it, let a run-time error happen naturally or use the `risk` block.
 - No secrets: `fields` containing a field named `password`, `token`, `key`, or `secret` are masked as `***` before storing.
 
-Limits (provisional, decision 3.3):
+Limits (decision 3.3):
 
 | Limit | Value |
 | --- | --- |
@@ -174,8 +174,9 @@ struct RepaintReport {
 }
 ```
 
+- Values are compared exactly: both runs are deterministic (spec §12), so equal means bit-equal, and `na` equals only `na`. There is no tolerance and no count threshold: one difference decides, and `status` is the worst classification over all compared bars (decision 3.5).
 - `calc_on = close`: every difference is `fail`.
-- `calc_on = tick`: a signal that changes inside the bar is allowed if the signal fixed at bar close matches history; a change after the bar closes is `fail`; otherwise `warn` (warn/fail thresholds are provisional, decision 3.5).
+- `calc_on = tick`: a signal that changes inside the bar is allowed (no difference) if the signal fixed at bar close matches history; a signal or order that differs from history after the bar closes is `fail`; any other difference (a `plot` value that changes while the bar runs, with the closed-bar value matching history) is `warn`.
 - A marketplace report must include the `repaint_check` result (spec §18).
 
 ### 6.7 Costs
@@ -238,7 +239,7 @@ Conventions: `N` closed trades; `pnl_i` is the profit and loss of trade `i` **af
 - Every `money` metric uses fixed decimals; ratio metrics use `float` with a fixed accumulation order (deterministic).
 - **Report contents and formatting** (decision 1.106). The report file is glot-report 1.0, a separate open format ([glot-report-schema](https://github.com/tradeglot/glot-report-schema)); the Glot side fixes what goes in it:
   - **Numbers as strings.** Money amounts have exactly the currency's minor-unit digits (`"11.00"` in USD, `"11"` in JPY), prices exactly the symbol's `digits` (`"2034.50"` for a 2-digit symbol), quantities exactly the decimals of `qty_step`. Plain digits and one `.`, a leading `-` for negative values, no `+`, no exponent, no group separator (the international format 4,116.40 is for display only). Each value is rounded once, half away from zero (decisions 1.24, 1.25).
-  - **Trade order.** Closed trades are listed by exit time; trades that close at the same moment (several exits at one path point, a `close_all`, `end_of_data`) are ordered by entry time, then by entry `order_id`. `trades.closed` uses the same order (`data-and-trading.md` §5.4).
+  - **Trade order.** Closed trades are listed by exit time; trades that close at the same moment (several exits at one path point, a `close_all`, `end_of_data`) are ordered by entry time, then by the order in which the entries filled (decision 1.117; market and pending orders number their ids separately, so `order_id` does not give this order). `trades.closed` uses the same order (`data-and-trading.md` §5.4).
   - **Warnings.** `warnings` lists the run's `GLT-W` codes. Rejections (`GLT-R` codes from the risk gate or the order checks) are not listed one by one: the report has one `warnings` entry per rejection code that occurred, in order of first occurrence, whose message gives the number of orders it rejected. Each rejection itself is in the replay log and in `trade.events`.
 
 ### 6.9 Error codes (proposed)

@@ -4,7 +4,7 @@ Part of [ml-and-testing.md](../ml-and-testing.md) (index, conventions and conten
 
 ## 5. `replay`: replay and trade explanation
 
-Builds on spec §17. A session runs deterministically, so a replay gives results identical to the original; every `K` bars (default 500) the runtime records a hash of the VM state. The replay compares this hash: a mismatch is error `GLT-E1301` (corrupt log or different compiler version). The checkpoint interval is provisional (decision 3.4).
+Builds on spec §17. A session runs deterministically, so a replay gives results identical to the original; every `K` bars (default 500) the runtime records a hash of the VM state. The replay compares this hash: a mismatch is error `GLT-E1301` (corrupt log or different compiler version). The checkpoint interval is decided (decision 3.4): going back to any bar replays at most 499 bars from the nearest checkpoint.
 
 ### 5.1 API
 

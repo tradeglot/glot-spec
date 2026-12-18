@@ -165,10 +165,10 @@ Spec §5 defines `var` (restored to the start of the bar on each tick) and `vari
 
 **Save on stop and restore on restart (paper, live):**
 
-- During a session, the runtime saves a **checkpoint**: the value of every `var`, `varip`, the `expert`'s program-level variables, the state of `ta.*` functions, the `risk` counters (daily loss, trades today, losing streak, kill-switch time), the cumulative `trades.stats`. It writes a checkpoint every 500 bars and on shutdown (decision 1.45; provisional, decision 3.4). The data sits with the replay log (spec §17) and belongs to the user.
+- During a session, the runtime saves a **checkpoint**: the value of every `var`, `varip`, the `expert`'s program-level variables, the state of `ta.*` functions, the `risk` counters (daily loss, trades today, losing streak, kill-switch time), the cumulative `trades.stats`. It writes a checkpoint every 500 bars and on shutdown (decisions 1.45, 3.4). The data sits with the replay log (spec §17) and belongs to the user.
 - When restarting **the same package** (same `package_hash`) with the **same parameters**: load the latest checkpoint, reload data from that moment, **replay the missing bars** to catch up in a catch-up phase (no orders are sent again for the old bars: orders during catch-up are **blocked**, with `GLT-R0502` "catching up"), then continue running.
 - Different package or parameters: `var` is not restored; a fresh start, but real `positions`/`orders` are still read from the broker (positions are not abandoned). The program is responsible for handling "orphan" positions in `on_init`.
-- The program has **no** direct read/write to checkpoints and no file-saving function (spec §12). The checkpoint size is capped at the resource level's memory limit (64/128/512 MB); exceeding it gives `GLT-E0401` (provisional, decision 3.14).
+- The program has **no** direct read/write to checkpoints and no file-saving function (spec §12). The checkpoint size is capped at the resource level's memory limit (64/128/512 MB); exceeding it gives `GLT-E0401` (decision 3.14). A checkpoint holds part of the running VM's state, which the same limit already caps, so a run that stays within its level always has a checkpoint that fits.
 - Backtests do not restore (they run from the start).
 
 ---
