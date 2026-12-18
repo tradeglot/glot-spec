@@ -50,8 +50,8 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
 | `GLT-E0301` | `risk_pct` without `sl` | spec §14; `data-and-trading.md` §4.2 | Add `sl` |
-| `GLT-E0311` | `price` or `trigger` supplied with a `type = market` order | `data-and-trading.md` §4.2, A.1 | Remove `price` and `trigger` |
-| `GLT-E0312` | Pending order missing `price` (or `trigger` for `stop_limit`) | `data-and-trading.md` §4.2, A.1 | Add `price` (and `trigger`) |
+| `GLT-E0311` | `price` or `trigger` supplied with a `type = market` order (the literal `na` counts as not supplied); compile time when `type` is a literal, run time when it is computed (decisions 1.109, 1.110) | `data-and-trading.md` §4.2, A.1 | Remove `price` and `trigger` |
+| `GLT-E0312` | Pending order missing `price` (or `trigger` for `stop_limit`), or given as `na`; compile time when `type` is a literal, run time when it is computed (decision 1.110) | `data-and-trading.md` §4.2, A.1 | Add `price` (and `trigger`) |
 | `GLT-E0313` | `dist.r(n)` or `r(n)` used outside a context that has `sl` | `data-and-trading.md` §4.4, §7.1, A.1 | Add `sl` to the order, or use another kind of distance |
 | `GLT-E0314` | `tp` levels out of order (must move progressively farther), or percentages total more than 100% | `data-and-trading.md` §4.5, A.1 | Reorder the levels, reduce the percentages |
 | `GLT-E0315` | `trail(...)` missing or has an extra `dist`/`follow` (exactly one is required) | `data-and-trading.md` §4.6, A.1 | Choose one of the two |
@@ -181,7 +181,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 | `GLT-W1101` | Portability score below 80 | spec §14, §19 | See the list of fixes in the portability score report |
 | `GLT-W1205` | Number of parameter trials is large relative to the number of trades (prone to overfitting) | `ml-and-testing.md` §6.9 | Reduce the number of parameters tried or add data |
 | `GLT-W1301` | Exporter: exported code behaves differently from Glot (level `approx`); details in the export report | `export.md` §4.2 | Compare a backtest on the target with the Glot run |
-| `GLT-W1302` | Exporter: close to a soft limit of the target (Pine request calls, loop time, `max_bars_back`, compile size) | `export.md` §4.2 | Test on the target; simplify if it fails |
+| `GLT-W1302` | Exporter: close to a soft limit of the target (Pine request calls, loop time, `max_bars_back`, compile size); for history depth, a literal index or `history` cap of 4,000 or more (decision 1.116) | `export.md` §4.2 | Test on the target; simplify if it fails |
 | `GLT-W1303` | Exporter: MQL code reads another timeframe or symbol whose history must be loaded in the terminal | `export.md` §4.2 | Load that history before running |
 | `GLT-W1304` | Exporter: `reason` truncated to the 31-character MQL order comment | `export.md` §4.2 | Shorten `reason` |
 

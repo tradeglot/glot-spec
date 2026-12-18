@@ -1,7 +1,7 @@
 # Glot Language Specification 0.3 (draft)
 
 Status: **draft for review** · 2026-12-03 · Replaces 0.2 (review fixes; grammar frozen for Glot 1.0) · 0.2 replaced 0.1 · Licensed under CC BY 4.0 (see `LICENSE` at the repository root).
-Every syntax form, function name and error code here is a proposal; there is no compiler yet.
+Every syntax form, function name and error code here may still change before Glot 1.0. A reference implementation exists: an early implementation runs in Glot Studio (Beta) and passes the public TGS-1 conformance suite in TradeGlot Standards; ambiguities it reports are settled in the decision log ([stdlib/decisions.md](stdlib/decisions.md)) on the way to the 1.0 release candidate.
 
 **New in 0.3:** grammar fixes found by checking every example against `grammar.ebnf` (§21); source files declare `glot 0.3`, and `glot 0.2` files compile unchanged.
 
@@ -100,7 +100,8 @@ strategy "Gold Breakout" (
 
 - One value per bar. `x` or `x[0]` is the current bar, `x[1]` is the previous bar.
 - A program-level variable that takes its value from a series is itself a `series`. The type is inferred and rarely needs to be written.
-- History depth is inferred from the largest visible index. A dynamic index must declare a cap: `history(x, max = 500)`.
+- History depth is inferred from the largest visible index. A dynamic index must declare a cap: `history(x, max = 500)`. The same depth limit (§13) holds for every series, inside functions too (decision 1.115).
+- An index that is `na` gives `na` (`x[na]`); an `na` array index is an error instead (decision 1.111).
 
 ### 4.3 Missing value `na`
 
@@ -292,7 +293,7 @@ trade.buy(
     sl     = dist.atr(14, 1.5),      // dist.price | dist.points | dist.pips | dist.atr | level(4100.0)
     tp     = dist.atr(14, 3.0),
     type   = market,                 // market | limit | stop
-    price  = na,                     // required for limit, stop
+    price  = na,                     // required for limit, stop; na on a market order is the same as leaving it out
     id     = "pb",
     max_slippage = dist.price(1.5),
     reason = "pullback_long"
@@ -306,6 +307,7 @@ trade.cancel("pb", reason = "setup_expired")
 
 - **Size:** `risk_pct(x)` is the percentage of equity lost if SL is hit (SL required). `equity_pct(x)` is the percentage of equity as notional. `lots(x)` is allowed, but the bot is marked "not portable": it cannot export TGS-13 signals (warning `GLT-W0301`).
 - **Distance (label `dist`):** `dist.price(x)` in price units, `dist.points(n)` in the symbol's smallest price step (like MQL's `_Point`), `dist.pips(n)` in pips, `dist.atr(len, mult)` in ATR at the time of the order. Any expression with the `dist` label (for example `range * 2`) can be used directly for `sl`, `tp`, `max_slippage`.
+- **Order kind and price:** a `limit` or `stop` order needs `price`; a `market` order takes none (`GLT-E0311`, `GLT-E0312`). Writing the literal `price = na` on a market order, as above, is the same as leaving it out. Both errors are found at compile time when `type` is a literal, and when the call runs when `type` is computed (decisions 1.109, 1.110).
 - **Distance-based SL/TP** is computed from the real fill price, so it is correct on every broker even when prices differ. `level(x)` is an absolute price level.
 - Read state (read-only): `position.size` (`qty`), `position.side`, `position.avg_price` (`price`), `position.pnl` (`money`), `orders`, `account.equity` (`money`), `account.currency`.
 - **Order explanation:** `reason` is required for `strategy` and `expert` listed on the marketplace. The runtime automatically captures the values of the variables that led to the entry condition (§17).
@@ -477,6 +479,8 @@ A hosted service runs programs at one of three resource levels. Level names, pri
 | `on_init` time | 2 seconds | 2 seconds | 5 seconds |
 
 Running on the user's machine (desktop, browser): level 3 limits apply, because a local run uses no server capacity (decision 1.53).
+
+The maximum history applies to every series alike: program-level series, function parameters and locals, the hidden series of `(expr)[n]`, and `history(x, max)` (`max` at most 50,000). A program whose deepest index or `history` cap is above the run's level does not start (`GLT-E0401` before the first bar); there is no smaller limit inside functions (decision 1.115).
 
 **Limits only decide whether a program can run; they never change results.** The same code package, if it runs at two levels, gives identical results. The compiler estimates cost at compile time and emits a cost record (95th-percentile steps per bar, peak memory, and the minimum level that can run the program); a published program's listing shows the minimum level plus the two numbers. There is no new syntax in the language: cost is a build artifact, not source code (decision 1.2).
 

@@ -19,8 +19,8 @@ New codes are **proposals**; the library-wide error registry (including these co
 | `GLT-E0222` | Malformed `session(...)` string | See 3.1 |
 | `GLT-E0223` | Exceeds the resource level's `data.series` count | Reduce symbols/timeframes or run at a higher resource level |
 | `GLT-E0301` (existing) | `risk_pct` without `sl` | Add `sl` |
-| `GLT-E0311` | `price`/`trigger` with `type = market` | Remove |
-| `GLT-E0312` | Missing `price` (or `trigger`) for a pending order | Add |
+| `GLT-E0311` | `price`/`trigger` other than the literal `na` with `type = market`; compile time for a literal `type`, run time otherwise (decisions 1.109, 1.110) | Remove |
+| `GLT-E0312` | Missing or `na` `price` (or `trigger`) for a pending order; compile time for a literal `type`, run time otherwise (decision 1.110) | Add |
 | `GLT-E0313` | `dist.r` or `r(n)` outside a context with `sl` | Add `sl` or use another kind |
 | `GLT-E0314` | `tp` levels out of order or total percentage > 100% | Sort, reduce |
 | `GLT-E0315` | `trail` missing or has extra `dist`/`follow` | Choose one |

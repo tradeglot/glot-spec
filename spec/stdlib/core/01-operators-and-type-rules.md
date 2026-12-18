@@ -166,16 +166,17 @@ fn int(x: float) -> int
 ```
 
 - `float(x)` keeps the label: `float(position.avg_price)` is `float<px>`. For a value that is already `float`, nothing changes.
-- `int(x)` **rounds toward 0**: `int(2.9) = 2`, `int(-2.9) = -2`. It accepts only an unlabeled `float`; a labeled value must first be stripped with `.raw`. If `x` is `±inf` or outside the `int` range, the error is `GLT-E0218`.
+- `int(x)` **rounds toward 0**: `int(2.9) = 2`, `int(-2.9) = -2`. It accepts only an unlabeled `float`; a labeled value must first be stripped with `.raw`. If `x` is outside the `int` range, the error is `GLT-E0218`.
 - Other rounding: `math.round`, `floor`, `ceil`, `trunc` (§3) return `float`; for an `int` wrap as `int(math.round(x))`.
 - `string` to number: `str.to_number`. Number to `string`: `str.to_string` or interpolation.
 - `price(x)`, `qty(x)`, `money(x, cur)`: §2.
 
 ### 1.4 `float` and special values
 
-- NaN is **never** observable. A calculation that would produce NaN returns `na`: `0.0/0.0`, `inf - inf`, `sqrt(-1)`, `log(-1)`.
+- **Glot has no infinity** (decision 1.114): every `float` a program sees is finite or `na`. There is no `math.inf` constant; for the start of a running minimum or maximum use `math.float_max` or `-math.float_max` (§3.6).
+- NaN is **never** observable. A calculation that would produce NaN returns `na`: `0.0/0.0`, `sqrt(-1)`, `log(-1)`.
 - `x / 0.0` with finite `x` returns `na` (not ±inf). `int / 0` is error `GLT-E0214` (§1.5). (decision 1.18)
-- Overflow out of finite `float` (a result above 1.797e308) returns `na`. The only source of infinity is the constants `math.inf` and `-math.inf`; comparisons, `min`, `max` work normally with them. (decision 1.18)
+- Overflow out of finite `float` (a result above 1.797e308 in magnitude) returns `na`, and so does any other result that would be infinite. (decisions 1.18, 1.114)
 - `-0.0` and `0.0` compare equal; string formatting always prints `0`.
 - `==` on `float` compares the exact bit value (no tolerance). Use `math.abs(a - b) <= eps` when needed.
 
@@ -227,7 +228,8 @@ x[n]            // the value of x n bars ago; x[0] = current bar
 - `n` is an `int` ≥ 0. A negative constant is compile error `GLT-E0211` (looking into the future is forbidden). If there is not enough history the result is `na`.
 - `n` is a constant or `simple int`: the history depth is inferred automatically. A dynamic `n` (changes per bar) not passed through `history`: error `GLT-E0202`.
 - `(a + b)[1]` is valid: the compiler creates a hidden series for the expression. If that expression contains a `[stateful]` function, it must still be evaluated every bar (rule `GLT-E0201`).
-- `x[n]` with `n` equal to `na` gives `na`.
+- `x[n]` with `n` equal to `na` gives `na`, and so does `h[i]` of a `history` with `i` equal to `na` (no error, as with too little history). An array index that is `na` is instead error `GLT-E0213` (§7; decision 1.111).
+- **History depth** (decision 1.115): every series keeps as many past values as its largest literal index needs (or `max` for `history`), up to the resource level's maximum history (5,000, 10,000 or 50,000 bars, spec §13). The rule is the same for program-level series, function parameters and locals, and the hidden series of `(a + b)[1]`; there is no separate limit inside functions. A program that needs more history than its run's level allows does not start: `GLT-E0401` before the first bar, naming the series.
 - An index `a[i]` on an **array** is array access (§7), not a time series; the compiler distinguishes them by the type of `a`.
 
 ```
@@ -237,7 +239,7 @@ fn history(x: series<T>, max: simple int) -> history<T>
    [reference: Pine v6 x[i] with dynamic i · MQL5 buffer index iClose(...,i)]
 ```
 
-`h[i]` returns the value `i` bars ago, and `i` may be dynamic. `max` is the cap, `1 ≤ max ≤ 50,000` (not above the resource level's "maximum history", spec §13). `i > max` or `i < 0` is run-time error `GLT-E0211`. `history` must be created outside branches (rule `GLT-E0201`).
+`h[i]` returns the value `i` bars ago, and `i` may be dynamic. `max` is the cap, `1 ≤ max ≤ 50,000`; outside that range it is `GLT-E0211` at compile time. A `max` above the run's resource level's maximum history (spec §13) stops the program before the first bar with `GLT-E0401`, as for any series (decision 1.115). `i > max` or `i < 0` is run-time error `GLT-E0211`. `history` must be created outside branches (rule `GLT-E0201`).
 
 ```glot
 let h = history(close, max = 500)

@@ -95,7 +95,7 @@ p.step -> float<dist>
 ```
 
 - `price(x)` rounds `x` to a multiple of the price step according to `mode`. `mode = toward_safety` requires `side = buy | sell` (type `Side` of `data-and-trading.md` §4.2); omitting it is compile error `GLT-E0211`.
-- `x` is `na`, `inf` or outside the 128-bit range: `na` or error `GLT-E0211`; `na` gives `na`.
+- `x` is `na` or outside the 128-bit range: `na` or error `GLT-E0211`; `na` gives `na`.
 - Indicators run on `float`; the runtime calls `price(x)` with `mode = nearest` automatically when a `float<px>` enters a place that needs `price` (order argument `level(x)`, limit/stop prices, SL/TP). An SL can be written explicitly as `level(price(x, mode = toward_safety, side = buy))`.
 - `p.to_float()` converts to `float<px>` by rounding to nearest (exact when `ticks × step` is representable).
 - **Arithmetic:** `price ± dist` gives `price` (`dist` is converted to a number of steps with `nearest`); `price - price` gives `dist`; `price` with a `price` of a different symbol is an error. Comparing `price` with `price` compares the integer `ticks`; `price` with `float<px>` is compared exactly with rational numbers, with no rounding (decision 1.22).

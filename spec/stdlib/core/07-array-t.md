@@ -7,7 +7,7 @@ Part of [core.md](../core.md) (index, conventions and contents).
 An ordered array with a variable size, indexed from 0.
 
 - **Creation:** `array.new<T>(n, init)`, `array<T>()` (an empty array, as in spec §4.5), `array.from(a, b, c)`, or the literal `[1, 2, 3]`.
-- **Access:** `a[i]` reads, `a[i] = v` writes; equivalent to `a.get(i)`, `a.set(i, v)`. An index outside `[0, size)` (including negative) is run-time error `GLT-E0213`; **a negative index does not count from the end**.
+- **Access:** `a[i]` reads, `a[i] = v` writes; equivalent to `a.get(i)`, `a.set(i, v)`. An index outside `[0, size)` (including negative) is run-time error `GLT-E0213`; **a negative index does not count from the end**. An index that is `na` is also `GLT-E0213`, for reading and for writing; only `get_or` returns its default (decision 1.111). This differs from a history index, where `x[na]` gives `na` (§1.7).
 - **Size limit: 100,000 elements** (provisional, decision 3.7). Exceeding it on creation or when adding is error `GLT-E0217`. Note: memory is still capped per resource level (spec §13).
 - **Copying:** an array is a **reference object**: `let b = a` points to the same array; changes through `b` are visible through `a`. Copy with `a.copy()` (a shallow copy: `struct` elements are copied by value, `class` elements keep the same reference, see §10). `let` only forbids reassigning the name, not modifying the contents.
 - **Keeping across bars:** an array declared with `var` persists across bars; on a not-yet-closed bar, the contents are restored to the start of the bar on every tick (like `var`), while `varip` does not restore (spec §5).
@@ -89,7 +89,7 @@ fn array.reverse(a: array<T>) -> void
 ```
 
 - **Stable sort** (merge sort): two equal elements keep their original order, so `sort_by` is deterministic. Complexity O(n log n), cost counted toward the step limit.
-- `float`: `na` sorts last; the order uses ordinary `<` (every finite value and `±inf` has a total order). `string` compares by code point.
+- `float`: `na` sorts last; the order uses ordinary `<` (every `float` other than `na` is finite, so the order is total). `string` compares by code point.
 - There is no `sort_indices`; use `sort_by` on an array of pairs or an array of indexes.
 
 ```glot

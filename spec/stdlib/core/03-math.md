@@ -87,7 +87,7 @@ fn math.hypot(a: T, b: T) -> T               where T: float<U>
    [na: overflow → na] [reference: Pine v6 math.sqrt(a*a + b*b) · MQL5 (none)]
 ```
 
-- `sqrt` is exact per IEEE. `pow(x, y)` uses `libm::pow`; special cases: `pow(x, 0) = 1`, `pow(1, y) = 1` (even for `y = inf`).
+- `sqrt` is exact per IEEE. `pow(x, y)` uses `libm::pow`; special cases: `pow(x, 0) = 1`, `pow(1, y) = 1`; a result too large for `float` is `na` (§1.4).
 - `pow(x, n)` with a small constant `int` `n` still calls `libm::pow` (no expansion into repeated multiplication) so results are consistent.
 - `hypot` is computed without intermediate overflow, following `libm`.
 
@@ -111,7 +111,7 @@ fn math.toradians(d: float) -> float
    [reference: Pine v6 math.toradians · MQL5 d * M_PI / 180]
 ```
 
-- Angles are in radians. `sin`, `cos`, `tan` accept any finite `float` (with exact argument reduction, as in `libm`); `±inf` gives `na`.
+- Angles are in radians. `sin`, `cos`, `tan` accept any `float` (with exact argument reduction, as in `libm`); every `float` is finite (§1.4).
 - `todegrees(r) = r * (180.0 / pi)` and `toradians(d) = d * (pi / 180.0)`, computed in exactly this order (the constant `180.0 / pi` is computed once, not merged).
 
 ### 3.6 Constants
@@ -121,7 +121,6 @@ fn math.toradians(d: float) -> float
 | `math.pi` | 3.141592653589793 |
 | `math.e` | 2.718281828459045 |
 | `math.phi` | 1.618033988749895 |
-| `math.inf` | +∞ (`-math.inf` is −∞) |
 | `math.int_max`, `math.int_min` | 9223372036854775807, -9223372036854775808 |
 | `math.float_max` | 1.7976931348623157e308 |
 | `math.epsilon` | 2.220446049250313e-16 (distance to the next number above 1.0) |
@@ -139,7 +138,7 @@ fn math.fix_range(x: float, lo: float, hi: float, fallback: float) -> float
    [na: x outside [lo, hi] or na → fallback] [reference: Pine v6 (none) · MQL5 (none)]
 ```
 
-`is_finite(x)` is true when `x` is neither `na` nor `±inf`. To test for `na` use `x is na` (there is no `is_na` function).
+`is_finite(x)` is true when `x` is not `na`; since Glot has no infinity (§1.4, decision 1.114) it is the same as `x is not na`, and is kept for code converted from MQL5 `MathIsValidNumber`. To test for `na` use `x is na` (there is no `is_na` function).
 
 ### 3.8 Array sum and average
 

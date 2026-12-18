@@ -244,7 +244,7 @@
 "math.idiv" = "Integer division rounded toward zero."
 "math.int_max" = "Largest int: 9223372036854775807."
 "math.int_min" = "Smallest int: -9223372036854775808."
-"math.is_finite" = "True when x is a finite number (not infinite and not na)."
+"math.is_finite" = "True when x is not na (Glot has no infinity, so every other float is finite)."
 "math.min" = "Smallest of two or more values; na if any argument is na."
 "math.pow" = "x raised to the power y; na outside the defined domain."
 "math.random" = "Deterministic pseudo-random float in [0, 1) for a given seed."

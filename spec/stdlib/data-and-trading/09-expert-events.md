@@ -39,6 +39,13 @@ Note on `on_tick`: the `universe` is fixed at load time, and an `expert` cannot 
 
 `on_bar(tf)` and the `each` block (spec §9.7): put `each s in universe` **inside** `on_bar`, not `on_bar` inside `each`.
 
+**`on_bar(tf)` above the chart timeframe (decisions 1.112, 1.113).**
+
+- The chart's bars are grouped into UTC-aligned buckets of `tf`, as `data.series` groups them (`D1` from 00:00 UTC, `W1` from Monday). A bucket closes at the close of the chart bar that reaches the bucket's end, and `on_bar(tf)` runs then (after that bar's last tick and after the `on_bar` of smaller timeframes, 9.3).
+- **After a data gap:** when no chart bar reaches the bucket's end (a weekend, a holiday, missing data), the bucket closes at the first data point after the gap. Its `on_bar(tf)` runs **before** every event of that data point: before its `on_trade`, its `on_tick` and the chart timeframe's `on_bar`. The block sees the closed bucket, not the new bar.
+- A bucket the data leaves open at the end of the data never closes, and its `on_bar(tf)` does not run.
+- **Which history the block reads:** while `on_bar(tf)` runs, the built-in data, `bar_index` and `ta.*` step by `tf` bars (`close[1]` is the previous `tf` bar). A program-level series has one value per chart bar, so its `x[n]` counts **chart** bars in every block, whatever the block's timeframe; a `var` assigned only in the block keeps its value on the chart bars in between. To read past higher-timeframe values, use the built-in series in the block or `data.series(symbol, tf)`.
+
 **Timers (decision 1.64).**
 
 - A timer is declared only by its block: `on_timer(every = 5m) { ... }`. `every` is a constant `duration` (a literal, `const` or `input`), a whole number of seconds and at least 1 second; otherwise `GLT-E0210`. A program cannot start, stop or change a timer while running; to pause, check a flag inside the block.

@@ -1,7 +1,7 @@
 # Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing
 
 Status: full draft for review · 2026-12-02 · Accompanies `../glot-spec-0.3.md` (§3, §4.4, §9, §13, §17, §19) and `README.md` (signature conventions).
-Every function name, field name and error code here is a proposal; there is no compiler yet. Items that were open design questions are resolved in [decisions.md](decisions.md); decision numbers are cited where they changed this file.
+Every function name, field name and error code here may still change before Glot 1.0; a reference implementation runs in Glot Studio (Beta), and gaps it reports are decided in the decision log. Items that were open design questions are resolved in [decisions.md](decisions.md); decision numbers are cited where they changed this file.
 
 ## Contents
 
