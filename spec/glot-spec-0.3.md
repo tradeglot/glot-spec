@@ -1,7 +1,7 @@
-# Glot Language Specification 0.3 (draft)
+# Glot Language Specification 0.3 (Glot 1.0 release candidate 1)
 
-Status: **draft for review** · 2026-12-03 · Replaces 0.2 (review fixes; grammar frozen for Glot 1.0) · 0.2 replaced 0.1 · Licensed under CC BY 4.0 (see `LICENSE` at the repository root).
-Every syntax form, function name and error code here may still change before Glot 1.0. A reference implementation exists: an early implementation runs in Glot Studio (Beta) and passes the public TGS-1 conformance suite in TradeGlot Standards; ambiguities it reports are settled in the decision log ([stdlib/decisions.md](stdlib/decisions.md)) on the way to the 1.0 release candidate.
+Status: **release candidate 1 for Glot 1.0** (tag `1.0-rc1`) · text of draft 0.3 plus the decisions in the decision log · 2026-12-03 · Replaces 0.2 (review fixes; grammar frozen for Glot 1.0) · 0.2 replaced 0.1 · Licensed under CC BY 4.0 (see `LICENSE` at the repository root).
+Names, behavior and error codes are meant to be final; a change before 1.0 needs a recorded decision. A reference implementation exists: an early implementation runs in Glot Studio (Beta) and passes the public TGS-1 conformance suite in TradeGlot Standards; ambiguities it reports are settled in the decision log ([stdlib/decisions.md](stdlib/decisions.md)) on the way to the 1.0 release candidate.
 
 **New in 0.3:** grammar fixes found by checking every example against `grammar.ebnf` (§21); source files declare `glot 0.3`, and `glot 0.2` files compile unchanged.
 
@@ -20,7 +20,7 @@ Every syntax form, function name and error code here may still change before Glo
 ## 1. Files and versions
 
 - File extension `.glot`, UTF-8 encoding.
-- The first line must declare the language version: `glot 0.3`. The compiler also accepts `glot 0.2`; 0.3 changed no meaning, only the grammar's coverage (§21).
+- The first line must declare the language version: `glot 1.0` for Glot 1.0 programs. The compiler also accepts `glot 0.3` and `glot 0.2` with the same meaning; 0.3 changed only the grammar's coverage (§21) and 1.0 changes no syntax (decision 1.129). Any other version is `GLT-E0001`.
 - Execution contract = source code + compiler version. When the compiler version changes, recompile and run a comparison; if the results differ, the program is not migrated automatically.
 
 ```glot

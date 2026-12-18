@@ -12,7 +12,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-E0001` | Syntax error: the source does not match the grammar; the message names the expected token and the position | spec §14, `grammar.ebnf` | Fix the source at the reported line and column |
+| `GLT-E0001` | Syntax error: the source does not match the grammar; the message names the expected token and the position. Also an unsupported version line (accepted: `glot 0.2`, `glot 0.3`, `glot 1.0`; decision 1.129) | spec §1, §14, `grammar.ebnf` | Fix the source at the reported line and column; declare `glot 1.0` |
 | `GLT-E0002` | Unknown name: a name not declared in scope and not in the standard library, an unknown module member (`ta.emaa`), or an unknown named argument. The message gives the nearest known name in scope: smallest edit distance (insert, delete, replace, swap of two neighbors), at most 2, ties in alphabetical order; no suggestion when nothing is that close. Reserved I/O names report `GLT-E0501` instead (decision 1.77) | spec §14 | Use the suggested name, or declare the name before use |
 | `GLT-E0003` | Type mismatch: a value's type is not the one its place requires (argument, assignment, return value, `if` or `while` condition, operand, `match` arm). The message names the expected and the found type. A mismatch only in the unit label keeps `GLT-E0801`, `GLT-E0802` or `GLT-E0803` (decision 1.77) | spec §14 | Convert explicitly (`float(x)`, `int(x)`, `str.to_string(x)`, `price(x)`) or pass a value of the expected type |
 
