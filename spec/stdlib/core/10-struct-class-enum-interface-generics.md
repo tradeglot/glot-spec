@@ -1,4 +1,4 @@
-# Glot 0.3 Core Library: Types, Operators and Utilities: 10. `struct`, `class`, `enum`, `interface`, generics
+# Glot 1.0 Core Library: Types, Operators and Utilities: 10. `struct`, `class`, `enum`, `interface`, generics
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

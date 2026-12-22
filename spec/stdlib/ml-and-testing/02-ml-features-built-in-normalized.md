@@ -1,4 +1,4 @@
-# Glot 0.3 standard library: machine learning, testing, replay, logging, backtest: 2. `ml.features`: built-in normalized features
+# Glot 1.0 standard library: machine learning, testing, replay, logging, backtest: 2. `ml.features`: built-in normalized features
 
 Part of [ml-and-testing.md](../ml-and-testing.md) (index, conventions and contents).
 

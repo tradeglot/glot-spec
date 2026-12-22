@@ -1,4 +1,4 @@
-# Glot 0.3 standard library: machine learning, testing, replay, logging, backtest: 6. `log` and `backtest`
+# Glot 1.0 standard library: machine learning, testing, replay, logging, backtest: 6. `log` and `backtest`
 
 Part of [ml-and-testing.md](../ml-and-testing.md) (index, conventions and contents).
 

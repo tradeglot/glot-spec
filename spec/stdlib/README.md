@@ -1,6 +1,6 @@
-# Glot 0.3 Standard Library: Conventions and Table of Contents
+# Glot 1.0 Standard Library: Conventions and Table of Contents
 
-Status: complete draft, being settled for the Glot 1.0 release candidate · Accompanies `../glot-spec-0.3.md` and `../grammar.ebnf`. Behavior questions found by the reference implementation are decided in [decisions.md](decisions.md).
+Status: Glot 1.0 · Accompanies `../glot-spec-1.0.md` and `../grammar.ebnf`. Behavior questions found by the reference implementation are decided in [decisions.md](decisions.md).
 
 ## Table of contents
 

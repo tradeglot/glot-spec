@@ -1,4 +1,4 @@
-# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 9. `expert` events
+# Glot 1.0 Standard Library: Data, Trading, Risk, Events, Drawing: 9. `expert` events
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 

@@ -1,6 +1,6 @@
-# Glot 0.3 standard library: machine learning, testing, replay, logging, backtest
+# Glot 1.0 standard library: machine learning, testing, replay, logging, backtest
 
-Status: draft for review · 2026-12-02 · Accompanies `../glot-spec-0.3.md` (§10, 11, 16, 17, 18, 19) and the signature conventions in [README.md](README.md).
+Status: Glot 1.0 · Accompanies `../glot-spec-1.0.md` (§10, 11, 16, 17, 18, 19) and the signature conventions in [README.md](README.md).
 Every function name, error code, and default value here may still change before Glot 1.0; a reference implementation runs in Glot Studio (Beta), and gaps it reports are decided in the decision log. Items that need numeric verification or measurement are tagged "(verify in conformance, decision 2.x)" or "(provisional, decision 3.x)" and are collected in [decisions.md](decisions.md).
 
 Modules in this file: `ml`, `ml.features`, `ml.scaler`, `test`, `fixture`, `expect`, `replay`, `log`, `backtest`.

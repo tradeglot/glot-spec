@@ -1,6 +1,6 @@
-# Export tables for the exporter: Glot 0.3 to Pine v6, MQL5, MQL4
+# Export tables for the exporter: Glot 1.0 to Pine v6, MQL5, MQL4
 
-Status: draft for review · 2026-12-03 · Targets: Pine v6 and MQL5 first, MQL4 later; cTrader and NinjaScript are out of scope for 1.0 (decision 1.71). Reverse of [compatibility.md](compatibility.md).
+Status: Glot 1.0 · Targets: Pine v6 and MQL5 first, MQL4 later; cTrader and NinjaScript are out of scope for 1.0 (decision 1.71). Reverse of [compatibility.md](compatibility.md).
 This file says what the exporter (Glot to Pine/MQL) does with each Glot construct and stdlib function. Glot names come from the spec and the stdlib files; Pine and MQL names are the target's own spelling. Items where target behavior is uncertain are tagged "(to verify)".
 
 ## 0. How to read

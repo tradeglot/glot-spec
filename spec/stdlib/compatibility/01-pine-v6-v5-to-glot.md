@@ -1,4 +1,4 @@
-# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.3: 1. Pine v6 / v5 to Glot
+# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 1.0: 1. Pine v6 / v5 to Glot
 
 Part of [compatibility.md](../compatibility.md) (index, conventions and contents).
 
@@ -10,7 +10,7 @@ Glot shares no data types with Pine: the tables below point to `ta.md` (indicato
 
 | Pine | Glot | Semantic difference | Use |
 | --- | --- | --- | --- |
-| `//@version=5` or `//@version=6` | `glot 0.3` (first line) | The Pine version is recorded in the report; it does not appear in Glot code | `native` |
+| `//@version=5` or `//@version=6` | `glot 1.0` (first line) | The Pine version is recorded in the report; it does not appear in Glot code | `native` |
 | `indicator(title, ...)` | `indicator "title" (...)` | Places no orders (`GLT-E0701`) | `native` |
 | `strategy(title, ...)` | `strategy "title" (...)` | Runs every bar; places orders with `trade.*` | `native` |
 | `library(title, overlay)` | `library "title" version 1.0.0` | A Pine library has no version number in its declaration; the converter asks for one (default `1.0.0`) | `native` |

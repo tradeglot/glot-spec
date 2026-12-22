@@ -1,4 +1,4 @@
-# Glot 0.3 Core Library: Types, Operators and Utilities: 3. `math`
+# Glot 1.0 Core Library: Types, Operators and Utilities: 3. `math`
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

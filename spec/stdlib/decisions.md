@@ -1,14 +1,14 @@
-# Glot 0.3 decision log
+# Glot decision log
 
-Status: decided · 2026-12-02 · Replaces the former open-questions list. The project owner delegated every open item; the choices below are now normative for the 0.3 draft (first decided for 0.2; meaning unchanged in 0.3).
+Status: decided · 2026-12-02 · Replaces the former open-questions list. The project owner delegated every open item; the choices below are normative for Glot 1.0.
 
 **Status values**
 
 | Status | Meaning |
 | --- | --- |
 | decided | Normative. The spec and stdlib files have been updated to match. |
-| verify | Default as written in the stdlib. Must be verified numerically against Pine, MT5 or TA-Lib in the reference implementation's conformance suite before Glot 1.0. A mismatch is fixed in the stdlib, not argued. |
-| provisional | Proposed number accepted as a default. Measure with early developers and adjust before 1.0. |
+| verify | The Glot rule is normative as written in the stdlib. Only the comparison with Pine, MT5 or TA-Lib is open, and a mismatch is fixed on the conversion side (decision 1.130). |
+| provisional | Default that applies in 1.0, but may still be adjusted in a 1.x release once the feature runs in the reference implementation (decision 1.130). |
 
 Source column: the file and section where the item is specified (paths relative to `spec/`).
 
@@ -145,10 +145,11 @@ Source column: the file and section where the item is specified (paths relative 
 | 1.127 | **`math.round_to_step` exact decimal rule.** `step` is read as the shortest decimal that converts back to the same `float` (`0.01` is exactly 1/100); `x` as its exact binary value (as `round` and `price`, 1.24). `x / step` is computed exactly and rounded to a whole `n` by `mode` (new optional parameter: `nearest` default with halves away from 0, `up`, `down`; `toward_safety` is `GLT-E0211`); the result is the exact `n × step` converted to the nearest `float` (ties to even). So `round_to_step(0.285, 0.01) = 0.28` and `round_to_step(0.7, 0.1, mode = down) = 0.6`. | Steps are written as decimals in every catalog, while a computed `x` has no decimal form of its own; this is the rule `price(...)` and `qty(...)` already use, and §2.4 already said the modes are shared. | decided | `stdlib/core.md` §2.4, §3.2 |
 | 1.128 | **Clock inside `on_bar(tf)`.** `time` and `time_close` are the open and close times of the `tf` bar that just closed; `timenow` is the moment the block runs: the closing chart bar's close (equal to `time_close`), or after a data gap the `time` of the first data point after it (1.112). Locals, called functions and `session.*` defaults read these values; the risk gate time is the `tf` bar's `time` (1.94); an order's expiry counts from `timenow` (1.125). | One clock per block, matching 1.113 (built-in data steps by `tf`); `timenow` stays "the latest event processed" (1.29) and never runs ahead of the data. | decided | `stdlib/data-and-trading.md` §9.2; `stdlib/core.md` §5.2 |
 | 1.129 | **Version line for Glot 1.0.** A Glot 1.0 program declares `glot 1.0` (spec §1). Compilers accept `glot 0.2`, `glot 0.3` and `glot 1.0`, and all three have the same meaning: 0.3 changed only the grammar's coverage and 1.0 changes no syntax, so one version line never selects different behavior. Any other version is `GLT-E0001` with the accepted versions in the message. Converters and exporters write `glot 1.0` from the 1.0 release on; during the release candidate they may keep `glot 0.3`. Why: the grammar is frozen, so the version line only records which text a program was written against. | spec §1, §21 |
+| 1.130 | **What "verify" and "provisional" mean in Glot 1.0.** *Verify* (group 2): the Glot rule in the text is normative and does not change in 1.x. The open part is only how another platform behaves. When a comparison finds a difference, the conversion or export table, or `compat.*`, is corrected, or a new optional parameter or `style` value is added; a program's results stay the same. *Provisional* (3.8, 3.10, 3.11, 3.12): the number applies in 1.0 but may be adjusted in a 1.x release, with a changelog line, until the reference implementation runs that feature; then it becomes decided. No other name, default or number in 1.0 is provisional. Why: the 26 comparisons need Pine Script and MetaTrader 5 on a desktop and say something about those platforms, not about Glot, so holding 1.0 back for them would leave a finished language looking unfinished; a stable version must still say plainly which numbers can move. | spec §20; groups 2 and 3 |
 
 ## Group 2: numeric behaviour to verify
 
-All items: **default as written in the stdlib; must be verified numerically in the reference implementation's conformance suite before 1.0.** Status is verify unless the row says otherwise; a decided row names the conformance case in [TradeGlot Standards](https://github.com/tradeglot/tgs) (TGS-1) that pins it.
+All items: **the Glot rule is normative as written in the stdlib; the comparison with the other platform is carried past 1.0 (decision 1.130).** Status is verify unless the row says otherwise; a decided row names the conformance case in [TradeGlot Standards](https://github.com/tradeglot/tgs) (TGS-1) that pins it.
 
 | ID | Item | Source | Status |
 | --- | --- | --- | --- |
@@ -220,4 +221,4 @@ Settled toward the Glot 1.0 release candidate: each number was checked with the 
 | 0.9 | `int / int` always yields `float` (`int` division by 0 is `GLT-E0214`). |
 | 0.10 | `var` and program-level variables of an `expert` are checkpointed across restarts (no `state.save`). |
 
-Totals: group 1: 129 decided · group 2: 26 verify, 5 decided · group 3: 10 decided, 4 provisional.
+Totals: group 1: 130 decided · group 2: 26 verify, 5 decided · group 3: 10 decided, 4 provisional.

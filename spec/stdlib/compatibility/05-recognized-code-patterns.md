@@ -1,4 +1,4 @@
-# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.3: 5. Recognized code patterns
+# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 1.0: 5. Recognized code patterns
 
 Part of [compatibility.md](../compatibility.md) (index, conventions and contents).
 

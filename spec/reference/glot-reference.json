@@ -1,7 +1,7 @@
 {
  "format": "glot-reference/1",
- "glot": "0.3",
- "status": "draft: every name may change before Glot 1.0",
+ "glot": "1.0",
+ "status": "stable: 1.x versions only add",
  "license": "CC BY 4.0, (c) TradeGlot; see LICENSE",
  "source": "https://github.com/tradeglot/glot-spec/blob/main/",
  "pages": [
@@ -9,13 +9,13 @@
    "id": "keywords",
    "title": "Keywords",
    "part": "Language",
-   "source": "spec/glot-spec-0.3.md#keywords-37"
+   "source": "spec/glot-spec-1.0.md#keywords-37"
   },
   {
    "id": "operators",
    "title": "Operators",
    "part": "Language",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow"
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow"
   },
   {
    "id": "types",
@@ -234,7 +234,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Logical and; the right side is evaluated only when the left side is true.",
    "pine": [
     "and"
@@ -252,7 +252,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Leaves the innermost loop.",
    "pine": [
     "break"
@@ -270,7 +270,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Composite types",
-   "source": "spec/glot-spec-0.3.md#45-composite-types",
+   "source": "spec/glot-spec-1.0.md#45-composite-types",
    "summary": "Declares a reference type with fields and methods; copies share the same object.",
    "mql5": [
     "class"
@@ -282,7 +282,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Variables and lifetime",
-   "source": "spec/glot-spec-0.3.md#5-variables-and-lifetime",
+   "source": "spec/glot-spec-1.0.md#5-variables-and-lifetime",
    "summary": "Declares a value known when the program loads, such as a constant or a bundled model.",
    "mql5": [
     "const",
@@ -298,7 +298,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Skips to the next pass of the innermost loop.",
    "pine": [
     "continue"
@@ -316,7 +316,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Multi-symbol portfolios",
-   "source": "spec/glot-spec-0.3.md#97-multi-symbol-portfolios-each",
+   "source": "spec/glot-spec-1.0.md#97-multi-symbol-portfolios-each",
    "summary": "Runs a block once per symbol of the program's universe, with separate indicator state per symbol.",
    "examples": [
     "each s in universe {\n    let e = ta.ema(close, 20)\n}"
@@ -328,7 +328,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "The branch of an if that runs when the condition is false.",
    "pine": [
     "else"
@@ -346,7 +346,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Composite types",
-   "source": "spec/glot-spec-0.3.md#45-composite-types",
+   "source": "spec/glot-spec-1.0.md#45-composite-types",
    "summary": "Declares a type with a fixed list of named values.",
    "pine": [
     "enum"
@@ -364,7 +364,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Four program kinds",
-   "source": "spec/glot-spec-0.3.md#3-four-program-kinds",
+   "source": "spec/glot-spec-1.0.md#3-four-program-kinds",
    "summary": "Declares an event-driven program (on_init, on_tick, on_bar, on_trade, on_timer), like an MQL5 expert advisor.",
    "mql5": [
     "OnInit / OnTick / OnTrade (expert advisor)"
@@ -379,7 +379,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Libraries, modules, compatibility",
-   "source": "spec/glot-spec-0.3.md#11-libraries-modules-compatibility",
+   "source": "spec/glot-spec-1.0.md#11-libraries-modules-compatibility",
    "summary": "Marks a function or type of a library as visible to programs that import it.",
    "pine": [
     "export"
@@ -394,7 +394,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "The bool value false.",
    "pine": [
     "false"
@@ -412,7 +412,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Functions",
-   "source": "spec/glot-spec-0.3.md#7-functions",
+   "source": "spec/glot-spec-1.0.md#7-functions",
    "summary": "Declares a function, with a block body or a single expression after =.",
    "pine": [
     "f(x) =>"
@@ -427,7 +427,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Loops over a range (0..n excludes n, 0..=n includes it) or over the items of an array or map.",
    "pine": [
     "for i = 0 to n",
@@ -446,13 +446,13 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Files and versions",
-   "source": "spec/glot-spec-0.3.md#1-files-and-versions",
+   "source": "spec/glot-spec-1.0.md#1-files-and-versions",
    "summary": "First line of every file: the language version the file is written for.",
    "pine": [
     "//@version=6"
    ],
    "examples": [
-    "glot 0.3\n\nindicator \"My indicator\" (overlay = true)\nplot(close)"
+    "glot 1.0\n\nindicator \"My indicator\" (overlay = true)\nplot(close)"
    ],
    "id": "keyword:glot"
   },
@@ -461,7 +461,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Runs a block when a condition is true. Stateful functions such as ta.ema must be computed outside the branch.",
    "pine": [
     "if"
@@ -479,7 +479,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Composite types",
-   "source": "spec/glot-spec-0.3.md#45-composite-types",
+   "source": "spec/glot-spec-1.0.md#45-composite-types",
    "summary": "States that a class provides an interface.",
    "id": "keyword:impl"
   },
@@ -488,7 +488,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Libraries, modules, compatibility",
-   "source": "spec/glot-spec-0.3.md#11-libraries-modules-compatibility",
+   "source": "spec/glot-spec-1.0.md#11-libraries-modules-compatibility",
    "summary": "Imports a published library at a pinned version, under a short alias.",
    "pine": [
     "import"
@@ -506,7 +506,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Separates the loop variable from the range or collection in for and each.",
    "examples": [
     "for i in 0..=3 { log.info(\"step\") }"
@@ -518,7 +518,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Four program kinds",
-   "source": "spec/glot-spec-0.3.md#3-four-program-kinds",
+   "source": "spec/glot-spec-1.0.md#3-four-program-kinds",
    "summary": "Declares a program that computes and draws values bar by bar. An indicator cannot place orders.",
    "pine": [
     "indicator()"
@@ -537,7 +537,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "User inputs",
-   "source": "spec/glot-spec-0.3.md#8-user-inputs",
+   "source": "spec/glot-spec-1.0.md#8-user-inputs",
    "summary": "Declares a setting the user can change in the program's settings panel; its type comes from the default value.",
    "pine": [
     "input.int",
@@ -557,7 +557,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Composite types",
-   "source": "spec/glot-spec-0.3.md#45-composite-types",
+   "source": "spec/glot-spec-1.0.md#45-composite-types",
    "summary": "Declares a set of methods that a class promises to provide.",
    "mql5": [
     "interface"
@@ -572,7 +572,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Variables and lifetime",
-   "source": "spec/glot-spec-0.3.md#5-variables-and-lifetime",
+   "source": "spec/glot-spec-1.0.md#5-variables-and-lifetime",
    "summary": "Declares a name that cannot be reassigned; it is recomputed on every bar.",
    "pine": [
     "x = ..."
@@ -587,7 +587,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Libraries, modules, compatibility",
-   "source": "spec/glot-spec-0.3.md#11-libraries-modules-compatibility",
+   "source": "spec/glot-spec-1.0.md#11-libraries-modules-compatibility",
    "summary": "Declares a reusable library with a version number; other programs import its exported functions and types.",
    "pine": [
     "library()"
@@ -605,7 +605,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Chooses the first arm whose condition is true; _ catches everything else.",
    "pine": [
     "switch"
@@ -623,7 +623,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Variables and lifetime",
-   "source": "spec/glot-spec-0.3.md#5-variables-and-lifetime",
+   "source": "spec/glot-spec-1.0.md#5-variables-and-lifetime",
    "summary": "Declares a variable that can be reassigned within the current bar; it starts again on the next bar.",
    "pine": [
     ":="
@@ -638,7 +638,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Missing value na",
-   "source": "spec/glot-spec-0.3.md#43-missing-value-na",
+   "source": "spec/glot-spec-1.0.md#43-missing-value-na",
    "summary": "The missing value. Most operations on na give na; a type that may hold it is written T?.",
    "pine": [
     "na"
@@ -656,7 +656,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Logical negation.",
    "pine": [
     "not"
@@ -674,7 +674,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Logical or; the right side is evaluated only when the left side is false.",
    "pine": [
     "or"
@@ -692,7 +692,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Functions",
-   "source": "spec/glot-spec-0.3.md#7-functions",
+   "source": "spec/glot-spec-1.0.md#7-functions",
    "summary": "Leaves a function early with a value. The last expression of a block is returned without it.",
    "mql5": [
     "return"
@@ -707,7 +707,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Four program kinds",
-   "source": "spec/glot-spec-0.3.md#3-four-program-kinds",
+   "source": "spec/glot-spec-1.0.md#3-four-program-kinds",
    "summary": "Declares a bar-by-bar program that may place orders with trade.* and can be backtested.",
    "pine": [
     "strategy()"
@@ -722,7 +722,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Composite types",
-   "source": "spec/glot-spec-0.3.md#45-composite-types",
+   "source": "spec/glot-spec-1.0.md#45-composite-types",
    "summary": "Declares a record type that is copied by value.",
    "pine": [
     "type (user-defined type)"
@@ -740,7 +740,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "In-language testing",
-   "source": "spec/glot-spec-0.3.md#16-in-language-testing",
+   "source": "spec/glot-spec-1.0.md#16-in-language-testing",
    "summary": "Declares a unit test that runs the program on fixture data and checks the result.",
    "examples": [
     "test \"no entries outside the session\" {\n    let r = run(fixture.random_walk(5_000, seed = 7))\n}"
@@ -752,7 +752,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "The bool value true.",
    "pine": [
     "true"
@@ -770,7 +770,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Libraries, modules, compatibility",
-   "source": "spec/glot-spec-0.3.md#11-libraries-modules-compatibility",
+   "source": "spec/glot-spec-1.0.md#11-libraries-modules-compatibility",
    "summary": "Brings a module into scope, for example the compatibility layers compat.pine and compat.mql5 used by converted code.",
    "examples": [
     "use compat.pine"
@@ -782,7 +782,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Variables and lifetime",
-   "source": "spec/glot-spec-0.3.md#5-variables-and-lifetime",
+   "source": "spec/glot-spec-1.0.md#5-variables-and-lifetime",
    "summary": "Declares a variable that is initialized once and keeps its value across bars; on an unclosed bar it rolls back on each tick.",
    "pine": [
     "var"
@@ -801,7 +801,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Variables and lifetime",
-   "source": "spec/glot-spec-0.3.md#5-variables-and-lifetime",
+   "source": "spec/glot-spec-1.0.md#5-variables-and-lifetime",
    "summary": "Like var, but keeps changes made on every tick of an unclosed bar (no roll-back).",
    "pine": [
     "varip"
@@ -816,7 +816,7 @@
    "kind": "keyword",
    "page": "keywords",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Repeats a block while a condition holds. Every loop is bounded by the VM step limit.",
    "pine": [
     "while"
@@ -871,7 +871,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Ranges: a..b excludes b, a..=b includes b.",
    "pine": [
     "for i = 0 to n"
@@ -886,7 +886,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Variables and lifetime",
-   "source": "spec/glot-spec-0.3.md#5-variables-and-lifetime",
+   "source": "spec/glot-spec-1.0.md#5-variables-and-lifetime",
    "summary": "Assignment and compound assignment to a mut, var or varip variable.",
    "pine": [
     ":=",
@@ -924,7 +924,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Conditional expression: cond ? a : b.",
    "pine": [
     "?:"
@@ -942,7 +942,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Missing value na",
-   "source": "spec/glot-spec-0.3.md#43-missing-value-na",
+   "source": "spec/glot-spec-1.0.md#43-missing-value-na",
    "summary": "Gives the left side unless it is na, otherwise the right side.",
    "pine": [
     "nz(x, y)"
@@ -957,7 +957,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Time series",
-   "source": "spec/glot-spec-0.3.md#42-time-series-seriest",
+   "source": "spec/glot-spec-1.0.md#42-time-series-seriest",
    "summary": "History index on a series: close[1] is the previous bar's close. Beyond the available history the value is na. Also indexes arrays from 0.",
    "pine": [
     "close[1]"
@@ -975,7 +975,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "True when a crosses b in either direction.",
    "pine": [
     "ta.cross"
@@ -990,7 +990,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "True on the bar where a moves from at or below b to above it: a[1] <= b[1] and a > b.",
    "pine": [
     "ta.crossover"
@@ -1008,7 +1008,7 @@
    "kind": "operator",
    "page": "operators",
    "section": "Expressions and control flow",
-   "source": "spec/glot-spec-0.3.md#6-expressions-and-control-flow",
+   "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "True on the bar where a moves from at or above b to below it.",
    "pine": [
     "ta.crossunder"
@@ -1035,7 +1035,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "true or false.",
    "pine": [
     "bool"
@@ -1053,7 +1053,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "Immutable byte sequence, used for binary output such as a PDF report.",
    "id": "type:bytes"
   },
@@ -1062,7 +1062,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "A color written #3D8BFF or #3D8BFF80 (with alpha), or a named constant such as color.up.",
    "pine": [
     "color"
@@ -1080,7 +1080,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "A length of time written 30s, 5m, 2h or 1d. Never converted to a number implicitly.",
    "examples": [
     "let cooldown = 15m"
@@ -1116,7 +1116,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "64-bit IEEE number with deterministic math. It may carry a unit label: float<px> (price level), float<dist> (distance), float<pct>.",
    "pine": [
     "float"
@@ -1184,7 +1184,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "64-bit integer. Overflow is a run-time error, never a silent wrap.",
    "pine": [
     "int"
@@ -1203,7 +1203,7 @@
    "kind": "type",
    "page": "types",
    "section": "Units and fixed-point decimals",
-   "source": "spec/glot-spec-0.3.md#44-units-and-fixed-point-decimals",
+   "source": "spec/glot-spec-1.0.md#44-units-and-fixed-point-decimals",
    "summary": "Exact fixed-point amount in a currency's smallest unit, for example account.equity.",
    "mql5": [
     "AccountInfoDouble(ACCOUNT_EQUITY)"
@@ -1218,7 +1218,7 @@
    "kind": "type",
    "page": "types",
    "section": "Units and fixed-point decimals",
-   "source": "spec/glot-spec-0.3.md#44-units-and-fixed-point-decimals",
+   "source": "spec/glot-spec-1.0.md#44-units-and-fixed-point-decimals",
    "summary": "Exact fixed-point price on the symbol's price step, used for order prices and positions.",
    "mql5": [
     "NormalizeDouble(x, _Digits)"
@@ -1233,7 +1233,7 @@
    "kind": "type",
    "page": "types",
    "section": "Units and fixed-point decimals",
-   "source": "spec/glot-spec-0.3.md#44-units-and-fixed-point-decimals",
+   "source": "spec/glot-spec-1.0.md#44-units-and-fixed-point-decimals",
    "summary": "Exact order volume (lots, contracts, coins) on the symbol's volume step.",
    "mql5": [
     "double lots"
@@ -1248,7 +1248,7 @@
    "kind": "type",
    "page": "types",
    "section": "Time series",
-   "source": "spec/glot-spec-0.3.md#42-time-series-seriest",
+   "source": "spec/glot-spec-1.0.md#42-time-series-seriest",
    "summary": "A value per bar, read back in time with [n]. Built-in prices such as close are series<float<px>>.",
    "pine": [
     "series"
@@ -1266,7 +1266,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "Immutable UTF-8 text; supports interpolation such as \"Price {close:.2f}\".",
    "pine": [
     "string"
@@ -1284,7 +1284,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "A canonical instrument name such as TG:FX:XAUUSD.",
    "pine": [
     "syminfo.tickerid"
@@ -1302,7 +1302,7 @@
    "kind": "type",
    "page": "types",
    "section": "Missing value na",
-   "source": "spec/glot-spec-0.3.md#43-missing-value-na",
+   "source": "spec/glot-spec-1.0.md#43-missing-value-na",
    "summary": "A type that may hold na, for example price? for an optional stop loss.",
    "id": "type:T?"
   },
@@ -1311,7 +1311,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "A moment as Unix milliseconds, UTC.",
    "pine": [
     "int (UNIX ms)"
@@ -1329,7 +1329,7 @@
    "kind": "type",
    "page": "types",
    "section": "Basic types",
-   "source": "spec/glot-spec-0.3.md#41-basic-types",
+   "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "A bar period: M1 M3 M5 M15 M30 H1 H4 D1 W1 MN1, or tf(\"90m\").",
    "pine": [
     "\"240\" (timeframe string)"
@@ -15693,7 +15693,7 @@
    {
     "section": "1.1 Program declaration",
     "source": "`//@version=5` or `//@version=6`",
-    "glot": "`glot 0.3` (first line)",
+    "glot": "`glot 1.0` (first line)",
     "note": "The Pine version is recorded in the report; it does not appear in Glot code",
     "use": "native"
    },
