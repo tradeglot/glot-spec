@@ -1,4 +1,4 @@
-# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 0.3: 6. Non-convertible list and error messages
+# Conversion tables for the converter: Pine, MQL5, MQL4 to Glot 1.0: 6. Non-convertible list and error messages
 
 Part of [compatibility.md](../compatibility.md) (index, conventions and contents).
 

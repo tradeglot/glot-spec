@@ -1,10 +1,10 @@
 # Contributing to the Glot Language Specification
 
-The Glot language is designed in the open. This repository is the source of truth for the language: every change is a public commit, and drafts are tagged (`0.3-draft`, `0.4-draft`, ...). History is never squashed or rewritten.
+The Glot language is designed in the open. This repository is the source of truth for the language: every change is a public commit, and versions are tagged (`1.0`, ...). History is never squashed or rewritten.
 
 ## Status first
 
-The specification is at **release candidate 1 for Glot 1.0** (`1.0-rc1`). A reference implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs); where it differs from this text, the difference is settled by a recorded decision. Before Glot 1.0 is released, a change to a syntax form, function name or error code needs a recorded decision. The grammar of 0.3 is frozen for 1.0: a grammar change needs a recorded language decision (below).
+Glot 1.0 is released. Every 1.x version only adds: a program that is valid in 1.0 keeps its meaning ([compatibility](README.md#compatibility)). A reference implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs); where it differs from this text, a recorded decision settles the difference. New syntax, functions and error codes need a recorded language decision (below); a change that would break a 1.0 program waits for Glot 2.0.
 
 ## Ways to help
 

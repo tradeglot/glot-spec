@@ -1,4 +1,4 @@
-# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 2. `data`: data, symbols, symbol info, look-ahead protection
+# Glot 1.0 Standard Library: Data, Trading, Risk, Events, Drawing: 2. `data`: data, symbols, symbol info, look-ahead protection
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 
@@ -222,7 +222,7 @@ Example table with an `M15` chart requesting `H4` (the `H4` bars close at 04:00,
 **Correct example**
 
 ```glot
-glot 0.3
+glot 1.0
 strategy "Same direction as H4" (timeframe = M15, account = netting)
 
 let h4  = data.series(symbol, H4)                  // lookahead = off by default

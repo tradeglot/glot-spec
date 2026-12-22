@@ -1,4 +1,4 @@
-(* Glot 0.3 grammar (frozen for Glot 1.0; changes from 0.2 are listed in glot-spec-0.3.md §21) · ISO/IEC 14977 EBNF, with extensions:
+(* Glot 1.0 grammar (unchanged since 0.3; changes from 0.2 are listed in glot-spec-1.0.md §21) · ISO/IEC 14977 EBNF, with extensions:
    x?  = zero or one;  x*  = zero or more;  x+ = one or more;
    "…" = literal text;  /…/ = regular expression for a token.
    NL is a significant newline (ends a statement). A newline is ignored when:
@@ -6,7 +6,7 @@
 
 (* ---------- File ---------- *)
 file            = NL* version_decl NL+ program_decl NL+ (top_item NL+)* EOF ;
-version_decl    = "glot" FLOAT_LIT ;                           (* glot 0.3 *)
+version_decl    = "glot" FLOAT_LIT ;                           (* glot 1.0 *)
 program_decl    = program_kind STRING_LIT library_version? decl_args? ;   (* library_version only for library *)
 program_kind    = "indicator" | "strategy" | "expert" | "library" ;
 decl_args       = "(" (named_arg ("," named_arg)* ","?)? ")" ;

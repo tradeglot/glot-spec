@@ -1,6 +1,6 @@
 # Glot language reference data
 
-[`glot-reference.json`](glot-reference.json) lists every keyword, operator, type, built-in value and standard library entry of Glot draft 0.3 in one machine-readable file. The language reference at [tradeglot.com/docs/reference](https://tradeglot.com/docs/reference/), editor hints and AI tools are built from it.
+[`glot-reference.json`](glot-reference.json) lists every keyword, operator, type, built-in value and standard library entry of Glot 1.0 in one machine-readable file. The language reference at [tradeglot.com/docs/reference](https://tradeglot.com/docs/reference/), editor hints and AI tools are built from it.
 
 The file is **generated**; never edit it by hand. It is rebuilt from:
 
@@ -28,8 +28,8 @@ Every example in the file parses with [`../grammar.ebnf`](../grammar.ebnf); an e
 ```jsonc
 {
   "format": "glot-reference/1",
-  "glot": "0.3",
-  "status": "draft: every name may change before Glot 1.0",
+  "glot": "1.0",
+  "status": "stable: 1.x versions only add",
   "pages": [{ "id": "ta-moving-averages", "title": "ta: moving averages", "part": "Technical analysis", "source": "spec/stdlib/ta/01-moving-averages.md" }],
   "entries": [{
     "id": "ta.ema",                      // unique; keywords, operators and basic types are "keyword:if", "operator:??", "type:int"

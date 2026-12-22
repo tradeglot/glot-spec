@@ -1,4 +1,4 @@
-# Glot 0.3 Core Library: Types, Operators and Utilities: 8. `map<K,V>`
+# Glot 1.0 Core Library: Types, Operators and Utilities: 8. `map<K,V>`
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

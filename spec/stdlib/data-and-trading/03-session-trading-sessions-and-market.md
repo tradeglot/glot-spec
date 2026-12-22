@@ -1,4 +1,4 @@
-# Glot 0.3 Standard Library: Data, Trading, Risk, Events, Drawing: 3. `session`: trading sessions and market hours
+# Glot 1.0 Standard Library: Data, Trading, Risk, Events, Drawing: 3. `session`: trading sessions and market hours
 
 Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and contents).
 

@@ -1,6 +1,6 @@
-# Glot 0.3 Error Code Registry
+# Glot 1.0 Error Code Registry
 
-Status: draft for review · 2026-12-02 · The single registry for every `GLT-*` code in the specification set. The short table in spec §14 is only an excerpt; when they differ, this registry (and the defining location in column 3) wins.
+Status: Glot 1.0 · The single registry for every `GLT-*` code in the specification set. The short table in spec §14 is only an excerpt; when they differ, this registry (and the defining location in column 3) wins.
 
 Prefixes: `E` compile error (some `E` codes are also used for run-time errors, noted in the meaning), `W` warning, `R` rejection reason or run-time error of an order or session, `C` Pine/MQL converter code (kept separate from compile codes), `X` Glot to Pine/MQL exporter code. Each code has exactly one meaning. Codes `R2001` and `R2103` are reserved and left empty. Section numbers in the "Defined in" column are per file; "A.1" and "A.2" are Appendix A of `data-and-trading.md`.
 
@@ -251,7 +251,7 @@ Rule for adding a new code: pick a free number in the matching range, write the 
 
 | Code | Meaning | Defined in | Suggested fix |
 | --- | --- | --- | --- |
-| `GLT-C0101` | Function or variable with no equivalent in Glot 0.3 | `compatibility.md` §6 | Drop the line if it only serves display, or rewrite it with the native Glot API |
+| `GLT-C0101` | Function or variable with no equivalent in Glot | `compatibility.md` §6 | Drop the line if it only serves display, or rewrite it with the native Glot API |
 | `GLT-C0102` | Fundamental, economic, dividend, earnings or split data (outside the price chart) | `compatibility.md` §6 | Turn it into a user-entered `input`, or wait for a matching `TG:...` source |
 | `GLT-C0103` | Non-standard charts (Renko, Kagi, Line Break, Point and Figure) | `compatibility.md` §6 | Use standard candles, or build the blocks from candles in Glot code |
 | `GLT-C0201` | Pine version too old (v3 or below) | `compatibility.md` §6 | Upgrade to v5 in TradingView and convert again |

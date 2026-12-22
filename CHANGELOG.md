@@ -1,6 +1,16 @@
 # Changelog
 
-Drafts are tagged `X.Y-draft`, release candidates `X.Y-rcN`. Every change between tags is visible in the commit history.
+Versions are tagged `X.Y`, release candidates `X.Y-rcN`, drafts `X.Y-draft`. Every change between tags is visible in the commit history.
+
+## 1.0 (2026-12)
+
+First stable version of Glot. The language is the one of `1.0-rc1`: no syntax, name, default or error code changed.
+
+- The specification file is `spec/glot-spec-1.0.md`. `spec/glot-spec-0.3.md` stays as a pointer, and section numbers are the same.
+- Examples declare `glot 1.0`; `glot 0.3` and `glot 0.2` stay accepted with the same meaning (decision 1.129).
+- Decision 1.130: the 26 open comparisons with Pine Script and MT5 never change a Glot rule in 1.x, only the conversion side; the four provisional numbers (3.8, 3.10, 3.11, 3.12) are the only ones that may still be adjusted.
+- The README states the compatibility promise for 1.x.
+- `glot-reference.json` reports `glot: "1.0"` and `status` `"stable: 1.x versions only add"`.
 
 ## 1.0-rc1 (2026-12)
 

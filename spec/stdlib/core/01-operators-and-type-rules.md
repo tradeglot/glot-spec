@@ -1,4 +1,4 @@
-# Glot 0.3 Core Library: Types, Operators and Utilities: 1. Operators and type rules
+# Glot 1.0 Core Library: Types, Operators and Utilities: 1. Operators and type rules
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

@@ -1,4 +1,4 @@
-# Glot 0.3 Core Library: Types, Operators and Utilities: 4. `str`
+# Glot 1.0 Core Library: Types, Operators and Utilities: 4. `str`
 
 Part of [core.md](../core.md) (index, conventions and contents).
 

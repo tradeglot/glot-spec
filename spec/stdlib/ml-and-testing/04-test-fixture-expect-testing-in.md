@@ -1,4 +1,4 @@
-# Glot 0.3 standard library: machine learning, testing, replay, logging, backtest: 4. `test`, `fixture`, `expect`: testing in the language
+# Glot 1.0 standard library: machine learning, testing, replay, logging, backtest: 4. `test`, `fixture`, `expect`: testing in the language
 
 Part of [ml-and-testing.md](../ml-and-testing.md) (index, conventions and contents).
 

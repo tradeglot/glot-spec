@@ -5,7 +5,7 @@
 
 **The specification and grammar of the Glot language for trading indicators, strategies and automated trading programs.**
 
-[![Status](https://img.shields.io/badge/status-1.0%20release%20candidate%201-lightgrey)](#status)
+[![Status](https://img.shields.io/badge/version-1.0-0b1f3a)](#status)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0-blue)](LICENSE)
 [![Part of TradeGlot](https://img.shields.io/badge/part%20of-TradeGlot-0b1f3a)](https://github.com/tradeglot)
 
@@ -16,7 +16,7 @@
 
 <a id="status"></a>
 
-**Status: release candidate 1 for Glot 1.0 (`1.0-rc1`).** The text is draft **0.3** (grammar frozen for 1.0; the standard library documents are part of it) plus every recorded decision, listed under 1.0-rc1 in the [changelog](CHANGELOG.md). Open items carried into 1.0 are listed there and in the decision log. A reference implementation exists: an early implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs). Where it and this text disagree, the gap is settled by a recorded decision ([decision log](spec/stdlib/decisions.md)) and fixed on one side, not left open. Until 1.0 is released, a change needs a recorded decision and a changelog line; after that, 1.x changes are additions only.
+**Glot 1.0.** The grammar, the standard library, names, behavior and error codes are stable. A reference implementation runs in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/) and passes the public TGS-1 conformance suite in [TradeGlot Standards](https://github.com/tradeglot/tgs). The language is released; the tools around it are still in beta and do not serve every part of the text yet.
 
 Glot is a programming language for trading indicators, strategies and automated trading programs, by [TradeGlot](https://tradeglot.com). It is designed to:
 
@@ -32,7 +32,7 @@ Trading involves risk. Glot is a tool for writing and testing trading logic; it 
 ## A first look
 
 ```glot
-glot 0.3
+glot 1.0
 
 indicator "Double EMA" (overlay = true)
 
@@ -47,18 +47,25 @@ plot(ta.ema(close, slow), "Slow")
 
 | Document | What it covers |
 | --- | --- |
-| [spec/glot-spec-0.3.md](spec/glot-spec-0.3.md) | The language: lexicon, the four program kinds, types and units, variable lifetime, stateful functions, data, orders, fill model, risk gate, events, machine learning, determinism, resource limits, error codes, testing, replay, honest backtesting, portability score |
+| [spec/glot-spec-1.0.md](spec/glot-spec-1.0.md) | The language: lexicon, the four program kinds, types and units, variable lifetime, stateful functions, data, orders, fill model, risk gate, events, machine learning, determinism, resource limits, error codes, testing, replay, honest backtesting, portability score |
 | [spec/grammar.ebnf](spec/grammar.ebnf) | The EBNF grammar |
 | [spec/stdlib/README.md](spec/stdlib/README.md) | The standard library: `ta`, core, data and trading, machine learning and testing; the error-code registry and the decision log |
 | [spec/stdlib/compatibility.md](spec/stdlib/compatibility.md) | Conversion tables from Pine Script v4 to v6, MQL5 and MQL4 to Glot |
 | [spec/stdlib/export.md](spec/stdlib/export.md) | The reverse direction: exporting Glot to Pine Script v6, MQL5 and MQL4 |
 | [spec/reference/](spec/reference/README.md) | Machine-readable language reference (`glot-reference.json`), generated from the documents above; browsable at [tradeglot.com/docs/reference](https://tradeglot.com/docs/reference/) |
 | [spec/conversion-examples.md](spec/conversion-examples.md) | Five worked conversions from Pine Script and MQL |
-| [CHANGELOG.md](CHANGELOG.md) | What changed in each draft |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+
+## Compatibility
+
+- Every 1.x version only adds. A program that is valid in 1.0 stays valid and keeps its meaning; a change that breaks this is Glot 2.0.
+- A text that contradicts itself is corrected through a recorded decision and a changelog line.
+- 26 comparisons with Pine Script and MetaTrader 5 are still to be made. They can change a conversion table or add an option, never the Glot rule. Four numbers for live trading and hosted alerts are provisional. Both are listed in the [decision log](spec/stdlib/decisions.md) (decision 1.130).
+- `glot 0.3` and `glot 0.2` files keep working with the same meaning.
 
 ## How this repository works
 
-- **Built in public.** Every change to the language is a public commit; drafts are tagged (`0.3-draft`, `0.4-draft`, ...) with release notes. History is never squashed or rewritten.
+- **Built in public.** Every change to the language is a public commit; versions are tagged (`1.0`; before it `1.0-rc1` and `0.3-draft`) with release notes. History is never squashed or rewritten.
 - **Proposals in the open.** Language changes start as issues and, when needed, RFCs in [`rfcs/`](rfcs/README.md). The language team decides and records each decision here. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Checks.** Every ```` ```glot ```` example is parsed against the grammar on every pull request (`scripts/check_grammar.py`), and every link is checked (`scripts/check_links.py`).
 
@@ -73,7 +80,7 @@ TradingView and Pine Script are trademarks of TradingView, Inc. MetaTrader, MQL4
 <!-- tradeglot:footer -->
 ## Part of the Glot language project
 
-Glot is the trading language of [TradeGlot](https://tradeglot.com), the platform that connects traders' accounts, code and AI tools in one place. Glot brings Pine Script and MQL ideas into one deterministic, AI-friendly language; try it in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/). Everything here is in development and may change before 1.0.
+Glot is the trading language of [TradeGlot](https://tradeglot.com), the platform that connects traders' accounts, code and AI tools in one place. Glot brings Pine Script and MQL ideas into one deterministic, AI-friendly language; try it in [Glot Studio (Beta)](https://studio-preview.tradeglot.com/). Each repository states its own version and status.
 
 <details>
 <summary>All open repositories</summary>

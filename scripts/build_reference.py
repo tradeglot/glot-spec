@@ -110,8 +110,8 @@ PAGES = [
     ("05-replay-replay-and-trade-explanation", "replay", "replay", "Machine learning and testing"),
     ("06-log-and-backtest", "log-backtest", "log and backtest", "Machine learning and testing"),
 ]
-LANGUAGE_SOURCES = {"keywords": "spec/glot-spec-0.3.md#keywords-37",
-                    "operators": "spec/glot-spec-0.3.md#6-expressions-and-control-flow"}
+LANGUAGE_SOURCES = {"keywords": "spec/glot-spec-1.0.md#keywords-37",
+                    "operators": "spec/glot-spec-1.0.md#6-expressions-and-control-flow"}
 PAGE_BY_STEM = {stem: slug for stem, slug, _, _ in PAGES if stem}
 
 
@@ -263,8 +263,8 @@ def build() -> dict:
     ordered = sorted(entries.values(), key=lambda e: (order.get(e["page"], 99), e["name"].lower()))
     return {
         "format": "glot-reference/1",
-        "glot": "0.3",
-        "status": "draft: every name may change before Glot 1.0",
+        "glot": "1.0",
+        "status": "stable: 1.x versions only add",
         "license": "CC BY 4.0, (c) TradeGlot; see LICENSE",
         "source": SPEC_URL,
         "pages": [{"id": slug, "title": title, "part": part,

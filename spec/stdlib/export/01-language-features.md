@@ -1,6 +1,6 @@
 # Export tables: 1. Language features to Pine v6, MQL5, MQL4
 
-Part of [export.md](../export.md) (index, levels and workflow). Spec section numbers refer to `../../glot-spec-0.3.md`.
+Part of [export.md](../export.md) (index, levels and workflow). Spec section numbers refer to `../../glot-spec-1.0.md`.
 
 ## 1. Language features
 
@@ -16,7 +16,7 @@ Part of [export.md](../export.md) (index, levels and workflow). Spec section num
 | `overlay`, `timeframe`, `calc_on = tick` | `overlay`, `timeframe` (indicator) or input note, `calc_on_every_tick = true` | exact | `#property indicator_chart_window`; tick mode = body in every `OnTick` | exact | same | exact |
 | `account = hedging` | none for strategy (`GLT-X0202`): Pine strategies are netting only | | hedging account required; the EA checks `ACCOUNT_MARGIN_MODE` in `OnInit` and refuses to run on netting | exact | MQL4 is always hedging | exact |
 | `account = netting` | default | exact | netting account required (checked in `OnInit`) | exact | emulated: an opposite order closes first | approx |
-| `glot 0.3` version line | `//@version=6` | exact | comment in header | exact | comment in header | exact |
+| `glot 1.0` version line | `//@version=6` | exact | comment in header | exact | comment in header | exact |
 
 ### 1.2 Types and values
 

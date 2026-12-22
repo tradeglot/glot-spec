@@ -1,6 +1,6 @@
-# Glot 0.3 Core Library: Types, Operators and Utilities
+# Glot 1.0 Core Library: Types, Operators and Utilities
 
-Status: complete draft for review · 2026-12-02 · Accompanies `../glot-spec-0.3.md` (§4, §5, §6, §12) and `README.md` (signature notation). Open items are resolved in the [decision log](decisions.md); decisions applied here are cited as "decision 1.x".
+Status: Glot 1.0 · Accompanies `../glot-spec-1.0.md` (§4, §5, §6, §12) and `README.md` (signature notation). Open items are resolved in the [decision log](decisions.md); decisions applied here are cited as "decision 1.x".
 
 ## Table of contents
 
