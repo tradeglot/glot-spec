@@ -34,7 +34,7 @@ A summary of TradeGlot's invariant safety rules. **Everything below is the job o
 ### 12.4 No copy trading inside TradeGlot
 
 - This library has **no** function for copying another account's orders, receiving signals from others to enter orders automatically, or a master/follower list. Copy trading, paid signals, and signal-provider rankings belong to FxBookCopy, a separate service.
-- A program only **exports** signals (TGS-13, Appendix B) when the developer enables "Export signal to FxBookCopy". There is no Glot function that receives signals in.
+- A program only **exports** signals (TGS-13, Appendix B) when the application offers signal export and the developer enables it. TradeGlot offers none. There is no Glot function that receives signals in.
 
 ### 12.5 Other constraints
 

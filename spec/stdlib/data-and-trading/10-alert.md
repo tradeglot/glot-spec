@@ -74,7 +74,7 @@ This is a rule, not a recommendation:
 
 1. `alert` and `alertcondition` do **not** enter the order gate. The platform does not read the `message` content to interpret it as a buy or sell order, and there is no "order in the notification" syntax (like a TradingView webhook to a bridge).
 2. An alert's webhook is sent **to the user's URL**; TradeGlot does not route it to a broker or to FxBookCopy. The application blocks webhook URLs pointing at known broker order endpoints (a blocklist maintained by TradeGlot; decision 1.46).
-3. To share order signals: use "Export signal to FxBookCopy" (TGS-13), not alerts.
+3. Alerts are not a way to share order signals. TGS-13 is the open format for those; TradeGlot offers no signal export.
 4. To place orders: use `trade.*` in `strategy`/`expert`, which goes through the risk gate (§8) and real-money rules (§12).
 5. Code converted from Pine with an `alert()` carrying an order string (such as `"buy"` for an external bridge): the converter warns `GLT-W0806`, converts it to a plain `alert`, and recommends `trade.*`.
 

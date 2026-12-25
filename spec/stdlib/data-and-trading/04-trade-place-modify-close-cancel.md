@@ -283,7 +283,7 @@ A `trade.order` in an `expert` always has an `id` (or one is assigned automatica
 - Live: sent to the broker as the allowed deviation (`deviation` in MQL5) for opening orders. A fill farther away is rejected by the broker, or the runtime cancels the unfilled part: `GLT-R1014`. Exits are sent with no deviation limit where the broker allows it (SL and TP held at the broker have none).
 - `effective = min(order's max_slippage, risk.max_slippage)`; the bot user can also only set it tighter (§8.3).
 - Backtest and paper trading: an opening fill whose slippage would exceed `max_slippage` is dropped (`GLT-R1014`); exit fills always fill and take the cost model's slippage in full.
-- This number goes into TGS-13 `max_slippage` with `unit = "price"` (or `pip`), so FxBookCopy skips follower orders when the price deviates too far.
+- This number goes into TGS-13 `max_slippage` with `unit = "price"` (or `pip`), so a receiver skips the order when the price deviates too far.
 
 ### 4.13 `trade.modify`
 
@@ -387,7 +387,7 @@ fn trade.cancel_all(symbol: symbol? = na, side: Side? = na, tag: string? = na, r
 
 ### 4.16 Which TGS-13 message each order produces
 
-Summary (full detail in Appendix B). A message is emitted only when: the program has "Export to FxBookCopy" enabled, the portability score is ≥ 80, the order does not use `lots`, and the run mode is paper or live (§6.5). Backtests do not emit.
+Summary (full detail in Appendix B). A message is emitted only when: the application offers signal export (TradeGlot does not) and the developer enabled it for the program, the portability score is ≥ 80, the order does not use `lots`, and the run mode is paper or live (§6.5). Backtests do not emit.
 
 | Function or event | Message | Notes |
 | --- | --- | --- |
