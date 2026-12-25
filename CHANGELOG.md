@@ -2,6 +2,10 @@
 
 Versions are tagged `X.Y`, release candidates `X.Y-rcN`, drafts `X.Y-draft`. Every change between tags is visible in the commit history.
 
+## Unreleased
+
+- Text only: TradeGlot no longer offers signal export to FxBookCopy, so the standard library no longer names that button. When an application does offer signal export, each order still produces the same TGS-13 message; no syntax, name, default or error code changed.
+
 ## 1.0 (2026-12)
 
 First stable version of Glot. The language is the one of `1.0-rc1`: no syntax, name, default or error code changed.

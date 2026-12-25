@@ -4,7 +4,9 @@ Part of [data-and-trading.md](../data-and-trading.md) (index, conventions and co
 
 ## Appendix B: TGS-13 message table per order
 
-General rule: emitted only when (a) `account.mode` is `paper` or `live`, (b) the developer enabled "Export to FxBookCopy", (c) portability score ≥ 80, (d) the order does not use `lots`, (e) the order passed the risk gate. Each message has `signal_id` and `seq`, increasing per bot. The message format itself is defined by the TGS-13 standard, which is published separately; this table defines only which message each order produces.
+TradeGlot itself offers no signal export; this table is for an application that does.
+
+General rule: emitted only when (a) `account.mode` is `paper` or `live`, (b) the developer enabled signal export in the application, (c) portability score ≥ 80, (d) the order does not use `lots`, (e) the order passed the risk gate. Each message has `signal_id` and `seq`, increasing per bot. The message format itself is defined by the TGS-13 standard, which is published separately; this table defines only which message each order produces.
 
 | Action | `action` | Main fields | Notes |
 | --- | --- | --- | --- |
