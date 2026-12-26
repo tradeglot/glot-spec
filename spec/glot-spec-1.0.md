@@ -252,7 +252,7 @@ if trend == Trend.up {
 
 ```glot
 input len    = 20    (title = "EMA length", min = 1, max = 500, group = "Trend")
-input risk   = 1.0   (title = "Risk per trade %", min = 0.1, max = 5, step = 0.1)
+input risk   = 1%    (title = "Risk per trade", min = 0.1%, max = 5%, step = 0.1%)
 input sess   = session("0700-2300", tz = "Asia/Ho_Chi_Minh")
 input useH4  = true
 input mode   = choice("safe", "balanced", "aggressive")

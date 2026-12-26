@@ -242,9 +242,6 @@
    "mql5": [
     "&&"
    ],
-   "examples": [
-    "let up = close > open and close > close[1]"
-   ],
    "id": "keyword:and"
   },
   {
@@ -259,9 +256,6 @@
    ],
    "mql5": [
     "break"
-   ],
-   "examples": [
-    "for i in 0..50 {\n    if close[i] < low { break }\n}"
    ],
    "id": "keyword:break"
   },
@@ -288,9 +282,6 @@
     "const",
     "#define"
    ],
-   "examples": [
-    "const max_spread = 30"
-   ],
    "id": "keyword:const"
   },
   {
@@ -306,9 +297,6 @@
    "mql5": [
     "continue"
    ],
-   "examples": [
-    "for i in 0..10 {\n    if na(close[i]) { continue }\n}"
-   ],
    "id": "keyword:continue"
   },
   {
@@ -318,9 +306,6 @@
    "section": "Multi-symbol portfolios",
    "source": "spec/glot-spec-1.0.md#97-multi-symbol-portfolios-each",
    "summary": "Runs a block once per symbol of the program's universe, with separate indicator state per symbol.",
-   "examples": [
-    "each s in universe {\n    let e = ta.ema(close, 20)\n}"
-   ],
    "id": "keyword:each"
   },
   {
@@ -335,9 +320,6 @@
    ],
    "mql5": [
     "else"
-   ],
-   "examples": [
-    "mut c = color.neutral\nif close > open { c = color.up } else { c = color.down }"
    ],
    "id": "keyword:else"
   },
@@ -354,9 +336,6 @@
    "mql5": [
     "enum"
    ],
-   "examples": [
-    "enum Trend { up, down, flat }"
-   ],
    "id": "keyword:enum"
   },
   {
@@ -369,9 +348,6 @@
    "mql5": [
     "OnInit / OnTick / OnTrade (expert advisor)"
    ],
-   "examples": [
-    "expert \"EMA cross M15\" (account = netting)"
-   ],
    "id": "keyword:expert"
   },
   {
@@ -383,9 +359,6 @@
    "summary": "Marks a function or type of a library as visible to programs that import it.",
    "pine": [
     "export"
-   ],
-   "examples": [
-    "export fn half(x: float) = x / 2"
    ],
    "id": "keyword:export"
   },
@@ -402,9 +375,6 @@
    "mql5": [
     "false"
    ],
-   "examples": [
-    "var armed = false"
-   ],
    "id": "keyword:false"
   },
   {
@@ -416,9 +386,6 @@
    "summary": "Declares a function, with a block body or a single expression after =.",
    "pine": [
     "f(x) =>"
-   ],
-   "examples": [
-    "fn half(x: float) = x / 2"
    ],
    "id": "keyword:fn"
   },
@@ -436,9 +403,6 @@
    "mql5": [
     "for"
    ],
-   "examples": [
-    "mut total = 0.0\nfor i in 0..10 { total += close[i] }"
-   ],
    "id": "keyword:for"
   },
   {
@@ -450,9 +414,6 @@
    "summary": "First line of every file: the language version the file is written for.",
    "pine": [
     "//@version=6"
-   ],
-   "examples": [
-    "glot 1.0\n\nindicator \"My indicator\" (overlay = true)\nplot(close)"
    ],
    "id": "keyword:glot"
   },
@@ -468,9 +429,6 @@
    ],
    "mql5": [
     "if"
-   ],
-   "examples": [
-    "let r = ta.rsi(close, 14)\nif r < 30 { alert(\"RSI below 30\") }"
    ],
    "id": "keyword:if"
   },
@@ -496,9 +454,6 @@
    "mql5": [
     "#include"
    ],
-   "examples": [
-    "import \"lananh/ema_tools\" @1.2 as et"
-   ],
    "id": "keyword:import"
   },
   {
@@ -508,9 +463,6 @@
    "section": "Expressions and control flow",
    "source": "spec/glot-spec-1.0.md#6-expressions-and-control-flow",
    "summary": "Separates the loop variable from the range or collection in for and each.",
-   "examples": [
-    "for i in 0..=3 { log.info(\"step\") }"
-   ],
    "id": "keyword:in"
   },
   {
@@ -526,9 +478,6 @@
    "mql5": [
     "#property indicator_chart_window",
     "OnCalculate"
-   ],
-   "examples": [
-    "indicator \"Double EMA\" (overlay = true)"
    ],
    "id": "keyword:indicator"
   },
@@ -547,9 +496,6 @@
    "mql5": [
     "input"
    ],
-   "examples": [
-    "input fast = 12 (title = \"Fast EMA\", min = 1)"
-   ],
    "id": "keyword:input"
   },
   {
@@ -562,9 +508,6 @@
    "mql5": [
     "interface"
    ],
-   "examples": [
-    "interface Signal { fn score(self) -> float }"
-   ],
    "id": "keyword:interface"
   },
   {
@@ -576,9 +519,6 @@
    "summary": "Declares a name that cannot be reassigned; it is recomputed on every bar.",
    "pine": [
     "x = ..."
-   ],
-   "examples": [
-    "let range = high - low"
    ],
    "id": "keyword:let"
   },
@@ -595,9 +535,6 @@
    "mql5": [
     ".mqh include file"
    ],
-   "examples": [
-    "library \"ema_tools\" version 1.2.0"
-   ],
    "id": "keyword:library"
   },
   {
@@ -613,9 +550,6 @@
    "mql5": [
     "switch"
    ],
-   "examples": [
-    "let trend = match {\n    ta.ema(close, 20) > ta.ema(close, 50) => Trend.up,\n    _ => Trend.flat,\n}"
-   ],
    "id": "keyword:match"
   },
   {
@@ -627,9 +561,6 @@
    "summary": "Declares a variable that can be reassigned within the current bar; it starts again on the next bar.",
    "pine": [
     ":="
-   ],
-   "examples": [
-    "mut stop = low\nif close < open { stop = high }"
    ],
    "id": "keyword:mut"
   },
@@ -646,9 +577,6 @@
    "mql5": [
     "EMPTY_VALUE"
    ],
-   "examples": [
-    "let prev = close[1] ?? close"
-   ],
    "id": "keyword:na"
   },
   {
@@ -663,9 +591,6 @@
    ],
    "mql5": [
     "!"
-   ],
-   "examples": [
-    "let down_bar = not (close > open)"
    ],
    "id": "keyword:not"
   },
@@ -682,9 +607,6 @@
    "mql5": [
     "||"
    ],
-   "examples": [
-    "let wide = high - low > ta.atr(14) or volume > ta.sma(volume, 20)"
-   ],
    "id": "keyword:or"
   },
   {
@@ -697,9 +619,6 @@
    "mql5": [
     "return"
    ],
-   "examples": [
-    "fn safe_ratio(a: float, b: float) -> float {\n    if b == 0 { return 0 }\n    a / b\n}"
-   ],
    "id": "keyword:return"
   },
   {
@@ -711,9 +630,6 @@
    "summary": "Declares a bar-by-bar program that may place orders with trade.* and can be backtested.",
    "pine": [
     "strategy()"
-   ],
-   "examples": [
-    "strategy \"EMA pullback\" (overlay = true)"
    ],
    "id": "keyword:strategy"
   },
@@ -730,9 +646,6 @@
    "mql5": [
     "struct"
    ],
-   "examples": [
-    "struct Zone { top: float, bottom: float, born: time }"
-   ],
    "id": "keyword:struct"
   },
   {
@@ -742,9 +655,6 @@
    "section": "In-language testing",
    "source": "spec/glot-spec-1.0.md#16-in-language-testing",
    "summary": "Declares a unit test that runs the program on fixture data and checks the result.",
-   "examples": [
-    "test \"no entries outside the session\" {\n    let r = run(fixture.random_walk(5_000, seed = 7))\n}"
-   ],
    "id": "keyword:test"
   },
   {
@@ -760,9 +670,6 @@
    "mql5": [
     "true"
    ],
-   "examples": [
-    "var armed = true"
-   ],
    "id": "keyword:true"
   },
   {
@@ -772,9 +679,6 @@
    "section": "Libraries, modules, compatibility",
    "source": "spec/glot-spec-1.0.md#11-libraries-modules-compatibility",
    "summary": "Brings a module into scope, for example the compatibility layers compat.pine and compat.mql5 used by converted code.",
-   "examples": [
-    "use compat.pine"
-   ],
    "id": "keyword:use"
   },
   {
@@ -791,9 +695,6 @@
     "static",
     "global variable"
    ],
-   "examples": [
-    "var count = 0\nif close crosses_over ta.ema(close, 20) { count += 1 }"
-   ],
    "id": "keyword:var"
   },
   {
@@ -805,9 +706,6 @@
    "summary": "Like var, but keeps changes made on every tick of an unclosed bar (no roll-back).",
    "pine": [
     "varip"
-   ],
-   "examples": [
-    "varip ticks = 0\nticks += 1"
    ],
    "id": "keyword:varip"
   },
@@ -823,9 +721,6 @@
    ],
    "mql5": [
     "while"
-   ],
-   "examples": [
-    "mut n = 0\nwhile n < 5 { n += 1 }"
    ],
    "id": "keyword:while"
   },
@@ -843,9 +738,6 @@
     "%",
     "MathMod"
    ],
-   "examples": [
-    "let every_fifth = bar_index % 5 == 0"
-   ],
    "id": "operator:%"
   },
   {
@@ -861,9 +753,6 @@
    "mql5": [
     "+ - * /"
    ],
-   "examples": [
-    "let body = close - open\nlet target = close + body * 2"
-   ],
    "id": "operator:+ - * /"
   },
   {
@@ -875,9 +764,6 @@
    "summary": "Ranges: a..b excludes b, a..=b includes b.",
    "pine": [
     "for i = 0 to n"
-   ],
-   "examples": [
-    "for i in 0..=3 { log.info(\"pass\") }"
    ],
    "id": "operator:.. ..="
   },
@@ -896,9 +782,6 @@
     "=",
     "+="
    ],
-   "examples": [
-    "var hits = 0\nhits += 1"
-   ],
    "id": "operator:= += -= *= /="
   },
   {
@@ -913,9 +796,6 @@
    ],
    "mql5": [
     "== != < > <= >="
-   ],
-   "examples": [
-    "let higher_close = close > close[1]"
    ],
    "id": "operator:== != < > <= >="
   },
@@ -932,9 +812,6 @@
    "mql5": [
     "?:"
    ],
-   "examples": [
-    "let c = close > open ? color.up : color.down"
-   ],
    "id": "operator:?:"
   },
   {
@@ -946,9 +823,6 @@
    "summary": "Gives the left side unless it is na, otherwise the right side.",
    "pine": [
     "nz(x, y)"
-   ],
-   "examples": [
-    "let prev = close[1] ?? open"
    ],
    "id": "operator:??"
   },
@@ -965,9 +839,6 @@
    "mql5": [
     "iClose(_Symbol, _Period, 1)"
    ],
-   "examples": [
-    "let change = close - close[1]"
-   ],
    "id": "operator:[ ]"
   },
   {
@@ -979,9 +850,6 @@
    "summary": "True when a crosses b in either direction.",
    "pine": [
     "ta.cross"
-   ],
-   "examples": [
-    "let touched = close crosses ta.vwap()"
    ],
    "id": "operator:crosses"
   },
@@ -998,9 +866,6 @@
    "mql5": [
     "a[1] <= b[1] && a[0] > b[0]"
    ],
-   "examples": [
-    "let buy_signal = ta.ema(close, 12) crosses_over ta.ema(close, 26)"
-   ],
    "id": "operator:crosses_over"
   },
   {
@@ -1013,9 +878,6 @@
    "pine": [
     "ta.crossunder"
    ],
-   "examples": [
-    "let sell_signal = close crosses_under ta.sma(close, 50)"
-   ],
    "id": "operator:crosses_under"
   },
   {
@@ -1025,9 +887,6 @@
    "section": "Operators and type rules",
    "source": "spec/stdlib/core/01-operators-and-type-rules.md",
    "summary": "Tests whether a value is of a type or enum variant.",
-   "examples": [
-    "let flat = position.side is flat"
-   ],
    "id": "operator:is"
   },
   {
@@ -1042,9 +901,6 @@
    ],
    "mql5": [
     "bool"
-   ],
-   "examples": [
-    "let up: bool = close > open"
    ],
    "id": "type:bool"
   },
@@ -1070,9 +926,6 @@
    "mql5": [
     "color"
    ],
-   "examples": [
-    "plot(close, \"Close\", color = #3D8BFF)"
-   ],
    "id": "type:color"
   },
   {
@@ -1082,9 +935,6 @@
    "section": "Basic types",
    "source": "spec/glot-spec-1.0.md#41-basic-types",
    "summary": "A length of time written 30s, 5m, 2h or 1d. Never converted to a number implicitly.",
-   "examples": [
-    "let cooldown = 15m"
-   ],
    "id": "type:duration"
   },
   {
@@ -1107,7 +957,7 @@
     "(double)x"
    ],
    "examples": [
-    "let float_value = float(close)"
+    "interface Signal { fn score(self) -> float }"
    ],
    "id": "float"
   },
@@ -1123,9 +973,6 @@
    ],
    "mql5": [
     "double"
-   ],
-   "examples": [
-    "let ratio: float = 0.5"
    ],
    "id": "type:float"
   },
@@ -1175,7 +1022,7 @@
     "(int)x, (long)x"
    ],
    "examples": [
-    "let int_value = int(close)"
+    "let h = history(close, max = 500)\nlet n = int(ta.atr(14) / (0.5 * dist.points(1)))     // e.g. a dynamic index\nlet past = h[math.min(n, 500)]"
    ],
    "id": "int"
   },
@@ -1193,9 +1040,6 @@
     "int",
     "long"
    ],
-   "examples": [
-    "let n: int = 14"
-   ],
    "id": "type:int"
   },
   {
@@ -1207,9 +1051,6 @@
    "summary": "Exact fixed-point amount in a currency's smallest unit, for example account.equity.",
    "mql5": [
     "AccountInfoDouble(ACCOUNT_EQUITY)"
-   ],
-   "examples": [
-    "let eq = account.equity"
    ],
    "id": "type:money"
   },
@@ -1223,9 +1064,6 @@
    "mql5": [
     "NormalizeDouble(x, _Digits)"
    ],
-   "examples": [
-    "let entry = position.avg_price"
-   ],
    "id": "type:price"
   },
   {
@@ -1237,9 +1075,6 @@
    "summary": "Exact order volume (lots, contracts, coins) on the symbol's volume step.",
    "mql5": [
     "double lots"
-   ],
-   "examples": [
-    "let size = position.size"
    ],
    "id": "type:qty"
   },
@@ -1256,9 +1091,6 @@
    "mql5": [
     "indicator buffer, double[]"
    ],
-   "examples": [
-    "let ema: series<float> = ta.ema(close, 20)"
-   ],
    "id": "type:series<T>"
   },
   {
@@ -1274,9 +1106,6 @@
    "mql5": [
     "string"
    ],
-   "examples": [
-    "let msg = \"Price {close:.2f}\""
-   ],
    "id": "type:string"
   },
   {
@@ -1291,9 +1120,6 @@
    ],
    "mql5": [
     "_Symbol"
-   ],
-   "examples": [
-    "let dxy = data.series(\"TG:IX:DXY\", timeframe)"
    ],
    "id": "type:symbol"
   },
@@ -1319,9 +1145,6 @@
    "mql5": [
     "datetime"
    ],
-   "examples": [
-    "let opened: time = time"
-   ],
    "id": "type:time"
   },
   {
@@ -1336,9 +1159,6 @@
    ],
    "mql5": [
     "ENUM_TIMEFRAMES"
-   ],
-   "examples": [
-    "let h4 = data.series(symbol, H4)"
    ],
    "id": "type:timeframe"
   },
@@ -1574,9 +1394,6 @@
    "pine": [
     "ta.alma"
    ],
-   "examples": [
-    "let alma_value = ta.alma(close)"
-   ],
    "id": "ta.alma"
   },
   {
@@ -1600,9 +1417,6 @@
    ],
    "talib": [
     "DEMA"
-   ],
-   "examples": [
-    "let dema_value = ta.dema(close, 14)"
    ],
    "id": "ta.dema"
   },
@@ -1631,9 +1445,6 @@
    "talib": [
     "EMA"
    ],
-   "examples": [
-    "let ema_value = ta.ema(close, 14)"
-   ],
    "id": "ta.ema"
   },
   {
@@ -1655,9 +1466,6 @@
    "mql5": [
     "iFrAMA(ma_period)"
    ],
-   "examples": [
-    "let frama_value = ta.frama(close)"
-   ],
    "id": "ta.frama"
   },
   {
@@ -1678,9 +1486,6 @@
    },
    "pine": [
     "ta.hma"
-   ],
-   "examples": [
-    "let hma_value = ta.hma(close, 14)"
    ],
    "id": "ta.hma"
   },
@@ -1706,9 +1511,6 @@
    "talib": [
     "KAMA"
    ],
-   "examples": [
-    "let kama_value = ta.kama(close)"
-   ],
    "id": "ta.kama"
   },
   {
@@ -1732,9 +1534,6 @@
    ],
    "talib": [
     "LINEARREG"
-   ],
-   "examples": [
-    "let linreg_value = ta.linreg(close, 14)"
    ],
    "id": "ta.linreg"
   },
@@ -1760,9 +1559,6 @@
    "talib": [
     "LINEARREG_SLOPE"
    ],
-   "examples": [
-    "let linreg_slope_value = ta.linreg_slope(close, 14)"
-   ],
    "id": "ta.linreg_slope"
   },
   {
@@ -1786,9 +1582,6 @@
    ],
    "mql5": [
     "iMA(ma_method)"
-   ],
-   "examples": [
-    "let ma_value = ta.ma(close, 14)"
    ],
    "id": "ta.ma"
   },
@@ -1817,9 +1610,6 @@
    "talib": [
     "Wilder smoothing inside RSI/ATR/ADX"
    ],
-   "examples": [
-    "let rma_value = ta.rma(close, 14)"
-   ],
    "id": "ta.rma"
   },
   {
@@ -1847,9 +1637,6 @@
    "talib": [
     "SMA"
    ],
-   "examples": [
-    "let sma_value = ta.sma(close, 14)"
-   ],
    "id": "ta.sma"
   },
   {
@@ -1874,9 +1661,6 @@
    "talib": [
     "none (close to a 4th-order TRIMA)"
    ],
-   "examples": [
-    "let swma_value = ta.swma(close)"
-   ],
    "id": "ta.swma"
   },
   {
@@ -1897,9 +1681,6 @@
    },
    "talib": [
     "T3"
-   ],
-   "examples": [
-    "let t3_value = ta.t3(close)"
    ],
    "id": "ta.t3"
   },
@@ -1925,9 +1706,6 @@
    "talib": [
     "TEMA"
    ],
-   "examples": [
-    "let tema_value = ta.tema(close, 14)"
-   ],
    "id": "ta.tema"
   },
   {
@@ -1949,9 +1727,6 @@
    "mql5": [
     "iVIDyA(cmo_period, ema_period)"
    ],
-   "examples": [
-    "let vidya_value = ta.vidya(close)"
-   ],
    "id": "ta.vidya"
   },
   {
@@ -1972,9 +1747,6 @@
    },
    "pine": [
     "ta.vwma"
-   ],
-   "examples": [
-    "let vwma_value = ta.vwma(close, 14)"
    ],
    "id": "ta.vwma"
   },
@@ -2003,9 +1775,6 @@
    "talib": [
     "WMA"
    ],
-   "examples": [
-    "let wma_value = ta.wma(close, 14)"
-   ],
    "id": "ta.wma"
   },
   {
@@ -2024,9 +1793,6 @@
     "warmup": "lag + len-1",
     "na": "R"
    },
-   "examples": [
-    "let zlema_value = ta.zlema(close, 14)"
-   ],
    "id": "ta.zlema"
   },
   {
@@ -2054,9 +1820,6 @@
    "talib": [
     "ADX"
    ],
-   "examples": [
-    "let adx_value = ta.adx()"
-   ],
    "id": "ta.adx"
   },
   {
@@ -2077,9 +1840,6 @@
    },
    "mql5": [
     "iAlligator (MODE_SMMA, PRICE_MEDIAN)"
-   ],
-   "examples": [
-    "let alligator_value = ta.alligator()"
    ],
    "id": "ta.alligator"
   },
@@ -2104,9 +1864,6 @@
    ],
    "talib": [
     "AROON"
-   ],
-   "examples": [
-    "let aroon_value = ta.aroon()"
    ],
    "id": "ta.aroon"
   },
@@ -2135,9 +1892,6 @@
    "talib": [
     "PLUS_DI, MINUS_DI, ADX"
    ],
-   "examples": [
-    "let dmi_value = ta.dmi()"
-   ],
    "id": "ta.dmi"
   },
   {
@@ -2158,9 +1912,6 @@
    },
    "mql5": [
     "iGator"
-   ],
-   "examples": [
-    "let gator_value = ta.gator()"
    ],
    "id": "ta.gator"
   },
@@ -2185,9 +1936,6 @@
    ],
    "mql5": [
     "iIchimoku"
-   ],
-   "examples": [
-    "let ichimoku_value = ta.ichimoku()"
    ],
    "id": "ta.ichimoku"
   },
@@ -2216,9 +1964,6 @@
    "talib": [
     "SAR"
    ],
-   "examples": [
-    "let sar_value = ta.sar()"
-   ],
    "id": "ta.sar"
   },
   {
@@ -2239,9 +1984,6 @@
    },
    "pine": [
     "ta.supertrend"
-   ],
-   "examples": [
-    "let supertrend_value = ta.supertrend()"
    ],
    "id": "ta.supertrend"
   },
@@ -2267,9 +2009,6 @@
    "mql5": [
     "iAC"
    ],
-   "examples": [
-    "let ac_value = ta.ac()"
-   ],
    "id": "ta.ac"
   },
   {
@@ -2293,9 +2032,6 @@
    ],
    "mql5": [
     "iAO"
-   ],
-   "examples": [
-    "let ao_value = ta.ao()"
    ],
    "id": "ta.ao"
   },
@@ -2321,9 +2057,6 @@
    "mql5": [
     "iBearsPower"
    ],
-   "examples": [
-    "let bears_value = ta.bears()"
-   ],
    "id": "ta.bears"
   },
   {
@@ -2347,9 +2080,6 @@
    ],
    "mql5": [
     "iBullsPower"
-   ],
-   "examples": [
-    "let bulls_value = ta.bulls()"
    ],
    "id": "ta.bulls"
   },
@@ -2378,9 +2108,6 @@
    "talib": [
     "CCI"
    ],
-   "examples": [
-    "let cci_value = ta.cci()"
-   ],
    "id": "ta.cci"
   },
   {
@@ -2408,9 +2135,6 @@
    "talib": [
     "CMO"
    ],
-   "examples": [
-    "let cmo_value = ta.cmo(close)"
-   ],
    "id": "ta.cmo"
   },
   {
@@ -2432,9 +2156,6 @@
    "pine": [
     "ta.cog"
    ],
-   "examples": [
-    "let cog_value = ta.cog(close, 14)"
-   ],
    "id": "ta.cog"
   },
   {
@@ -2455,9 +2176,6 @@
    },
    "mql5": [
     "iDeMarker"
-   ],
-   "examples": [
-    "let demarker_value = ta.demarker()"
    ],
    "id": "ta.demarker"
   },
@@ -2486,9 +2204,6 @@
    "talib": [
     "MACD"
    ],
-   "examples": [
-    "let macd_value = ta.macd(close)"
-   ],
    "id": "ta.macd"
   },
   {
@@ -2515,9 +2230,6 @@
    ],
    "talib": [
     "MOM"
-   ],
-   "examples": [
-    "let mom_value = ta.mom(close, 14)"
    ],
    "id": "ta.mom"
   },
@@ -2546,9 +2258,6 @@
    "talib": [
     "MACD (histogram)"
    ],
-   "examples": [
-    "let osma_value = ta.osma(close)"
-   ],
    "id": "ta.osma"
   },
   {
@@ -2575,9 +2284,6 @@
    ],
    "talib": [
     "ROC"
-   ],
-   "examples": [
-    "let roc_value = ta.roc(close, 14)"
    ],
    "id": "ta.roc"
   },
@@ -2607,7 +2313,7 @@
     "RSI"
    ],
    "examples": [
-    "let rsi_value = ta.rsi(close)"
+    "let c = color.gradient(ta.rsi(close, 14), 30, 70, color.down, color.up)\nplot(ta.rsi(close, 14), color = c)\nbgcolor(color.with_alpha(color.accent, 0.08))"
    ],
    "id": "ta.rsi"
   },
@@ -2629,9 +2335,6 @@
    },
    "mql5": [
     "iRVI"
-   ],
-   "examples": [
-    "let rvi_value = ta.rvi()"
    ],
    "id": "ta.rvi"
   },
@@ -2660,9 +2363,6 @@
    "talib": [
     "STOCHF (fastk)"
    ],
-   "examples": [
-    "let stoch_value = ta.stoch(close, high, low, 14)"
-   ],
    "id": "ta.stoch"
   },
   {
@@ -2690,9 +2390,6 @@
    "talib": [
     "STOCH"
    ],
-   "examples": [
-    "let stochastic_value = ta.stochastic()"
-   ],
    "id": "ta.stochastic"
   },
   {
@@ -2716,9 +2413,6 @@
    ],
    "talib": [
     "STOCHRSI"
-   ],
-   "examples": [
-    "let stochrsi_value = ta.stochrsi(close)"
    ],
    "id": "ta.stochrsi"
   },
@@ -2747,9 +2441,6 @@
    "talib": [
     "TRIX"
    ],
-   "examples": [
-    "let trix_value = ta.trix(close)"
-   ],
    "id": "ta.trix"
   },
   {
@@ -2770,9 +2461,6 @@
    },
    "pine": [
     "ta.tsi"
-   ],
-   "examples": [
-    "let tsi_value = ta.tsi(close)"
    ],
    "id": "ta.tsi"
   },
@@ -2800,9 +2488,6 @@
    ],
    "talib": [
     "WILLR"
-   ],
-   "examples": [
-    "let wpr_value = ta.wpr()"
    ],
    "id": "ta.wpr"
   },
@@ -2832,7 +2517,7 @@
     "ATR"
    ],
    "examples": [
-    "let atr_value = ta.atr()"
+    "let h = history(close, max = 500)\nlet n = int(ta.atr(14) / (0.5 * dist.points(1)))     // e.g. a dynamic index\nlet past = h[math.min(n, 500)]"
    ],
    "id": "ta.atr"
   },
@@ -2861,9 +2546,6 @@
    "talib": [
     "BBANDS"
    ],
-   "examples": [
-    "let bb_value = ta.bb(close)"
-   ],
    "id": "ta.bb"
   },
   {
@@ -2885,9 +2567,6 @@
    "pine": [
     "ta.bbw"
    ],
-   "examples": [
-    "let bbw_value = ta.bbw(close)"
-   ],
    "id": "ta.bbw"
   },
   {
@@ -2908,9 +2587,6 @@
    },
    "pine": [
     "none (build it yourself)"
-   ],
-   "examples": [
-    "let chop_value = ta.chop()"
    ],
    "id": "ta.chop"
   },
@@ -2936,9 +2612,6 @@
    "talib": [
     "none (MAX/MIN)"
    ],
-   "examples": [
-    "let dc_value = ta.dc()"
-   ],
    "id": "ta.dc"
   },
   {
@@ -2963,9 +2636,6 @@
    "mql5": [
     "iEnvelopes"
    ],
-   "examples": [
-    "let envelopes_value = ta.envelopes(close)"
-   ],
    "id": "ta.envelopes"
   },
   {
@@ -2987,9 +2657,6 @@
    "pine": [
     "ta.kc"
    ],
-   "examples": [
-    "let kc_value = ta.kc(close)"
-   ],
    "id": "ta.kc"
   },
   {
@@ -3010,9 +2677,6 @@
    },
    "pine": [
     "ta.kcw"
-   ],
-   "examples": [
-    "let kcw_value = ta.kcw(close)"
    ],
    "id": "ta.kcw"
   },
@@ -3038,9 +2702,6 @@
    "talib": [
     "NATR"
    ],
-   "examples": [
-    "let natr_value = ta.natr()"
-   ],
    "id": "ta.natr"
   },
   {
@@ -3064,9 +2725,6 @@
    ],
    "talib": [
     "none (STDDEV is the SMA version)"
-   ],
-   "examples": [
-    "let stdev_ma_value = ta.stdev_ma(close)"
    ],
    "id": "ta.stdev_ma"
   },
@@ -3095,9 +2753,6 @@
    "talib": [
     "TRANGE"
    ],
-   "examples": [
-    "let tr_value = ta.tr()"
-   ],
    "id": "ta.tr"
   },
   {
@@ -3118,9 +2773,6 @@
    },
    "pine": [
     "none (build it yourself)"
-   ],
-   "examples": [
-    "let ulcer_value = ta.ulcer(close)"
    ],
    "id": "ta.ulcer"
   },
@@ -3149,9 +2801,6 @@
    "talib": [
     "AD"
    ],
-   "examples": [
-    "let accdist_value = ta.accdist()"
-   ],
    "id": "ta.accdist"
   },
   {
@@ -3175,9 +2824,6 @@
    ],
    "mql5": [
     "iBWMFI"
-   ],
-   "examples": [
-    "let bwmfi_value = ta.bwmfi()"
    ],
    "id": "ta.bwmfi"
   },
@@ -3206,9 +2852,6 @@
    "talib": [
     "ADOSC"
    ],
-   "examples": [
-    "let chaikin_value = ta.chaikin()"
-   ],
    "id": "ta.chaikin"
   },
   {
@@ -3229,9 +2872,6 @@
    },
    "pine": [
     "none (build it yourself)"
-   ],
-   "examples": [
-    "let cmf_value = ta.cmf()"
    ],
    "id": "ta.cmf"
   },
@@ -3257,9 +2897,6 @@
    "mql5": [
     "iForce"
    ],
-   "examples": [
-    "let force_value = ta.force()"
-   ],
    "id": "ta.force"
   },
   {
@@ -3280,9 +2917,6 @@
    },
    "pine": [
     "ta.iii"
-   ],
-   "examples": [
-    "let iii_value = ta.iii()"
    ],
    "id": "ta.iii"
   },
@@ -3311,9 +2945,6 @@
    "talib": [
     "MFI"
    ],
-   "examples": [
-    "let mfi_value = ta.mfi()"
-   ],
    "id": "ta.mfi"
   },
   {
@@ -3334,9 +2965,6 @@
    },
    "pine": [
     "ta.nvi"
-   ],
-   "examples": [
-    "let nvi_value = ta.nvi()"
    ],
    "id": "ta.nvi"
   },
@@ -3365,9 +2993,6 @@
    "talib": [
     "OBV"
    ],
-   "examples": [
-    "let obv_value = ta.obv()"
-   ],
    "id": "ta.obv"
   },
   {
@@ -3389,9 +3014,6 @@
    "pine": [
     "ta.pvi"
    ],
-   "examples": [
-    "let pvi_value = ta.pvi()"
-   ],
    "id": "ta.pvi"
   },
   {
@@ -3412,9 +3034,6 @@
    },
    "pine": [
     "ta.pvt"
-   ],
-   "examples": [
-    "let pvt_value = ta.pvt()"
    ],
    "id": "ta.pvt"
   },
@@ -3440,9 +3059,6 @@
    "mql5": [
     "iVolumes"
    ],
-   "examples": [
-    "let volumes_value = ta.volumes()"
-   ],
    "id": "ta.volumes"
   },
   {
@@ -3463,9 +3079,6 @@
    },
    "pine": [
     "ta.vwap (with anchor and stdev_mult)"
-   ],
-   "examples": [
-    "let vwap_value = ta.vwap()"
    ],
    "id": "ta.vwap"
   },
@@ -3488,9 +3101,6 @@
    "pine": [
     "ta.wad"
    ],
-   "examples": [
-    "let wad_value = ta.wad()"
-   ],
    "id": "ta.wad"
   },
   {
@@ -3511,9 +3121,6 @@
    },
    "pine": [
     "ta.wvad"
-   ],
-   "examples": [
-    "let wvad_value = ta.wvad()"
    ],
    "id": "ta.wvad"
   },
@@ -3553,9 +3160,6 @@
    "mql5": [
     "iFractals"
    ],
-   "examples": [
-    "let fractals_value = ta.fractals()"
-   ],
    "id": "ta.fractals"
   },
   {
@@ -3579,9 +3183,6 @@
    ],
    "mql5": [
     "no built-in (sample indicator Heiken_Ashi)"
-   ],
-   "examples": [
-    "let heikin_ashi_value = ta.heikin_ashi()"
    ],
    "id": "ta.heikin_ashi"
   },
@@ -3609,9 +3210,6 @@
    "mql5": [
     "no built-in (iFractals is the case left = right = 2)"
    ],
-   "examples": [
-    "let pivothigh_value = ta.pivothigh(close, 14, 14)"
-   ],
    "id": "ta.pivothigh"
   },
   {
@@ -3635,9 +3233,6 @@
    "pine": [
     "ta.pivotlow"
    ],
-   "examples": [
-    "let pivotlow_value = ta.pivotlow(close, 14, 14)"
-   ],
    "id": "ta.pivotlow"
   },
   {
@@ -3658,9 +3253,6 @@
    },
    "pine": [
     "ta.pivot_point_levels"
-   ],
-   "examples": [
-    "let pivots_value = ta.pivots()"
    ],
    "id": "ta.pivots"
   },
@@ -3684,9 +3276,6 @@
    },
    "mql5": [
     "no built-in (the MetaQuotes sample ZigZag is a custom indicator that repaints)"
-   ],
-   "examples": [
-    "let zz = ta.zigzag(5%)"
    ],
    "id": "ta.zigzag"
   },
@@ -3712,9 +3301,6 @@
    "talib": [
     "CORREL"
    ],
-   "examples": [
-    "let correlation_value = ta.correlation(close, open, 14)"
-   ],
    "id": "ta.correlation"
   },
   {
@@ -3735,9 +3321,6 @@
    },
    "pine": [
     "ta.dev"
-   ],
-   "examples": [
-    "let dev_value = ta.dev(close, 14)"
    ],
    "id": "ta.dev"
   },
@@ -3761,7 +3344,7 @@
     "ta.median"
    ],
    "examples": [
-    "let median_value = ta.median(close, 14)"
+    "let closes = array.from(4100.0, 4102.5, 4098.0)      // unitless float in this example\nlet mid    = closes.median()                          // 4100.0\nlet p90    = closes.percentile(90)                    // 4101.5 (linear interpolation)"
    ],
    "id": "ta.median"
   },
@@ -3783,9 +3366,6 @@
    },
    "pine": [
     "ta.mode"
-   ],
-   "examples": [
-    "let mode_value = ta.mode(close, 14)"
    ],
    "id": "ta.mode"
   },
@@ -3811,9 +3391,6 @@
    "talib": [
     "none (Excel PERCENTILE.INC, NumPy \"linear\")"
    ],
-   "examples": [
-    "let p90 = ta.percentile_linear_interpolation(close, 100, 90.0)"
-   ],
    "id": "ta.percentile_linear_interpolation"
   },
   {
@@ -3835,9 +3412,6 @@
    "pine": [
     "ta.percentile_nearest_rank"
    ],
-   "examples": [
-    "let p90 = ta.percentile_nearest_rank(close, 100, 90.0)"
-   ],
    "id": "ta.percentile_nearest_rank"
   },
   {
@@ -3858,9 +3432,6 @@
    },
    "pine": [
     "ta.percentrank"
-   ],
-   "examples": [
-    "let percentrank_value = ta.percentrank(close, 14)"
    ],
    "id": "ta.percentrank"
   },
@@ -3885,9 +3456,6 @@
    ],
    "talib": [
     "none (MAX − MIN)"
-   ],
-   "examples": [
-    "let range_value = ta.range(close, 14)"
    ],
    "id": "ta.range"
   },
@@ -3916,9 +3484,6 @@
    "talib": [
     "STDDEV (nbdev = 1)"
    ],
-   "examples": [
-    "let stdev_value = ta.stdev(close, 14)"
-   ],
    "id": "ta.stdev"
   },
   {
@@ -3942,9 +3507,6 @@
    ],
    "talib": [
     "SUM"
-   ],
-   "examples": [
-    "let sum_value = ta.sum(close, 14)"
    ],
    "id": "ta.sum"
   },
@@ -3970,9 +3532,6 @@
    "talib": [
     "VAR"
    ],
-   "examples": [
-    "let variance_value = ta.variance(close, 14)"
-   ],
    "id": "ta.variance"
   },
   {
@@ -3993,9 +3552,6 @@
    },
    "pine": [
     "ta.barssince"
-   ],
-   "examples": [
-    "let barssince_value = ta.barssince(close > open)"
    ],
    "id": "ta.barssince"
   },
@@ -4025,7 +3581,7 @@
     "MOM"
    ],
    "examples": [
-    "let change_value = ta.change(close)"
+    "let newD = time.change(D1, \"America/New_York\")\nvar dayHigh = high\ndayHigh = newD ? high : math.max(dayHigh, high)"
    ],
    "id": "ta.change"
   },
@@ -4048,9 +3604,6 @@
    "pine": [
     "ta.cross"
    ],
-   "examples": [
-    "let cross_value = ta.cross(close, open)"
-   ],
    "id": "ta.cross"
   },
   {
@@ -4071,9 +3624,6 @@
    },
    "pine": [
     "ta.crossover"
-   ],
-   "examples": [
-    "let crossover_value = ta.crossover(close, open)"
    ],
    "id": "ta.crossover"
   },
@@ -4096,9 +3646,6 @@
    "pine": [
     "ta.crossunder"
    ],
-   "examples": [
-    "let crossunder_value = ta.crossunder(close, open)"
-   ],
    "id": "ta.crossunder"
   },
   {
@@ -4119,9 +3666,6 @@
    },
    "pine": [
     "ta.cum"
-   ],
-   "examples": [
-    "let cum_value = ta.cum(close)"
    ],
    "id": "ta.cum"
   },
@@ -4144,9 +3688,6 @@
    "pine": [
     "ta.falling"
    ],
-   "examples": [
-    "let falling_value = ta.falling(close, 14)"
-   ],
    "id": "ta.falling"
   },
   {
@@ -4167,9 +3708,6 @@
    },
    "pine": [
     "fixnan"
-   ],
-   "examples": [
-    "let fixnan_value = ta.fixnan(close)"
    ],
    "id": "ta.fixnan"
   },
@@ -4199,9 +3737,6 @@
    "talib": [
     "MAX"
    ],
-   "examples": [
-    "let highest_value = ta.highest(close, 14)"
-   ],
    "id": "ta.highest"
   },
   {
@@ -4229,9 +3764,6 @@
    ],
    "talib": [
     "MAXINDEX"
-   ],
-   "examples": [
-    "let highestbars_value = ta.highestbars(close, 14)"
    ],
    "id": "ta.highestbars"
   },
@@ -4261,9 +3793,6 @@
    "talib": [
     "MIN"
    ],
-   "examples": [
-    "let lowest_value = ta.lowest(close, 14)"
-   ],
    "id": "ta.lowest"
   },
   {
@@ -4292,9 +3821,6 @@
    "talib": [
     "MININDEX"
    ],
-   "examples": [
-    "let lowestbars_value = ta.lowestbars(close, 14)"
-   ],
    "id": "ta.lowestbars"
   },
   {
@@ -4315,9 +3841,6 @@
    },
    "pine": [
     "ta.max"
-   ],
-   "examples": [
-    "let max_all_value = ta.max_all(close)"
    ],
    "id": "ta.max_all"
   },
@@ -4340,9 +3863,6 @@
    "pine": [
     "ta.min"
    ],
-   "examples": [
-    "let min_all_value = ta.min_all(close)"
-   ],
    "id": "ta.min_all"
   },
   {
@@ -4363,9 +3883,6 @@
    },
    "pine": [
     "ta.rising"
-   ],
-   "examples": [
-    "let rising_value = ta.rising(close, 14)"
    ],
    "id": "ta.rising"
   },
@@ -4388,9 +3905,6 @@
    "pine": [
     "ta.valuewhen"
    ],
-   "examples": [
-    "let valuewhen_value = ta.valuewhen(close > open, close)"
-   ],
    "id": "ta.valuewhen"
   },
   {
@@ -4406,9 +3920,6 @@
    "attributes": {
     "na": "na → na"
    },
-   "examples": [
-    "let as_dist_value = as_dist(close)"
-   ],
    "id": "as_dist"
   },
   {
@@ -4424,9 +3935,6 @@
    "attributes": {
     "na": "na → na"
    },
-   "examples": [
-    "let as_pct_value = as_pct(close)"
-   ],
    "id": "as_pct"
   },
   {
@@ -4448,9 +3956,6 @@
    "mql5": [
     "(double)"
    ],
-   "examples": [
-    "let as_px_value = as_px(close)"
-   ],
    "id": "as_px"
   },
   {
@@ -4466,9 +3971,6 @@
    "attributes": {
     "na": "na → na"
    },
-   "examples": [
-    "let as_qty_value = as_qty(close)"
-   ],
    "id": "as_qty"
   },
   {
@@ -4502,9 +4004,6 @@
    "summary": "Zero amount in the given currency.",
    "signatures": [
     "fn money.zero(currency: string) -> money"
-   ],
-   "examples": [
-    "let zero_value = money.zero(\"text\")"
    ],
    "id": "money.zero"
   },
@@ -4569,9 +4068,6 @@
    "mql5": [
     "NormalizeDouble(lots, 2) by SYMBOL_VOLUME_STEP"
    ],
-   "examples": [
-    "let qty_value = qty(close)"
-   ],
    "id": "qty"
   },
   {
@@ -4583,9 +4079,6 @@
    "summary": "alias of price(...)",
    "signatures": [
     "fn round_price(x: float<px>, mode = nearest, side = na, symbol = symbol) -> price"
-   ],
-   "examples": [
-    "let round_price_value = round_price(close)"
    ],
    "id": "round_price"
   },
@@ -4609,9 +4102,6 @@
    "mql5": [
     "MathAbs"
    ],
-   "examples": [
-    "let abs_value = math.abs(close)"
-   ],
    "id": "math.abs"
   },
   {
@@ -4633,9 +4123,6 @@
    ],
    "mql5": [
     "MathArccos"
-   ],
-   "examples": [
-    "let acos_value = math.acos(close)"
    ],
    "id": "math.acos"
   },
@@ -4659,9 +4146,6 @@
    "mql5": [
     "MathArcsin"
    ],
-   "examples": [
-    "let asin_value = math.asin(close)"
-   ],
    "id": "math.asin"
   },
   {
@@ -4681,9 +4165,6 @@
    "mql5": [
     "MathArctan"
    ],
-   "examples": [
-    "let atan_value = math.atan(close)"
-   ],
    "id": "math.atan"
   },
   {
@@ -4702,9 +4183,6 @@
    },
    "mql5": [
     "MathArctan2"
-   ],
-   "examples": [
-    "let atan2_value = math.atan2(open, close)"
    ],
    "id": "math.atan2"
   },
@@ -4732,7 +4210,7 @@
     "((a + b + ...) / n)"
    ],
    "examples": [
-    "let avg_value = math.avg(close)"
+    "let mid     = (high + low) / 2                  // px, same as hl2\nlet typical = (high + low + close) / 3          // px, same as hlc3\nlet wclose  = (high + low + 2 * close) / 4      // px, weight 4\nlet quarter = (open + high + low + close) * 0.25   // px\nlet avg3    = math.avg(open, close, hl2)        // px\nlet blend   = open + (close - open) * 0.3       // px + dist"
    ],
    "id": "math.avg"
   },
@@ -4749,9 +4227,6 @@
    ],
    "pine": [
     "(math.pow(x, 1/3) only for x ≥ 0)"
-   ],
-   "examples": [
-    "let cbrt_value = math.cbrt(close)"
    ],
    "id": "math.cbrt"
   },
@@ -4772,9 +4247,6 @@
    "mql5": [
     "MathCeil"
    ],
-   "examples": [
-    "let ceil_value = math.ceil(close)"
-   ],
    "id": "math.ceil"
   },
   {
@@ -4793,9 +4265,6 @@
    },
    "mql5": [
     "MathMax(lo, MathMin(x, hi))"
-   ],
-   "examples": [
-    "let r = math.clamp(ta.rsi(close, 14), 20.0, 80.0)"
    ],
    "id": "math.clamp"
   },
@@ -4816,9 +4285,6 @@
    "mql5": [
     "MathCos"
    ],
-   "examples": [
-    "let cos_value = math.cos(close)"
-   ],
    "id": "math.cos"
   },
   {
@@ -4837,9 +4303,6 @@
    },
    "mql5": [
     "MathCosh"
-   ],
-   "examples": [
-    "let cosh_value = math.cosh(close)"
    ],
    "id": "math.cosh"
   },
@@ -4883,9 +4346,6 @@
    "mql5": [
     "MathExp"
    ],
-   "examples": [
-    "let exp_value = math.exp(close)"
-   ],
    "id": "math.exp"
   },
   {
@@ -4902,9 +4362,6 @@
    "attributes": {
     "na": "x outside [lo, hi] or na → fallback"
    },
-   "examples": [
-    "let fix_range_value = math.fix_range(close, close, close, close)"
-   ],
    "id": "math.fix_range"
   },
   {
@@ -4934,9 +4391,6 @@
    "mql5": [
     "MathFloor"
    ],
-   "examples": [
-    "let floor_value = math.floor(close)"
-   ],
    "id": "math.floor"
   },
   {
@@ -4955,9 +4409,6 @@
    },
    "pine": [
     "math.sqrt(a*a + b*b)"
-   ],
-   "examples": [
-    "let hypot_value = math.hypot(close, open)"
    ],
    "id": "math.hypot"
   },
@@ -4980,9 +4431,6 @@
    ],
    "mql5": [
     "a / b (integers)"
-   ],
-   "examples": [
-    "let idiv_value = math.idiv(close, open)"
    ],
    "id": "math.idiv"
   },
@@ -5023,9 +4471,6 @@
    "mql5": [
     "MathIsValidNumber"
    ],
-   "examples": [
-    "let is_finite_value = math.is_finite(close)"
-   ],
    "id": "math.is_finite"
   },
   {
@@ -5047,9 +4492,6 @@
    ],
    "mql5": [
     "MathLog"
-   ],
-   "examples": [
-    "let log_value = math.log(close)"
    ],
    "id": "math.log"
   },
@@ -5073,9 +4515,6 @@
    "mql5": [
     "MathLog10"
    ],
-   "examples": [
-    "let log10_value = math.log10(close)"
-   ],
    "id": "math.log10"
   },
   {
@@ -5097,9 +4536,6 @@
    ],
    "mql5": [
     "MathLog2"
-   ],
-   "examples": [
-    "let log2_value = math.log2(close)"
    ],
    "id": "math.log2"
   },
@@ -5124,7 +4560,7 @@
     "MathMax"
    ],
    "examples": [
-    "let max_value = math.max(close, open)"
+    "let newD = time.change(D1, \"America/New_York\")\nvar dayHigh = high\ndayHigh = newD ? high : math.max(dayHigh, high)"
    ],
    "id": "math.max"
   },
@@ -5149,7 +4585,7 @@
     "MathMin"
    ],
    "examples": [
-    "let min_value = math.min(close, open)"
+    "let h = history(close, max = 500)\nlet n = int(ta.atr(14) / (0.5 * dist.points(1)))     // e.g. a dynamic index\nlet past = h[math.min(n, 500)]"
    ],
    "id": "math.min"
   },
@@ -5173,9 +4609,6 @@
    "mql5": [
     "MathMod"
    ],
-   "examples": [
-    "let mod_value = math.mod(close, open)"
-   ],
    "id": "math.mod"
   },
   {
@@ -5194,9 +4627,6 @@
    ],
    "mql5": [
     "(x == EMPTY_VALUE ? d : x)"
-   ],
-   "examples": [
-    "let nz_value = math.nz(close)"
    ],
    "id": "math.nz"
   },
@@ -5240,9 +4670,6 @@
    "mql5": [
     "MathPow"
    ],
-   "examples": [
-    "let pow_value = math.pow(close, open)"
-   ],
    "id": "math.pow"
   },
   {
@@ -5265,9 +4692,6 @@
    ],
    "mql5": [
     "MathSrand/MathRand"
-   ],
-   "examples": [
-    "let random_value = math.random(14)"
    ],
    "id": "math.random"
   },
@@ -5333,9 +4757,6 @@
    "mql5": [
     "MathRound"
    ],
-   "examples": [
-    "let round_value = math.round(close)"
-   ],
    "id": "math.round"
   },
   {
@@ -5383,9 +4804,6 @@
    "mql5": [
     "(b == 0 ? d : a / b)"
    ],
-   "examples": [
-    "let ratio = math.safe_div(close - open, high - low, 0.0)"
-   ],
    "id": "math.safe_div"
   },
   {
@@ -5404,9 +4822,6 @@
    },
    "pine": [
     "math.sign"
-   ],
-   "examples": [
-    "let sign_value = math.sign(close)"
    ],
    "id": "math.sign"
   },
@@ -5427,9 +4842,6 @@
    "mql5": [
     "MathSin"
    ],
-   "examples": [
-    "let sin_value = math.sin(close)"
-   ],
    "id": "math.sin"
   },
   {
@@ -5448,9 +4860,6 @@
    },
    "mql5": [
     "MathSinh"
-   ],
-   "examples": [
-    "let sinh_value = math.sinh(close)"
    ],
    "id": "math.sinh"
   },
@@ -5474,9 +4883,6 @@
    "mql5": [
     "MathSqrt"
    ],
-   "examples": [
-    "let sqrt_value = math.sqrt(close)"
-   ],
    "id": "math.sqrt"
   },
   {
@@ -5499,9 +4905,6 @@
    "mql5": [
     "(loop)"
    ],
-   "examples": [
-    "let sum_value = math.sum(close)"
-   ],
    "id": "math.sum"
   },
   {
@@ -5521,9 +4924,6 @@
    "mql5": [
     "MathTan"
    ],
-   "examples": [
-    "let tan_value = math.tan(close)"
-   ],
    "id": "math.tan"
   },
   {
@@ -5539,9 +4939,6 @@
    ],
    "mql5": [
     "MathTanh"
-   ],
-   "examples": [
-    "let tanh_value = math.tanh(close)"
    ],
    "id": "math.tanh"
   },
@@ -5562,9 +4959,6 @@
    "mql5": [
     "r * 180 / M_PI"
    ],
-   "examples": [
-    "let todegrees_value = math.todegrees(close)"
-   ],
    "id": "math.todegrees"
   },
   {
@@ -5584,9 +4978,6 @@
    "mql5": [
     "d * M_PI / 180"
    ],
-   "examples": [
-    "let toradians_value = math.toradians(close)"
-   ],
    "id": "math.toradians"
   },
   {
@@ -5605,9 +4996,6 @@
    ],
    "mql5": [
     "(long)x"
-   ],
-   "examples": [
-    "let trunc_value = math.trunc(close)"
    ],
    "id": "math.trunc"
   },
@@ -5638,9 +5026,6 @@
    "signatures": [
     "fn Rng.next_int(self, lo: int, hi: int) -> int"
    ],
-   "examples": [
-    "let rng = math.rng(42)\nlet pick = rng.next_int(1, 6)"
-   ],
    "id": "Rng.next_int"
   },
   {
@@ -5654,9 +5039,6 @@
    "signatures": [
     "fn Rng.next_u32(self) -> int"
    ],
-   "examples": [
-    "let rng = math.rng(42)\nlet raw = rng.next_u32()"
-   ],
    "id": "Rng.next_u32"
   },
   {
@@ -5669,9 +5051,6 @@
    "summary": "Number of bytes.",
    "signatures": [
     "fn bytes.len(b: bytes) -> int"
-   ],
-   "examples": [
-    "let len_value = bytes.len(open)"
    ],
    "id": "bytes.len"
   },
@@ -5689,9 +5068,6 @@
    "attributes": {
     "na": "index outside [0, len] or from > to → GLT-E0213; to = na means to the end"
    },
-   "examples": [
-    "let slice_value = bytes.slice(open, 14)"
-   ],
    "id": "bytes.slice"
   },
   {
@@ -5704,9 +5080,6 @@
    "summary": "Bytes encoded as Base64 text.",
    "signatures": [
     "fn bytes.to_base64(b: bytes) -> string"
-   ],
-   "examples": [
-    "let to_base64_value = bytes.to_base64(open)"
    ],
    "id": "bytes.to_base64"
   },
@@ -5727,9 +5100,6 @@
    "mql5": [
     "StringFind(s, sub) >= 0"
    ],
-   "examples": [
-    "let contains_value = str.contains(\"text\", \"text\")"
-   ],
    "id": "str.contains"
   },
   {
@@ -5749,9 +5119,6 @@
    "mql5": [
     "(compare StringSubstr)"
    ],
-   "examples": [
-    "let ends_with_value = str.ends_with(\"text\", \"text\")"
-   ],
    "id": "str.ends_with"
   },
   {
@@ -5768,9 +5135,6 @@
    "attributes": {
     "na": "limit over 100,000 → GLT-E0217"
    },
-   "examples": [
-    "let find_all_value = str.find_all(\"text\", \"text\")"
-   ],
    "id": "str.find_all"
   },
   {
@@ -5793,9 +5157,6 @@
    "mql5": [
     "StringFormat"
    ],
-   "examples": [
-    "let format_value = str.format(\"text\")"
-   ],
    "id": "str.format"
   },
   {
@@ -5814,9 +5175,6 @@
    },
    "mql5": [
     "DoubleToString(x, 2)"
-   ],
-   "examples": [
-    "let text = str.format_money(account.equity)"
    ],
    "id": "str.format_money"
   },
@@ -5840,9 +5198,6 @@
    "mql5": [
     "DoubleToString(x, _Digits)"
    ],
-   "examples": [
-    "let text = str.format_price(close)"
-   ],
    "id": "str.format_price"
   },
   {
@@ -5864,9 +5219,6 @@
    ],
    "mql5": [
     "TimeToString"
-   ],
-   "examples": [
-    "let format_time_value = str.format_time(time)"
    ],
    "id": "str.format_time"
   },
@@ -5890,9 +5242,6 @@
    "mql5": [
     "StringFind (gives -1)"
    ],
-   "examples": [
-    "let index_of_value = str.index_of(\"text\", \"text\")"
-   ],
    "id": "str.index_of"
   },
   {
@@ -5909,9 +5258,6 @@
    "attributes": {
     "na": "invalid pattern or over the limits → GLT-E0211 (compile time if the pattern is a constant)"
    },
-   "examples": [
-    "let is_match_value = str.is_match(\"text\", \"text\")"
-   ],
    "id": "str.is_match"
   },
   {
@@ -5930,9 +5276,6 @@
    ],
    "mql5": [
     "StringConcatenate"
-   ],
-   "examples": [
-    "let text = str.join([\"EURUSD\", \"XAUUSD\"], \", \")"
    ],
    "id": "str.join"
   },
@@ -5953,9 +5296,6 @@
    "mql5": [
     "StringLen (UTF-16 characters)"
    ],
-   "examples": [
-    "let len_value = str.len(\"text\")"
-   ],
    "id": "str.len"
   },
   {
@@ -5974,9 +5314,6 @@
    ],
    "mql5": [
     "StringToLower"
-   ],
-   "examples": [
-    "let lower_value = str.lower(\"text\")"
    ],
    "id": "str.lower"
   },
@@ -6010,9 +5347,6 @@
    "signatures": [
     "fn str.pad_left(s: string, width: int, fill: string = \" \") -> string"
    ],
-   "examples": [
-    "let pad_left_value = str.pad_left(\"text\", 14)"
-   ],
    "id": "str.pad_left"
   },
   {
@@ -6029,9 +5363,6 @@
    "attributes": {
     "na": "fill must be exactly 1 code point, otherwise GLT-E0211; if width ≤ len the string is unchanged"
    },
-   "examples": [
-    "let pad_right_value = str.pad_right(\"text\", 14)"
-   ],
    "id": "str.pad_right"
   },
   {
@@ -6054,9 +5385,6 @@
    "mql5": [
     "(loop)"
    ],
-   "examples": [
-    "let repeat_value = str.repeat(\"text\", 14)"
-   ],
    "id": "str.repeat"
   },
   {
@@ -6075,9 +5403,6 @@
    ],
    "mql5": [
     "StringReplace (replaces all)"
-   ],
-   "examples": [
-    "let replace_value = str.replace(\"text\", \"text\", \"text\")"
    ],
    "id": "str.replace"
   },
@@ -6101,9 +5426,6 @@
    "mql5": [
     "StringReplace"
    ],
-   "examples": [
-    "let replace_all_value = str.replace_all(\"text\", \"text\", \"text\")"
-   ],
    "id": "str.replace_all"
   },
   {
@@ -6116,9 +5438,6 @@
    "summary": "Replaces every match of a pattern.",
    "signatures": [
     "fn str.replace_regex(s: string, pattern: string, to: string) -> string"
-   ],
-   "examples": [
-    "let replace_regex_value = str.replace_regex(\"text\", \"text\", \"text\")"
    ],
    "id": "str.replace_regex"
   },
@@ -6142,9 +5461,6 @@
    "mql5": [
     "StringSplit"
    ],
-   "examples": [
-    "let split_value = str.split(\"text\", \"text\")"
-   ],
    "id": "str.split"
   },
   {
@@ -6163,9 +5479,6 @@
    ],
    "mql5": [
     "StringFind(s, p) == 0"
-   ],
-   "examples": [
-    "let starts_with_value = str.starts_with(\"text\", \"text\")"
    ],
    "id": "str.starts_with"
   },
@@ -6189,9 +5502,6 @@
    "mql5": [
     "StringSubstr"
    ],
-   "examples": [
-    "let substring_value = str.substring(\"text\", 14)"
-   ],
    "id": "str.substring"
   },
   {
@@ -6214,9 +5524,6 @@
    "mql5": [
     "StringToDouble"
    ],
-   "examples": [
-    "let to_number_value = str.to_number(\"text\")"
-   ],
    "id": "str.to_number"
   },
   {
@@ -6235,9 +5542,6 @@
    ],
    "mql5": [
     "DoubleToString, IntegerToString, TimeToString"
-   ],
-   "examples": [
-    "let to_string_value = str.to_string(close)"
    ],
    "id": "str.to_string"
   },
@@ -6258,9 +5562,6 @@
    "mql5": [
     "StringTrimLeft + StringTrimRight"
    ],
-   "examples": [
-    "let trim_value = str.trim(\"text\")"
-   ],
    "id": "str.trim"
   },
   {
@@ -6274,9 +5575,6 @@
    "signatures": [
     "fn str.trim_end(s: string) -> string"
    ],
-   "examples": [
-    "let trim_end_value = str.trim_end(\"text\")"
-   ],
    "id": "str.trim_end"
   },
   {
@@ -6289,9 +5587,6 @@
    "summary": "Removes white space at the start.",
    "signatures": [
     "fn str.trim_start(s: string) -> string"
-   ],
-   "examples": [
-    "let trim_start_value = str.trim_start(\"text\")"
    ],
    "id": "str.trim_start"
   },
@@ -6312,9 +5607,6 @@
    "mql5": [
     "StringToUpper"
    ],
-   "examples": [
-    "let upper_value = str.upper(\"text\")"
-   ],
    "id": "str.upper"
   },
   {
@@ -6327,9 +5619,6 @@
    "summary": "True when the time falls inside the session.",
    "signatures": [
     "fn session.contains(s: Session, t: time) -> bool"
-   ],
-   "examples": [
-    "let london = session(\"0800-1630\", tz = \"Europe/London\")\nlet inside = session.contains(london, time)"
    ],
    "id": "session.contains"
   },
@@ -6353,9 +5642,6 @@
    "mql5": [
     "SymbolInfoSessionTrade"
    ],
-   "examples": [
-    "let parse_value = session.parse(\"text\")"
-   ],
    "id": "session.parse"
   },
   {
@@ -6368,9 +5654,6 @@
    "summary": "Adds calendar days to a time in the given time zone.",
    "signatures": [
     "fn time.add_days(t: time, n: int, tz: string = \"UTC\") -> time"
-   ],
-   "examples": [
-    "let add_days_value = time.add_days(time, 14)"
    ],
    "id": "time.add_days"
   },
@@ -6388,9 +5671,6 @@
    "attributes": {
     "na": "result outside 1900 ... 2200 → GLT-E0211"
    },
-   "examples": [
-    "let add_months_value = time.add_months(time, 14)"
-   ],
    "id": "time.add_months"
   },
   {
@@ -6403,9 +5683,6 @@
    "summary": "the open time of the `tf` period containing t",
    "signatures": [
     "fn time.bucket(t: time, tf: timeframe, tz: string = \"UTC\") -> time"
-   ],
-   "examples": [
-    "let bucket_value = time.bucket(time, H1)"
    ],
    "id": "time.bucket"
   },
@@ -6452,9 +5729,6 @@
    "mql5": [
     "TimeToStruct().day"
    ],
-   "examples": [
-    "let day_value = time.day(time)"
-   ],
    "id": "time.day"
   },
   {
@@ -6492,9 +5766,6 @@
    ],
    "mql5": [
     "TimeToStruct().day_of_year (from 0)"
-   ],
-   "examples": [
-    "let dayofyear_value = time.dayofyear(time)"
    ],
    "id": "time.dayofyear"
   },
@@ -6556,9 +5827,6 @@
    "signatures": [
     "fn time.is_dst(t: time, tz: string) -> bool"
    ],
-   "examples": [
-    "let is_dst_value = time.is_dst(time, \"text\")"
-   ],
    "id": "time.is_dst"
   },
   {
@@ -6572,9 +5840,6 @@
    "signatures": [
     "fn time.isoyear(t: time, tz: string = \"UTC\") -> int"
    ],
-   "examples": [
-    "let isoyear_value = time.isoyear(time)"
-   ],
    "id": "time.isoyear"
   },
   {
@@ -6587,9 +5852,6 @@
    "summary": "0 ... 999",
    "signatures": [
     "fn time.millisecond(t: time) -> int"
-   ],
-   "examples": [
-    "let millisecond_value = time.millisecond(time)"
    ],
    "id": "time.millisecond"
   },
@@ -6610,9 +5872,6 @@
    "mql5": [
     "TimeToStruct().min"
    ],
-   "examples": [
-    "let minute_value = time.minute(time)"
-   ],
    "id": "time.minute"
   },
   {
@@ -6632,9 +5891,6 @@
    "mql5": [
     "TimeToStruct().mon"
    ],
-   "examples": [
-    "let month_value = time.month(time)"
-   ],
    "id": "time.month"
   },
   {
@@ -6647,9 +5903,6 @@
    "summary": "difference from UTC at t",
    "signatures": [
     "fn time.offset(t: time, tz: string) -> duration"
-   ],
-   "examples": [
-    "let offset_value = time.offset(time, \"text\")"
    ],
    "id": "time.offset"
   },
@@ -6673,9 +5926,6 @@
    "mql5": [
     "StringToTime"
    ],
-   "examples": [
-    "let parse_value = time.parse(\"text\")"
-   ],
    "id": "time.parse"
   },
   {
@@ -6695,9 +5945,6 @@
    "mql5": [
     "TimeToStruct().sec"
    ],
-   "examples": [
-    "let second_value = time.second(time)"
-   ],
    "id": "time.second"
   },
   {
@@ -6713,9 +5960,6 @@
    ],
    "pine": [
     "weekofyear"
-   ],
-   "examples": [
-    "let weekofyear_value = time.weekofyear(time)"
    ],
    "id": "time.weekofyear"
   },
@@ -6735,9 +5979,6 @@
    ],
    "mql5": [
     "TimeToStruct().year"
-   ],
-   "examples": [
-    "let year_value = time.year(time)"
    ],
    "id": "time.year"
   },
@@ -6765,9 +6006,6 @@
    "attributes": {
     "na": "does not match a standard timeframe and is not a multiple of 60 → GLT-E0211"
    },
-   "examples": [
-    "let from_seconds_value = timeframe.from_seconds(14)"
-   ],
    "id": "timeframe.from_seconds"
   },
   {
@@ -6787,9 +6025,6 @@
    "mql5": [
     "PeriodSeconds"
    ],
-   "examples": [
-    "let in_seconds_value = timeframe.in_seconds()"
-   ],
    "id": "timeframe.in_seconds"
   },
   {
@@ -6802,9 +6037,6 @@
    "summary": "True for daily timeframes.",
    "signatures": [
     "fn timeframe.is_daily(tf: timeframe = timeframe) -> bool"
-   ],
-   "examples": [
-    "let is_daily_value = timeframe.is_daily()"
    ],
    "id": "timeframe.is_daily"
   },
@@ -6825,9 +6057,6 @@
    "mql5": [
     "(PeriodSeconds() < 86400)"
    ],
-   "examples": [
-    "let is_intraday_value = timeframe.is_intraday()"
-   ],
    "id": "timeframe.is_intraday"
   },
   {
@@ -6841,9 +6070,6 @@
    "signatures": [
     "fn timeframe.is_monthly(tf: timeframe = timeframe) -> bool"
    ],
-   "examples": [
-    "let is_monthly_value = timeframe.is_monthly()"
-   ],
    "id": "timeframe.is_monthly"
   },
   {
@@ -6856,9 +6082,6 @@
    "summary": "True for weekly timeframes.",
    "signatures": [
     "fn timeframe.is_weekly(tf: timeframe = timeframe) -> bool"
-   ],
-   "examples": [
-    "let is_weekly_value = timeframe.is_weekly()"
    ],
    "id": "timeframe.is_weekly"
   },
@@ -6903,9 +6126,6 @@
    "mql5": [
     "(c & 0xFF), ((c >> 8) & 0xFF)..."
    ],
-   "examples": [
-    "let a_value = color.a(color.up)"
-   ],
    "id": "color.a"
   },
   {
@@ -6931,9 +6151,6 @@
    "summary": "Blue component, 0 to 255.",
    "signatures": [
     "fn color.b(c: color) -> int"
-   ],
-   "examples": [
-    "let b_value = color.b(color.up)"
    ],
    "id": "color.b"
   },
@@ -6974,9 +6191,6 @@
    "attributes": {
     "na": "not \"#RRGGBB\" or \"#RRGGBBAA\" → na"
    },
-   "examples": [
-    "let from_hex_value = color.from_hex(\"text\")"
-   ],
    "id": "color.from_hex"
   },
   {
@@ -6989,9 +6203,6 @@
    "summary": "Green component, 0 to 255.",
    "signatures": [
     "fn color.g(c: color) -> int"
-   ],
-   "examples": [
-    "let g_value = color.g(color.up)"
    ],
    "id": "color.g"
   },
@@ -7034,9 +6245,6 @@
    "pine": [
     "color.from_gradient (2 colors)"
    ],
-   "examples": [
-    "let mix_value = color.mix(color.up, color.up, time)"
-   ],
    "id": "color.mix"
   },
   {
@@ -7059,9 +6267,6 @@
    "summary": "Red component, 0 to 255.",
    "signatures": [
     "fn color.r(c: color) -> int"
-   ],
-   "examples": [
-    "let r_value = color.r(color.up)"
    ],
    "id": "color.r"
   },
@@ -7095,9 +6300,6 @@
    "mql5": [
     "(r | g << 8 | b << 16)"
    ],
-   "examples": [
-    "let rgb_value = color.rgb(14, 14, open)"
-   ],
    "id": "color.rgb"
   },
   {
@@ -7119,9 +6321,6 @@
    ],
    "mql5": [
     "ColorToARGB"
-   ],
-   "examples": [
-    "let rgba_value = color.rgba(14, 14, open, close)"
    ],
    "id": "color.rgba"
   },
@@ -7145,9 +6344,6 @@
    "summary": "Color as a #RRGGBBAA string.",
    "signatures": [
     "fn color.to_hex(c: color) -> string"
-   ],
-   "examples": [
-    "let to_hex_value = color.to_hex(color.up)"
    ],
    "id": "color.to_hex"
   },
@@ -7210,7 +6406,7 @@
     "MathMean"
    ],
    "examples": [
-    "let avg_value = array.avg(close)"
+    "fn clamp<T: Ord>(x: T, lo: T, hi: T) -> T { math.min(math.max(x, lo), hi) }\nfn mean<T: Num>(a: array<T>) -> T? { a.avg() }\nstruct Pair<A, B> { first: A, second: B }"
    ],
    "id": "array.avg"
   },
@@ -7234,9 +6430,6 @@
    "mql5": [
     "ArrayBsearch"
    ],
-   "examples": [
-    "let levels = [1.0, 2.0, 3.0]\nlet i = array.binary_search(levels, 2.0)"
-   ],
    "id": "array.binary_search"
   },
   {
@@ -7255,9 +6448,6 @@
    ],
    "mql5": [
     "ArrayFree"
-   ],
-   "examples": [
-    "array.clear(close)"
    ],
    "id": "array.clear"
   },
@@ -7281,9 +6471,6 @@
    "mql5": [
     "ArrayCopy"
    ],
-   "examples": [
-    "let concat_value = array.concat(close, open)"
-   ],
    "id": "array.concat"
   },
   {
@@ -7302,9 +6489,6 @@
    ],
    "mql5": [
     "(loop)"
-   ],
-   "examples": [
-    "let days = [1, 2, 3, 4, 5]\nlet weekday = array.contains(days, time.day_of_week(time))"
    ],
    "id": "array.contains"
   },
@@ -7325,9 +6509,6 @@
    "mql5": [
     "ArrayCopy"
    ],
-   "examples": [
-    "let copy_value = array.copy(close)"
-   ],
    "id": "array.copy"
   },
   {
@@ -7346,9 +6527,6 @@
    ],
    "mql5": [
     "ArrayFill"
-   ],
-   "examples": [
-    "let a = array.new<float>(10, 0.0)\narray.fill(a, 1.0)"
    ],
    "id": "array.fill"
   },
@@ -7394,9 +6572,6 @@
    "mql5": [
     "a[0]"
    ],
-   "examples": [
-    "let first_value = array.first(close)"
-   ],
    "id": "array.first"
   },
   {
@@ -7420,7 +6595,7 @@
     "(array initializer {a, b})"
    ],
    "examples": [
-    "let from_value = array.from()"
+    "let closes = array.from(4100.0, 4102.5, 4098.0)      // unitless float in this example\nlet mid    = closes.median()                          // 4100.0\nlet p90    = closes.percentile(90)                    // 4101.5 (linear interpolation)"
    ],
    "id": "array.from"
   },
@@ -7440,9 +6615,6 @@
    ],
    "mql5": [
     "a[i]"
-   ],
-   "examples": [
-    "let get_value = array.get(close, 14)"
    ],
    "id": "array.get"
   },
@@ -7482,9 +6654,6 @@
    "mql5": [
     "ArrayBsearch (sorted)"
    ],
-   "examples": [
-    "let names = [\"fast\", \"slow\"]\nlet i = array.index_of(names, \"slow\")"
-   ],
    "id": "array.index_of"
   },
   {
@@ -7507,9 +6676,6 @@
    "mql5": [
     "ArrayInsert"
    ],
-   "examples": [
-    "var highs = array.new<float>(0)\narray.insert(highs, 0, high)"
-   ],
    "id": "array.insert"
   },
   {
@@ -7528,9 +6694,6 @@
    ],
    "mql5": [
     "(ArraySize == 0)"
-   ],
-   "examples": [
-    "let is_empty_value = array.is_empty(close)"
    ],
    "id": "array.is_empty"
   },
@@ -7554,9 +6717,6 @@
    "mql5": [
     "a[ArraySize(a) - 1]"
    ],
-   "examples": [
-    "let last_value = array.last(close)"
-   ],
    "id": "array.last"
   },
   {
@@ -7569,9 +6729,6 @@
    "summary": "In a sorted array, the index of the first element not less than v.",
    "signatures": [
     "fn array.lower_bound(a: array<T>, v: T) -> int where T: Ord"
-   ],
-   "examples": [
-    "let levels = [1.0, 2.0, 3.0]\nlet i = array.lower_bound(levels, 2.5)"
    ],
    "id": "array.lower_bound"
   },
@@ -7621,7 +6778,7 @@
     "ArrayMaximum"
    ],
    "examples": [
-    "let max_value = array.max(close)"
+    "let newD = time.change(D1, \"America/New_York\")\nvar dayHigh = high\ndayHigh = newD ? high : math.max(dayHigh, high)"
    ],
    "id": "array.max"
   },
@@ -7671,7 +6828,7 @@
     "ArrayMinimum"
    ],
    "examples": [
-    "let min_value = array.min(close)"
+    "let h = history(close, max = 500)\nlet n = int(ta.atr(14) / (0.5 * dist.points(1)))     // e.g. a dynamic index\nlet past = h[math.min(n, 500)]"
    ],
    "id": "array.min"
   },
@@ -7696,7 +6853,7 @@
     "ArrayResize + ArrayInitialize"
    ],
    "examples": [
-    "let new_value = array.new()"
+    "let risk_cash = account.equity * 1%                  // money\nlet r = position.pnl / risk_cash                     // float (R ratio)\nlabel.new(text = \"PnL {position.pnl}\")               // \"1,234.50 USD\""
    ],
    "id": "array.new"
   },
@@ -7745,9 +6902,6 @@
    "mql5": [
     "(ArrayResize to shrink)"
    ],
-   "examples": [
-    "let pop_value = array.pop(close)"
-   ],
    "id": "array.pop"
   },
   {
@@ -7769,9 +6923,6 @@
    ],
    "mql5": [
     "ArrayResize + assignment"
-   ],
-   "examples": [
-    "var closes = array.new<float>(0)\narray.push(closes, close)"
    ],
    "id": "array.push"
   },
@@ -7814,9 +6965,6 @@
    "mql5": [
     "ArrayRemove"
    ],
-   "examples": [
-    "let remove_value = array.remove(close, 14)"
-   ],
    "id": "array.remove"
   },
   {
@@ -7835,9 +6983,6 @@
    ],
    "mql5": [
     "ArrayReverse"
-   ],
-   "examples": [
-    "array.reverse(close)"
    ],
    "id": "array.reverse"
   },
@@ -7877,9 +7022,6 @@
    "mql5": [
     "ArraySize"
    ],
-   "examples": [
-    "let size_value = array.size(close)"
-   ],
    "id": "array.size"
   },
   {
@@ -7902,9 +7044,6 @@
    "mql5": [
     "ArrayCopy"
    ],
-   "examples": [
-    "let slice_value = array.slice(close, 14, 14)"
-   ],
    "id": "array.slice"
   },
   {
@@ -7926,9 +7065,6 @@
    ],
    "mql5": [
     "ArraySort"
-   ],
-   "examples": [
-    "array.sort(close)"
    ],
    "id": "array.sort"
   },
@@ -7971,9 +7107,6 @@
    "mql5": [
     "MathStandardDeviation"
    ],
-   "examples": [
-    "let stdev_value = array.stdev(close)"
-   ],
    "id": "array.stdev"
   },
   {
@@ -7996,9 +7129,6 @@
    "mql5": [
     "(loop)"
    ],
-   "examples": [
-    "let sum_value = array.sum(close)"
-   ],
    "id": "array.sum"
   },
   {
@@ -8017,9 +7147,6 @@
    ],
    "mql5": [
     "ArrayBsearch"
-   ],
-   "examples": [
-    "let levels = [1.0, 2.0, 3.0]\nlet i = array.upper_bound(levels, 2.0)"
    ],
    "id": "array.upper_bound"
   },
@@ -8043,9 +7170,6 @@
    "mql5": [
     "MathVariance"
    ],
-   "examples": [
-    "let variance_value = array.variance(close)"
-   ],
    "id": "array.variance"
   },
   {
@@ -8064,9 +7188,6 @@
    ],
    "mql5": [
     "CHashMap::Clear"
-   ],
-   "examples": [
-    "var counts = map.new<string, int>()\nmap.clear(counts)"
    ],
    "id": "map.clear"
   },
@@ -8087,9 +7208,6 @@
    "mql5": [
     "CHashMap::ContainsKey"
    ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet seen = map.contains(counts, \"EURUSD\")"
-   ],
    "id": "map.contains"
   },
   {
@@ -8105,9 +7223,6 @@
    ],
    "pine": [
     "map.copy"
-   ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet snapshot = map.copy(counts)"
    ],
    "id": "map.copy"
   },
@@ -8130,9 +7245,6 @@
    ],
    "mql5": [
     "CHashMap::TryGetValue"
-   ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet n = map.get(counts, \"EURUSD\") ?? 0"
    ],
    "id": "map.get"
   },
@@ -8174,9 +7286,6 @@
    ],
    "mql5": [
     "CHashMap::CopyTo"
-   ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet names = map.keys(counts)"
    ],
    "id": "map.keys"
   },
@@ -8221,9 +7330,6 @@
    ],
    "mql5": [
     "CHashMap::Remove"
-   ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet old = map.remove(counts, \"EURUSD\")"
    ],
    "id": "map.remove"
   },
@@ -8284,9 +7390,6 @@
    "mql5": [
     "CHashMap::Count"
    ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet n = map.size(counts)"
-   ],
    "id": "map.size"
   },
   {
@@ -8305,9 +7408,6 @@
    ],
    "mql5": [
     "CHashMap::CopyTo"
-   ],
-   "examples": [
-    "var counts = map.new<string, int>()\nlet totals = map.values(counts)"
    ],
    "id": "map.values"
   },
@@ -8330,9 +7430,6 @@
    ],
    "mql5": [
     "operator +"
-   ],
-   "examples": [
-    "let add_value = matrix.add(close, open)"
    ],
    "id": "matrix.add"
   },
@@ -8408,9 +7505,6 @@
    "mql5": [
     "matrix::Col"
    ],
-   "examples": [
-    "let m = matrix.new(3, 3, 1.0)\nlet first = matrix.col(m, 0)"
-   ],
    "id": "matrix.col"
   },
   {
@@ -8430,9 +7524,6 @@
    "mql5": [
     "matrix::Cols"
    ],
-   "examples": [
-    "let m = matrix.new(3, 4)\nlet n = matrix.cols(m)"
-   ],
    "id": "matrix.cols"
   },
   {
@@ -8450,9 +7541,6 @@
    },
    "pine": [
     "matrix.concat"
-   ],
-   "examples": [
-    "matrix.concat(close, open)"
    ],
    "id": "matrix.concat"
   },
@@ -8493,9 +7581,6 @@
    ],
    "mql5": [
     "matrix::Det"
-   ],
-   "examples": [
-    "let m = matrix.identity(3)\nlet d = matrix.det(m)"
    ],
    "id": "matrix.det"
   },
@@ -8586,9 +7671,6 @@
    "mql5": [
     "m[r][c]"
    ],
-   "examples": [
-    "let m = matrix.identity(3)\nlet x = matrix.get(m, 0, 0)"
-   ],
    "id": "matrix.get"
   },
   {
@@ -8604,9 +7686,6 @@
    ],
    "mql5": [
     "matrix::Identity"
-   ],
-   "examples": [
-    "let identity_value = matrix.identity(14)"
    ],
    "id": "matrix.identity"
   },
@@ -8629,9 +7708,6 @@
    ],
    "mql5": [
     "matrix::Inv"
-   ],
-   "examples": [
-    "let m = matrix.identity(3)\nlet inv = matrix.inverse(m)"
    ],
    "id": "matrix.inverse"
   },
@@ -8777,9 +7853,6 @@
    "mql5": [
     "matrix::Kron"
    ],
-   "examples": [
-    "let kron_value = matrix.kron(close, open)"
-   ],
    "id": "matrix.kron"
   },
   {
@@ -8866,7 +7939,7 @@
     "MatMul / operator *"
    ],
    "examples": [
-    "let mul_value = matrix.mul(close, open)"
+    "// Degree-1 linear regression via the normal equations: beta = (XᵀX)⁻¹ Xᵀy\nlet X = matrix.from_rows(rows_x)               // n × 2\nlet beta = X.transpose().mul(X).solve(xt_y)    // 2 elements"
    ],
    "id": "matrix.mul"
   },
@@ -8891,7 +7964,7 @@
     "matrix m(rows, cols)"
    ],
    "examples": [
-    "let new_value = matrix.new(14, 14)"
+    "let risk_cash = account.equity * 1%                  // money\nlet r = position.pnl / risk_cash                     // float (R ratio)\nlabel.new(text = \"PnL {position.pnl}\")               // \"1,234.50 USD\""
    ],
    "id": "matrix.new"
   },
@@ -9041,9 +8114,6 @@
    "mql5": [
     "matrix::Row"
    ],
-   "examples": [
-    "let m = matrix.new(3, 3, 1.0)\nlet top = matrix.row(m, 0)"
-   ],
    "id": "matrix.row"
   },
   {
@@ -9062,9 +8132,6 @@
    ],
    "mql5": [
     "matrix::Rows"
-   ],
-   "examples": [
-    "let m = matrix.new(3, 4)\nlet n = matrix.rows(m)"
    ],
    "id": "matrix.rows"
   },
@@ -9108,7 +8175,7 @@
     "matrix::Solve"
    ],
    "examples": [
-    "let solve_value = matrix.solve(close, open)"
+    "// Degree-1 linear regression via the normal equations: beta = (XᵀX)⁻¹ Xᵀy\nlet X = matrix.from_rows(rows_x)               // n × 2\nlet beta = X.transpose().mul(X).solve(xt_y)    // 2 elements"
    ],
    "id": "matrix.solve"
   },
@@ -9147,9 +8214,6 @@
    "mql5": [
     "operator -"
    ],
-   "examples": [
-    "let sub_value = matrix.sub(close, open)"
-   ],
    "id": "matrix.sub"
   },
   {
@@ -9186,9 +8250,6 @@
    ],
    "mql5": [
     "matrix::Sum"
-   ],
-   "examples": [
-    "let m = matrix.new(3, 3, 1.0)\nlet total = matrix.sum(m)"
    ],
    "id": "matrix.sum"
   },
@@ -9279,9 +8340,6 @@
    "attributes": {
     "na": "singular → na; not square → GLT-E0216"
    },
-   "examples": [
-    "let m = matrix.new(2, 2, 1.0)\nlet inv = matrix.try_inverse(m)"
-   ],
    "id": "matrix.try_inverse"
   },
   {
@@ -9298,9 +8356,6 @@
    "attributes": {
     "na": "singular → na"
    },
-   "examples": [
-    "let try_solve_value = matrix.try_solve(close, open)"
-   ],
    "id": "matrix.try_solve"
   },
   {
@@ -9313,9 +8368,6 @@
    "summary": "Number of values of an enum (shown for the example enum Trend).",
    "signatures": [
     "fn Trend.count() -> int"
-   ],
-   "examples": [
-    "enum Trend { up, down, flat }\nlet n = Trend.count()"
    ],
    "id": "Trend.count"
   },
@@ -9336,9 +8388,6 @@
    "mql5": [
     "(EnumToString loop)"
    ],
-   "examples": [
-    "enum Trend { up, down, flat }\nlet t = Trend.from_string(\"up\")"
-   ],
    "id": "Trend.from_string"
   },
   {
@@ -9351,9 +8400,6 @@
    "summary": "x.ordinal(), from 0",
    "signatures": [
     "fn Trend.ordinal(x: Trend) -> int"
-   ],
-   "examples": [
-    "enum Trend { up, down, flat }\nlet i = Trend.ordinal(Trend.down)"
    ],
    "id": "Trend.ordinal"
   },
@@ -9374,9 +8420,6 @@
    "mql5": [
     "EnumToString"
    ],
-   "examples": [
-    "enum Trend { up, down, flat }\nlet name = Trend.to_string(Trend.up)"
-   ],
    "id": "Trend.to_string"
   },
   {
@@ -9389,9 +8432,6 @@
    "summary": "in declaration order",
    "signatures": [
     "fn Trend.values() -> array<Trend>"
-   ],
-   "examples": [
-    "enum Trend { up, down, flat }\nlet all = Trend.values()"
    ],
    "id": "Trend.values"
   },
@@ -9571,9 +8611,6 @@
    "signatures": [
     "fn data.available(symbol: symbol) -> bool"
    ],
-   "examples": [
-    "let has_dxy = data.available(\"TG:IX:DXY\")"
-   ],
    "id": "data.available"
   },
   {
@@ -9586,9 +8623,6 @@
    "summary": "True when tick data is available for the symbol.",
    "signatures": [
     "fn data.has_ticks(symbol: symbol = symbol) -> bool"
-   ],
-   "examples": [
-    "let has_ticks_value = data.has_ticks()"
    ],
    "id": "data.has_ticks"
   },
@@ -9655,9 +8689,6 @@
    "mql5": [
     "SymbolInfoInteger(SYMBOL_SPREAD) × _Point, or ask - bid"
    ],
-   "examples": [
-    "let spread_value = data.spread()"
-   ],
    "id": "data.spread"
   },
   {
@@ -9674,9 +8705,6 @@
    "attributes": {
     "stateful": true
    },
-   "examples": [
-    "let spread_hist_value = data.spread_hist()"
-   ],
    "id": "data.spread_hist"
   },
   {
@@ -9692,9 +8720,6 @@
    ],
    "mql5": [
     "SymbolInfoTick(symbol, tick)"
-   ],
-   "examples": [
-    "let tick_value = data.tick()"
    ],
    "id": "data.tick"
   },
@@ -10257,9 +9282,6 @@
    "signatures": [
     "fn is_market_open(symbol: symbol = symbol, t: time = timenow) -> bool"
    ],
-   "examples": [
-    "let is_market_open_value = is_market_open()"
-   ],
    "id": "is_market_open"
   },
   {
@@ -10279,7 +9301,7 @@
     "SymbolInfoSessionTrade, TimeToStruct"
    ],
    "examples": [
-    "let session_value = session(\"text\")"
+    "let london_ny = session.overlap(session.europe, session.us)\nif in_session(london_ny) { ... }"
    ],
    "id": "session"
   },
@@ -10317,9 +9339,6 @@
    "attributes": {
     "stateful": true
    },
-   "examples": [
-    "let ny = session(\"0930-1600\", tz = \"America/New_York\")\nlet n = session.bars_since_open(ny)"
-   ],
    "id": "session.bars_since_open"
   },
   {
@@ -10346,9 +9365,6 @@
    "signatures": [
     "fn session.holiday_name(symbol: symbol = symbol, t: time = timenow) -> string?"
    ],
-   "examples": [
-    "let holiday_name_value = session.holiday_name()"
-   ],
    "id": "session.holiday_name"
   },
   {
@@ -10365,9 +9381,6 @@
    "attributes": {
     "stateful": true
    },
-   "examples": [
-    "let ny = session(\"0930-1600\", tz = \"America/New_York\")\nlet opening = session.is_first_bar(ny)"
-   ],
    "id": "session.is_first_bar"
   },
   {
@@ -10380,9 +9393,6 @@
    "summary": "True when the market is closed for a holiday.",
    "signatures": [
     "fn session.is_holiday(symbol: symbol = symbol, t: time = timenow) -> bool"
-   ],
-   "examples": [
-    "let is_holiday_value = session.is_holiday()"
    ],
    "id": "session.is_holiday"
   },
@@ -10414,9 +9424,6 @@
    "pine": [
     "session.ispremarket, session.ispostmarket"
    ],
-   "examples": [
-    "let is_postmarket_value = session.is_postmarket()"
-   ],
    "id": "session.is_postmarket"
   },
   {
@@ -10428,9 +9435,6 @@
    "source": "spec/stdlib/data-and-trading/03-session-trading-sessions-and-market.md#32-check-functions",
    "signatures": [
     "fn session.is_premarket(s: Session = symbol_info().session) -> bool"
-   ],
-   "examples": [
-    "let is_premarket_value = session.is_premarket()"
    ],
    "id": "session.is_premarket"
   },
@@ -10445,9 +9449,6 @@
    "signatures": [
     "fn session.next_close(symbol: symbol = symbol, t: time = timenow) -> time"
    ],
-   "examples": [
-    "let next_close_value = session.next_close()"
-   ],
    "id": "session.next_close"
   },
   {
@@ -10460,9 +9461,6 @@
    "summary": "Time of the next market open.",
    "signatures": [
     "fn session.next_open(symbol: symbol = symbol, t: time = timenow) -> time"
-   ],
-   "examples": [
-    "let next_open_value = session.next_open()"
    ],
    "id": "session.next_open"
   },
@@ -10491,7 +9489,7 @@
     "fn session.overlap(a: Session, b: Session) -> Session"
    ],
    "examples": [
-    "let overlap_value = session.overlap(close, open)"
+    "let london_ny = session.overlap(session.europe, session.us)\nif in_session(london_ny) { ... }"
    ],
    "id": "session.overlap"
   },
@@ -10515,9 +9513,6 @@
    "summary": "The hours covered by either session.",
    "signatures": [
     "fn session.union(a: Session, b: Session) -> Session"
-   ],
-   "examples": [
-    "let union_value = session.union(close, open)"
    ],
    "id": "session.union"
   },
@@ -10569,9 +9564,6 @@
    "signatures": [
     "fn equity_pct(x: float<pct>) -> Size"
    ],
-   "examples": [
-    "let equity_pct_value = equity_pct(close)"
-   ],
    "id": "equity_pct"
   },
   {
@@ -10584,9 +9576,6 @@
    "signatures": [
     "fn lots(x: float) -> Size"
    ],
-   "examples": [
-    "let lots_value = lots(close)"
-   ],
    "id": "lots"
   },
   {
@@ -10598,9 +9587,6 @@
    "summary": "fixed notional value, in account currency",
    "signatures": [
     "fn notional(m: money) -> Size"
-   ],
-   "examples": [
-    "trade.buy(size = notional(money(1_000, \"USD\")), sl = dist.atr(14, 2.0), reason = \"fixed_notional\")"
    ],
    "id": "notional"
   },
@@ -10722,7 +9708,7 @@
     "fn tp_hit(n: int) -> TpHit"
    ],
    "examples": [
-    "let tp_hit_value = tp_hit(14)"
+    "trade.buy(\n    size = risk_pct(1%), sl = dist.atr(14, 1.5),\n    tp = [ r(1) @ 50%, r(2) @ 50% ],\n    break_even = be(at = tp_hit(1)),\n    reason = \"breakout_long\"\n)"
    ],
    "id": "tp_hit"
   },
@@ -10770,9 +9756,6 @@
    "mql5": [
     "CTrade::OrderDelete"
    ],
-   "examples": [
-    "let cancel_value = trade.cancel(\"text\", \"text\")"
-   ],
    "id": "trade.cancel"
   },
   {
@@ -10795,9 +9778,6 @@
    ],
    "mql5": [
     "loop over OrdersTotal + OrderDelete"
-   ],
-   "examples": [
-    "let cancel_all_value = trade.cancel_all(\"text\")"
    ],
    "id": "trade.cancel_all"
   },
@@ -10824,7 +9804,7 @@
     "CTrade::PositionClose, PositionClosePartial"
    ],
    "examples": [
-    "let close_value = trade.close(\"text\")"
+    "if position.size == 0 and long_signal {\n    trade.buy(size = risk_pct(1%), sl = dist.atr(14, 1.5), id = \"pb\", reason = \"pullback_long\")\n}\nif position.size > 0 and position.bars_since_entry >= 20 {\n    trade.close(\"pb\", reason = \"time_exit\")\n}"
    ],
    "id": "trade.close"
   },
@@ -10849,9 +9829,6 @@
    ],
    "mql5": [
     "loop over PositionsTotal + CTrade::PositionClose"
-   ],
-   "examples": [
-    "let close_all_value = trade.close_all(\"text\")"
    ],
    "id": "trade.close_all"
   },
@@ -10904,9 +9881,6 @@
    "mql5": [
     "CTrade::Buy/Sell/BuyLimit/SellLimit/BuyStop/SellStop/OrderOpen, MqlTradeRequest, OrderSend"
    ],
-   "examples": [
-    "trade.order(side = buy, size = risk_pct(1%), type = limit, price = price(close - ta.atr(14)), sl = dist.atr(14, 2.0), reason = \"dip_buy\")"
-   ],
    "id": "trade.order"
   },
   {
@@ -10923,9 +9897,6 @@
    "mql5": [
     "trade.Sell"
    ],
-   "examples": [
-    "trade.sell()"
-   ],
    "id": "trade.sell"
   },
   {
@@ -10937,9 +9908,6 @@
    "summary": "Trailing stop rule: follows price by a distance or a series, from a start level, in steps.",
    "signatures": [
     "fn trail(dist: float<dist>? = na, follow: series<float<px>>? = na, start: StopSpec = dist.price(0), step: float<dist>? = na) -> Trail"
-   ],
-   "examples": [
-    "let trail_value = trail()"
    ],
    "id": "trail"
   },
@@ -11162,9 +10130,6 @@
    "signatures": [
     "fn orders.by_symbol(symbol: symbol) -> array<Order>"
    ],
-   "examples": [
-    "let pending = orders.by_symbol(symbol)"
-   ],
    "id": "orders.by_symbol"
   },
   {
@@ -11181,9 +10146,6 @@
    "mql5": [
     "OrdersTotal"
    ],
-   "examples": [
-    "let count_value = orders.count()"
-   ],
    "id": "orders.count"
   },
   {
@@ -11196,9 +10158,6 @@
    "summary": "Pending order with the given id, or na.",
    "signatures": [
     "fn orders.get(id: string) -> Order?"
-   ],
-   "examples": [
-    "let get_value = orders.get(\"text\")"
    ],
    "id": "orders.get"
   },
@@ -11571,9 +10530,6 @@
    "signatures": [
     "fn positions.by_symbol(symbol: symbol) -> array<Position>"
    ],
-   "examples": [
-    "let open_here = positions.by_symbol(symbol)"
-   ],
    "id": "positions.by_symbol"
   },
   {
@@ -11589,9 +10545,6 @@
    ],
    "mql5": [
     "PositionSelectByTicket"
-   ],
-   "examples": [
-    "let get_value = positions.get(\"text\")"
    ],
    "id": "positions.get"
   },
@@ -12234,9 +11187,6 @@
     "HistorySelect",
     "HistorySelectByPosition"
    ],
-   "examples": [
-    "let closed_since_value = trades.closed_since(time)"
-   ],
    "id": "trades.closed_since"
   },
   {
@@ -12249,9 +11199,6 @@
    "summary": "na if none yet",
    "signatures": [
     "fn trades.last_closed() -> ClosedTrade?"
-   ],
-   "examples": [
-    "let last_closed_value = trades.last_closed()"
    ],
    "id": "trades.last_closed"
   },
@@ -12283,9 +11230,6 @@
    "attributes": {
     "stateful": "cumulative update, constant complexity per closed trade"
    },
-   "examples": [
-    "let stats_by_value = trades.stats_by(\"text\")"
-   ],
    "id": "trades.stats_by"
   },
   {
@@ -12299,9 +11243,6 @@
    "signatures": [
     "fn trades.stats_since(t: time) -> Stats"
    ],
-   "examples": [
-    "let stats_since_value = trades.stats_since(time)"
-   ],
    "id": "trades.stats_since"
   },
   {
@@ -12314,9 +11255,6 @@
    "summary": "sliding window: 30d, 7d, ...",
    "signatures": [
     "fn trades.stats_window(window: duration) -> Stats"
-   ],
-   "examples": [
-    "let stats_window_value = trades.stats_window(5m)"
    ],
    "id": "trades.stats_window"
   },
@@ -12542,7 +11480,7 @@
     "stateful": true
    },
    "examples": [
-    "let atr_value = dist.atr()"
+    "let sl_d = dist.atr(14, 1.5)\nlet lot  = account.equity * 1% / (sl_d.value * symbol_info().contract_size)   // manual calculation example\ntrade.buy(size = risk_pct(1%), sl = sl_d, tp = r(2), reason = \"demo\")"
    ],
    "id": "dist.atr"
   },
@@ -12556,9 +11494,6 @@
    "summary": "A distance as a percentage of the current price.",
    "signatures": [
     "fn dist.pct_of_price(p: float<pct>) -> DistSpec"
-   ],
-   "examples": [
-    "let pct_of_price_value = dist.pct_of_price(close)"
    ],
    "id": "dist.pct_of_price"
   },
@@ -12574,7 +11509,7 @@
     "fn dist.pips(n: float) -> DistSpec"
    ],
    "examples": [
-    "let pips_value = dist.pips(close)"
+    "trade.buy(size = risk_pct(1%), sl = dist.atr(14, 1.5), tp = r(3),\n          break_even = be(at = r(1), offset = dist.pips(2)), reason = \"trend_long\")"
    ],
    "id": "dist.pips"
   },
@@ -12594,7 +11529,7 @@
     "Point"
    ],
    "examples": [
-    "let points_value = dist.points(close)"
+    "let h = history(close, max = 500)\nlet n = int(ta.atr(14) / (0.5 * dist.points(1)))     // e.g. a dynamic index\nlet past = h[math.min(n, 500)]"
    ],
    "id": "dist.points"
   },
@@ -12610,7 +11545,7 @@
     "fn dist.price(x: float<px-diff> | float) -> DistSpec"
    ],
    "examples": [
-    "let price_value = dist.price(close)"
+    "let lot = math.round_to_step(raw_lot, 0.01)            // float -> multiple of 0.01\nlet lvl = math.round_to_step(close, dist.price(0.5))   // 0.5 grid"
    ],
    "id": "dist.price"
   },
@@ -12631,9 +11566,6 @@
    "mql5": [
     "_Point, SYMBOL_POINT, iATR"
    ],
-   "examples": [
-    "let r_value = dist.r(close)"
-   ],
    "id": "dist.r"
   },
   {
@@ -12646,9 +11578,6 @@
    "summary": "The distance expressed in pips.",
    "signatures": [
     "fn DistSpec.in_pips() -> float"
-   ],
-   "examples": [
-    "let stop = dist.atr(14, 1.5)\nlet pips = stop.in_pips()"
    ],
    "id": "DistSpec.in_pips"
   },
@@ -12663,9 +11592,6 @@
    "signatures": [
     "fn DistSpec.in_points() -> float"
    ],
-   "examples": [
-    "let stop = dist.pips(20)\nlet points = stop.in_points()"
-   ],
    "id": "DistSpec.in_points"
   },
   {
@@ -12678,9 +11604,6 @@
    "summary": "convert to price at the time of evaluation",
    "signatures": [
     "fn DistSpec.value(ctx: price = close) -> float<dist>"
-   ],
-   "examples": [
-    "let stop = dist.atr(14, 1.5)\nlet d = stop.value()"
    ],
    "id": "DistSpec.value"
   },
@@ -12695,7 +11618,7 @@
     "fn level(x: float<px>) -> StopSpec"
    ],
    "examples": [
-    "let level_value = level(close)"
+    "if position.size > 0 and position.pnl_r >= 1 {\n    trade.modify(\"pb\", sl = level(position.avg_price), reason = \"move_to_be\")\n}"
    ],
    "id": "level"
   },
@@ -12710,7 +11633,7 @@
     "fn r(n: float) -> DistSpec"
    ],
    "examples": [
-    "let r_value = r(close)"
+    "let sl_d = dist.atr(14, 1.5)\nlet lot  = account.equity * 1% / (sl_d.value * symbol_info().contract_size)   // manual calculation example\ntrade.buy(size = risk_pct(1%), sl = sl_d, tp = r(2), reason = \"demo\")"
    ],
    "id": "r"
   },
@@ -12723,9 +11646,6 @@
    "summary": "Risk rule that blocks new orders around economic news of a given impact.",
    "signatures": [
     "fn news(impact: NewsImpact = high, before: duration = 15m, after: duration = 15m, currencies: array<string> | auto = auto) -> NewsRule"
-   ],
-   "examples": [
-    "let news_value = news()"
    ],
    "id": "news"
   },
@@ -12746,9 +11666,6 @@
    "mql5": [
     "ExpertRemove"
    ],
-   "examples": [
-    "let halt_value = risk.halt(\"text\")"
-   ],
    "id": "risk.halt"
   },
   {
@@ -12761,9 +11678,6 @@
    "summary": "read-only",
    "signatures": [
     "fn risk.status() -> RiskStatus"
-   ],
-   "examples": [
-    "let status_value = risk.status()"
    ],
    "id": "risk.status"
   },
@@ -13075,9 +11989,6 @@
    "pine": [
     "alertcondition(condition, title, message)"
    ],
-   "examples": [
-    "alertcondition(close > open, \"My value\")"
-   ],
    "id": "alertcondition"
   },
   {
@@ -13092,9 +12003,6 @@
    ],
    "pine": [
     "bgcolor, barcolor"
-   ],
-   "examples": [
-    "barcolor(close > open ? color.up : color.down)"
    ],
    "id": "barcolor"
   },
@@ -13125,9 +12033,6 @@
    "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
    "signatures": [
     "fn box.all() -> array<Box>"
-   ],
-   "examples": [
-    "let all_value = box.all()"
    ],
    "id": "box.all"
   },
@@ -13166,9 +12071,6 @@
    "pine": [
     "chart.point."
    ],
-   "examples": [
-    "let point_value = draw.point(close, open)"
-   ],
    "id": "draw.point"
   },
   {
@@ -13206,9 +12108,6 @@
    "mql5": [
     "ObjectCreate"
    ],
-   "examples": [
-    "let hline_value = hline(close)"
-   ],
    "id": "hline"
   },
   {
@@ -13226,9 +12125,6 @@
     "line.all",
     "box.all"
    ],
-   "examples": [
-    "let all_value = label.all()"
-   ],
    "id": "label.all"
   },
   {
@@ -13242,9 +12138,6 @@
    "signatures": [
     "fn label.delete(l: Label) -> void"
    ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlabel.delete(l)"
-   ],
    "id": "label.delete"
   },
   {
@@ -13257,9 +12150,6 @@
    "summary": "Horizontal position of a label.",
    "signatures": [
     "fn label.get_x(l: Label) -> int | time"
-   ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlet x = label.get_x(l)"
    ],
    "id": "label.get_x"
   },
@@ -13276,9 +12166,6 @@
    ],
    "pine": [
     "label.new/set_*/delete/get_*"
-   ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlet y = label.get_y(l)"
    ],
    "id": "label.get_y"
   },
@@ -13299,7 +12186,7 @@
     "label.delete"
    ],
    "examples": [
-    "let new_value = label.new(close, open)"
+    "let risk_cash = account.equity * 1%                  // money\nlet r = position.pnl / risk_cash                     // float (R ratio)\nlabel.new(text = \"PnL {position.pnl}\")               // \"1,234.50 USD\""
    ],
    "id": "label.new"
   },
@@ -13314,9 +12201,6 @@
    "signatures": [
     "fn label.set_color(l: Label, color: color) -> void"
    ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlabel.set_color(l, color.up)"
-   ],
    "id": "label.set_color"
   },
   {
@@ -13329,9 +12213,6 @@
    "summary": "Changes a label's shape.",
    "signatures": [
     "fn label.set_style(l: Label, style: LabelStyle) -> void"
-   ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlabel.set_style(l, label_up)"
    ],
    "id": "label.set_style"
   },
@@ -13346,9 +12227,6 @@
    "signatures": [
     "fn label.set_text(l: Label, text: string) -> void"
    ],
-   "examples": [
-    "let l = label.new(bar_index, high)\nlabel.set_text(l, \"High {high:.2f}\")"
-   ],
    "id": "label.set_text"
   },
   {
@@ -13361,9 +12239,6 @@
    "summary": "Changes a label's text color.",
    "signatures": [
     "fn label.set_textcolor(l: Label, color: color) -> void"
-   ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlabel.set_textcolor(l, color.neutral)"
    ],
    "id": "label.set_textcolor"
   },
@@ -13378,9 +12253,6 @@
    "signatures": [
     "fn label.set_tooltip(l: Label, tip: string) -> void"
    ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlabel.set_tooltip(l, \"Session high\")"
-   ],
    "id": "label.set_tooltip"
   },
   {
@@ -13394,9 +12266,6 @@
    "signatures": [
     "fn label.set_xy(l: Label, x: int | time, y: float<px>) -> void"
    ],
-   "examples": [
-    "let l = label.new(bar_index, high, \"H\")\nlabel.set_xy(l, bar_index, low)"
-   ],
    "id": "label.set_xy"
   },
   {
@@ -13408,9 +12277,6 @@
    "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
    "signatures": [
     "fn line.all() -> array<Line>"
-   ],
-   "examples": [
-    "let all_value = line.all()"
    ],
    "id": "line.all"
   },
@@ -13444,9 +12310,6 @@
    "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
    "signatures": [
     "fn linefill.all() -> array<LineFill>"
-   ],
-   "examples": [
-    "let all_value = linefill.all()"
    ],
    "id": "linefill.all"
   },
@@ -13538,7 +12401,7 @@
     "SetIndexBuffer + PLOT_DRAW_TYPE, #property indicator_*"
    ],
    "examples": [
-    "let plot_value = plot(close)"
+    "let p1 = plot(ema20, \"EMA 20\", color = color.accent)\nlet p2 = plot(ema50, \"EMA 50\", color = color.neutral)\nfill(p1, p2, color = ema20 > ema50 ? #3D8BFF30 : #FF8A3D30)"
    ],
    "id": "plot"
   },
@@ -13555,9 +12418,6 @@
    "pine": [
     "plotbar(open, high, low, close, title, color)"
    ],
-   "examples": [
-    "plotbar(open, high, low, close)"
-   ],
    "id": "plotbar"
   },
   {
@@ -13572,9 +12432,6 @@
    ],
    "pine": [
     "plotcandle(open, high, low, close, title, color, wickcolor, bordercolor)"
-   ],
-   "examples": [
-    "plotcandle(open, high, low, close)"
    ],
    "id": "plotcandle"
   },
@@ -13591,9 +12448,6 @@
    "pine": [
     "plotchar(series, title, char, location, color, offset, text, textcolor, size)"
    ],
-   "examples": [
-    "plotchar(close > open)"
-   ],
    "id": "plotchar"
   },
   {
@@ -13609,9 +12463,6 @@
    "pine": [
     "plotshape(series, title, style, location, color, offset, text, textcolor, size, display)"
    ],
-   "examples": [
-    "plotshape(close > open)"
-   ],
    "id": "plotshape"
   },
   {
@@ -13623,9 +12474,6 @@
    "source": "spec/stdlib/data-and-trading/11-draw-drawing-on-the-chart.md#117-label-line-box-polyline-table",
    "signatures": [
     "fn polyline.all() -> array<Polyline>"
-   ],
-   "examples": [
-    "let all_value = polyline.all()"
    ],
    "id": "polyline.all"
   },
@@ -13642,9 +12490,6 @@
    ],
    "pine": [
     "line.new, box.new, polyline.new, chart.point (Glot: draw.point)"
-   ],
-   "examples": [
-    "let p = polyline.new([])\npolyline.delete(p)"
    ],
    "id": "polyline.delete"
   },
@@ -13680,9 +12525,6 @@
    "pine": [
     "label.all, line.all, box.all, polyline.all, linefill.all, table.all"
    ],
-   "examples": [
-    "let all_value = table.all()"
-   ],
    "id": "table.all"
   },
   {
@@ -13696,9 +12538,6 @@
    "signatures": [
     "fn table.cell(t: Table, column: int, row: int, text: string = \"\", width: float = 0, height: float = 0, text_color: color = color.neutral, text_halign: HAlign = center, text_size: ShapeSize = normal, bgcolor: color = na, tooltip: string = \"\") -> void"
    ],
-   "examples": [
-    "table.cell(time, 14, 14)"
-   ],
    "id": "table.cell"
   },
   {
@@ -13711,9 +12550,6 @@
    "summary": "Clears a range of cells.",
    "signatures": [
     "fn table.clear(t: Table, c1: int = 0, r1: int = 0, c2: int = -1, r2: int = -1) -> void"
-   ],
-   "examples": [
-    "table.clear(time)"
    ],
    "id": "table.clear"
   },
@@ -13731,9 +12567,6 @@
    "pine": [
     "table.new, table.cell, table.merge_cells, table.clear, table.delete"
    ],
-   "examples": [
-    "table.delete(time)"
-   ],
    "id": "table.delete"
   },
   {
@@ -13746,9 +12579,6 @@
    "summary": "Merges a range of cells into one.",
    "signatures": [
     "fn table.merge_cells(t: Table, c1: int, r1: int, c2: int, r2: int) -> void"
-   ],
-   "examples": [
-    "table.merge_cells(time, 14, 14, 14, 14)"
    ],
    "id": "table.merge_cells"
   },
@@ -13808,9 +12638,6 @@
     "deterministic": true,
     "cost": "§1.6"
    },
-   "examples": [
-    "const model = ml.load(\"gold_breakout.onnx\")\nlet p = model.predict([ml.features.rsi_norm(14), ml.features.atr_norm(14)])[0]"
-   ],
    "id": "Model.predict"
   },
   {
@@ -13824,9 +12651,6 @@
    "signatures": [
     "fn Model.predict_batch(x: matrix<float>) -> matrix<float>"
    ],
-   "examples": [
-    "const model = ml.load(\"gold_breakout.onnx\")\nlet out = model.predict_batch(matrix.new(10, 2))"
-   ],
    "id": "Model.predict_batch"
   },
   {
@@ -13839,9 +12663,6 @@
    "summary": "Class probabilities for one vector or a batch.",
    "signatures": [
     "fn Model.predict_proba(x: array<float> | matrix<float>) -> array<float>"
-   ],
-   "examples": [
-    "const model = ml.load(\"gold_breakout.onnx\")\nlet probs = model.predict_proba([ml.features.rsi_norm(14), ml.features.atr_norm(14)])"
    ],
    "id": "Model.predict_proba"
   },
@@ -14062,9 +12883,6 @@
     "stateful": true,
     "warmup": "len"
    },
-   "examples": [
-    "let atr_norm_value = ml.features.atr_norm()"
-   ],
    "id": "ml.features.atr_norm"
   },
   {
@@ -14077,9 +12895,6 @@
    "summary": "Day of the week as one-hot series.",
    "signatures": [
     "fn ml.features.day_of_week(tz: string = \"UTC\", days: simple int = 7) -> array<series<float>>"
-   ],
-   "examples": [
-    "let day_of_week_value = ml.features.day_of_week()"
    ],
    "id": "ml.features.day_of_week"
   },
@@ -14098,9 +12913,6 @@
     "stateful": true,
     "warmup": "atr_len"
    },
-   "examples": [
-    "let distance_to_value = ml.features.distance_to(close)"
-   ],
    "id": "ml.features.distance_to"
   },
   {
@@ -14118,9 +12930,6 @@
     "stateful": true,
     "warmup": "len + k"
    },
-   "examples": [
-    "let ema_slope_value = ml.features.ema_slope()"
-   ],
    "id": "ml.features.ema_slope"
   },
   {
@@ -14138,9 +12947,6 @@
     "stateful": true,
     "warmup": "n"
    },
-   "examples": [
-    "let log_returns_value = ml.features.log_returns()"
-   ],
    "id": "ml.features.log_returns"
   },
   {
@@ -14158,9 +12964,6 @@
     "stateful": true,
     "warmup": "len"
    },
-   "examples": [
-    "let rank_value = ml.features.rank(close, 14)"
-   ],
    "id": "ml.features.rank"
   },
   {
@@ -14178,9 +12981,6 @@
     "stateful": true,
     "warmup": "n"
    },
-   "examples": [
-    "let returns_value = ml.features.returns()"
-   ],
    "id": "ml.features.returns"
   },
   {
@@ -14198,9 +12998,6 @@
     "stateful": true,
     "warmup": "len"
    },
-   "examples": [
-    "let rsi_norm_value = ml.features.rsi_norm()"
-   ],
    "id": "ml.features.rsi_norm"
   },
   {
@@ -14215,9 +13012,6 @@
     "fn ml.features.spec(items: array<string>) -> string",
     "fn ml.features.spec(name: string, version: int, inputs: array<string>, params: map<string, float>) -> string"
    ],
-   "examples": [
-    "let spec = ml.features.spec([\"rsi_norm(14)\", \"atr_norm(14)\"])"
-   ],
    "id": "ml.features.spec"
   },
   {
@@ -14231,9 +13025,6 @@
    "signatures": [
     "fn ml.features.time_of_day_cos(tz: string = \"UTC\") -> series<float>"
    ],
-   "examples": [
-    "let time_of_day_cos_value = ml.features.time_of_day_cos()"
-   ],
    "id": "ml.features.time_of_day_cos"
   },
   {
@@ -14246,9 +13037,6 @@
    "summary": "no state, no warmup",
    "signatures": [
     "fn ml.features.time_of_day_sin(tz: string = \"UTC\") -> series<float>"
-   ],
-   "examples": [
-    "let time_of_day_sin_value = ml.features.time_of_day_sin()"
    ],
    "id": "ml.features.time_of_day_sin"
   },
@@ -14267,9 +13055,6 @@
     "stateful": true,
     "warmup": "len"
    },
-   "examples": [
-    "let volatility_value = ml.features.volatility()"
-   ],
    "id": "ml.features.volatility"
   },
   {
@@ -14287,9 +13072,6 @@
     "stateful": true,
     "warmup": "len"
    },
-   "examples": [
-    "let zscore_value = ml.features.zscore(close, 14)"
-   ],
    "id": "ml.features.zscore"
   },
   {
@@ -14304,7 +13086,7 @@
     "fn ml.scaler.load(path: string) -> Scaler"
    ],
    "examples": [
-    "let load_value = ml.scaler.load(\"text\")"
+    "const model = ml.load(\"gold_breakout.glotml\")    // allowed\nlet backup = ml.load(\"gold_breakout_v2.glotml\")   // allowed: program level\n// inside a fn, method, lambda, on_* handler, branch or loop: GLT-E0908; pass the Model as a parameter instead"
    ],
    "id": "ml.scaler.load"
   },
@@ -14319,9 +13101,6 @@
    "signatures": [
     "fn Scaler.inverse(x: array<float>) -> array<float>"
    ],
-   "examples": [
-    "let sc = ml.scaler.load(\"scaler.json\")\nlet raw = sc.inverse([0.5, -1.2])"
-   ],
    "id": "Scaler.inverse"
   },
   {
@@ -14334,9 +13113,6 @@
    "summary": "Applies the frozen normalization to a feature vector.",
    "signatures": [
     "fn Scaler.transform(x: array<float>) -> array<float>"
-   ],
-   "examples": [
-    "let sc = ml.scaler.load(\"scaler.json\")\nlet x = sc.transform([ta.rsi(close, 14), ta.atr(14).raw])"
    ],
    "id": "Scaler.transform"
   },
@@ -14532,9 +13308,6 @@
    "signatures": [
     "fn expect(cond: bool, msg: string = \"\")"
    ],
-   "examples": [
-    "expect(close > open)"
-   ],
    "id": "expect"
   },
   {
@@ -14546,9 +13319,6 @@
    "summary": "Fails the test when the two values differ.",
    "signatures": [
     "fn expect_eq(actual: T, expected: T, msg: string = \"\")"
-   ],
-   "examples": [
-    "test \"fast EMA input defaults to 12\" {\n    expect_eq(fast, 12)\n}"
    ],
    "id": "expect_eq"
   },
@@ -14562,9 +13332,6 @@
    "signatures": [
     "fn expect_error(code: string, body: fn() -> void)"
    ],
-   "examples": [
-    "test \"rejects a zero length\" {\n    expect_error(\"GLT-E0211\", || { let x = ta.sma(close, 0) })\n}"
-   ],
    "id": "expect_error"
   },
   {
@@ -14577,9 +13344,6 @@
    "signatures": [
     "fn expect_near(actual: float, expected: float, tol: float = 1e-9, rel: bool = false, msg: string = \"\")"
    ],
-   "examples": [
-    "expect_near(close, close)"
-   ],
    "id": "expect_near"
   },
   {
@@ -14591,9 +13355,6 @@
    "summary": "Compares a value with a stored snapshot.",
    "signatures": [
     "fn expect_snapshot<T: Display>(value: T, name: string = (auto))"
-   ],
-   "examples": [
-    "test \"report stays the same\" {\n    let r = run(fixture.random_walk(1_000, seed = 7))\n    expect_snapshot(r.trades.size())\n}"
    ],
    "id": "expect_snapshot"
   },
@@ -14621,9 +13382,6 @@
    "signatures": [
     "fn fixture.flash_crash(bars: int, at: int = bars / 2, depth: pct = 10%, recover_bars: int = 3, ...common) -> Bars"
    ],
-   "examples": [
-    "let flash_crash_value = fixture.flash_crash(14)"
-   ],
    "id": "fixture.flash_crash"
   },
   {
@@ -14637,9 +13395,6 @@
    "signatures": [
     "fn fixture.from_csv(path: string, columns: map<string, string> = default_columns, tf: timeframe, tz: string = \"UTC\") -> Bars"
    ],
-   "examples": [
-    "let from_csv_value = fixture.from_csv(\"text\", H1)"
-   ],
    "id": "fixture.from_csv"
   },
   {
@@ -14652,9 +13407,6 @@
    "summary": "Synthetic bars with one price gap.",
    "signatures": [
     "fn fixture.gap(bars: int, at: int = bars / 2, size: pct = 2%, dir: Side = buy, ...common) -> Bars"
-   ],
-   "examples": [
-    "let gap_value = fixture.gap(14)"
    ],
    "id": "fixture.gap"
   },
@@ -14670,7 +13422,7 @@
     "fn fixture.load(path: string) -> Bars"
    ],
    "examples": [
-    "let load_value = fixture.load(\"text\")"
+    "const model = ml.load(\"gold_breakout.glotml\")    // allowed\nlet backup = ml.load(\"gold_breakout_v2.glotml\")   // allowed: program level\n// inside a fn, method, lambda, on_* handler, branch or loop: GLT-E0908; pass the Model as a parameter instead"
    ],
    "id": "fixture.load"
   },
@@ -14685,9 +13437,6 @@
    "signatures": [
     "fn fixture.random_walk(bars: int, seed: int, ...common) -> Bars"
    ],
-   "examples": [
-    "let random_walk_value = fixture.random_walk(14, 14)"
-   ],
    "id": "fixture.random_walk"
   },
   {
@@ -14700,9 +13449,6 @@
    "summary": "Synthetic bars that move sideways in a band.",
    "signatures": [
     "fn fixture.range(bars: int, center: float = start_price, width: pct = 1%, ...common) -> Bars"
-   ],
-   "examples": [
-    "let range_value = fixture.range(14)"
    ],
    "id": "fixture.range"
   },
@@ -14717,9 +13463,6 @@
    "signatures": [
     "fn fixture.session_gap(bars: int, close_at: string = \"21:00\", open_at: string = \"22:00\", gap: pct = 0.3%, ...common) -> Bars"
    ],
-   "examples": [
-    "let session_gap_value = fixture.session_gap(14)"
-   ],
    "id": "fixture.session_gap"
   },
   {
@@ -14732,9 +13475,6 @@
    "summary": "Synthetic bars with one sharp spike.",
    "signatures": [
     "fn fixture.spike(bars: int, at: int = bars / 2, size: pct = 3%, dir: Side = buy, ...common) -> Bars"
-   ],
-   "examples": [
-    "let spike_value = fixture.spike(14)"
    ],
    "id": "fixture.spike"
   },
@@ -14749,9 +13489,6 @@
    "signatures": [
     "fn fixture.trend_down(bars: int, slope: pct = 0.05%, ...common) -> Bars"
    ],
-   "examples": [
-    "let trend_down_value = fixture.trend_down(14)"
-   ],
    "id": "fixture.trend_down"
   },
   {
@@ -14765,9 +13502,6 @@
    "signatures": [
     "fn fixture.trend_up(bars: int, slope: pct = 0.05%, ...common) -> Bars"
    ],
-   "examples": [
-    "let trend_up_value = fixture.trend_up(14)"
-   ],
    "id": "fixture.trend_up"
   },
   {
@@ -14780,9 +13514,6 @@
    "summary": "Synthetic bars with weekend gaps.",
    "signatures": [
     "fn fixture.weekend(bars: int, gap: pct = 0.5%, ...common) -> Bars"
-   ],
-   "examples": [
-    "let weekend_value = fixture.weekend(14)"
    ],
    "id": "fixture.weekend"
   },
@@ -15082,9 +13813,6 @@
    "signatures": [
     "fn replay(session_id: string) -> Replay"
    ],
-   "examples": [
-    "let replay_value = replay(\"text\")"
-   ],
    "id": "replay"
   },
   {
@@ -15097,9 +13825,6 @@
    "summary": "Backtest settings: data, in-sample and out-of-sample split, costs, account and fill model.",
    "signatures": [
     "fn backtest.config(data: DataSpec, split: SplitSpec = split(), costs: Costs, account: AccountSpec = {}, fill: FillModel = (per program)) -> BacktestConfig"
-   ],
-   "examples": [
-    "let cfg = backtest.config(\n    data = { symbol: \"TG:FX:XAUUSD\", timeframe: H1, from: \"2024-01-01\", to: \"2025-12-31\" },\n    costs = costs(commission.per_lot(money(7, \"USD\")), spread.from_data(dist.points(20)), slippage.fixed(dist.points(5))))"
    ],
    "id": "backtest.config"
   },
@@ -15114,9 +13839,6 @@
    "signatures": [
     "fn backtest.monte_carlo(rep: BacktestReport, runs: int = 1_000, method: string = \"shuffle\", seed: int = 1, confidence: pct = 95%, ruin_level: pct = 50%) -> MonteCarloReport"
    ],
-   "examples": [
-    "let rep = backtest.run(cfg)\nlet mc = backtest.monte_carlo(rep, runs = 1_000, seed = 7)"
-   ],
    "id": "backtest.monte_carlo"
   },
   {
@@ -15129,9 +13851,6 @@
    "summary": "Runs the program bar by bar and tick by tick and reports any value that changes afterwards.",
    "signatures": [
     "fn backtest.repaint_check(cfg: BacktestConfig, inputs: map<string, InputValue> = {}) -> RepaintReport"
-   ],
-   "examples": [
-    "let rr = backtest.repaint_check(cfg)"
    ],
    "id": "backtest.repaint_check"
   },
@@ -15146,9 +13865,6 @@
    "signatures": [
     "fn backtest.run(cfg: BacktestConfig, inputs: map<string, InputValue> = {}) -> BacktestReport"
    ],
-   "examples": [
-    "let rep = backtest.run(cfg)"
-   ],
    "id": "backtest.run"
   },
   {
@@ -15162,9 +13878,6 @@
    "signatures": [
     "fn backtest.walk_forward(cfg: BacktestConfig, windows: int, step: duration | int, train: duration | int, anchored: bool = false, optimize: OptimizeSpec? = none) -> WalkForwardReport"
    ],
-   "examples": [
-    "let wf = backtest.walk_forward(cfg, windows = 6, step = 30d, train = 180d)"
-   ],
    "id": "backtest.walk_forward"
   },
   {
@@ -15176,9 +13889,6 @@
    "summary": "e.g. blocks(5, oos = [2, 4])",
    "signatures": [
     "fn blocks(n: int, oos: array<int>) -> SplitSpec"
-   ],
-   "examples": [
-    "let sp = blocks(10, oos = [3, 7])"
    ],
    "id": "blocks"
   },
@@ -15192,9 +13902,6 @@
    "summary": "No commission.",
    "signatures": [
     "fn commission.none() -> Commission"
-   ],
-   "examples": [
-    "let none_value = commission.none()"
    ],
    "id": "commission.none"
   },
@@ -15213,9 +13920,6 @@
     "commission_type",
     "commission_value"
    ],
-   "examples": [
-    "let c = commission.pct(0.05%)"
-   ],
    "id": "commission.pct"
   },
   {
@@ -15228,9 +13932,6 @@
    "summary": "per: \"side\" | \"round_turn\"",
    "signatures": [
     "fn commission.per_lot(amount: money, per: string = \"side\") -> Commission"
-   ],
-   "examples": [
-    "let c = commission.per_lot(money(3.5, \"USD\"))"
    ],
    "id": "commission.per_lot"
   },
@@ -15245,9 +13946,6 @@
    "signatures": [
     "fn commission.per_trade(amount: money) -> Commission"
    ],
-   "examples": [
-    "let c = commission.per_trade(money(1, \"USD\"))"
-   ],
    "id": "commission.per_trade"
   },
   {
@@ -15260,9 +13958,6 @@
    "summary": "tiers by monthly traded notional",
    "signatures": [
     "fn commission.tiered(tiers: array<CommissionTier>) -> Commission"
-   ],
-   "examples": [
-    "let c = commission.tiered([{ from_notional: money(0, \"USD\"), amount: money(7, \"USD\") }])"
    ],
    "id": "commission.tiered"
   },
@@ -15310,9 +14005,6 @@
    "summary": "Trading costs for a backtest: commission, spread, slippage and swap.",
    "signatures": [
     "fn costs(commission: Commission, spread: SpreadModel, slippage: SlippageModel, swap: SwapModel = swap.none()) -> Costs"
-   ],
-   "examples": [
-    "let k = costs(commission.per_lot(money(7, \"USD\")), spread.fixed(dist.points(20)), slippage.none())"
    ],
    "id": "costs"
   },
@@ -15387,9 +14079,6 @@
    "pine": [
     "runtime.error"
    ],
-   "examples": [
-    "log.error(\"text\")"
-   ],
    "id": "log.error"
   },
   {
@@ -15412,9 +14101,6 @@
     "Print",
     "PrintFormat"
    ],
-   "examples": [
-    "log.info(\"text\")"
-   ],
    "id": "log.info"
   },
   {
@@ -15427,9 +14113,6 @@
    "summary": "Writes a warning line to the run log.",
    "signatures": [
     "fn log.warn<F: Display>(msg: string, fields: F = {})"
-   ],
-   "examples": [
-    "log.warn(\"text\")"
    ],
    "id": "log.warn"
   },
@@ -15493,9 +14176,6 @@
    "pine": [
     "slippage"
    ],
-   "examples": [
-    "let s = slippage.fixed(dist.points(5))"
-   ],
    "id": "slippage.fixed"
   },
   {
@@ -15508,9 +14188,6 @@
    "summary": "No slippage.",
    "signatures": [
     "fn slippage.none() -> SlippageModel"
-   ],
-   "examples": [
-    "let none_value = slippage.none()"
    ],
    "id": "slippage.none"
   },
@@ -15525,9 +14202,6 @@
    "signatures": [
     "fn slippage.pct(rate: pct) -> SlippageModel"
    ],
-   "examples": [
-    "let s = slippage.pct(0.01%)"
-   ],
    "id": "slippage.pct"
   },
   {
@@ -15540,9 +14214,6 @@
    "summary": "normal truncated at 0, adverse; deterministic by seed",
    "signatures": [
     "fn slippage.random(mean: dist, sd: dist, seed: int = 1) -> SlippageModel"
-   ],
-   "examples": [
-    "let s = slippage.random(dist.points(3), dist.points(2), seed = 7)"
    ],
    "id": "slippage.random"
   },
@@ -15557,9 +14228,6 @@
    "signatures": [
     "fn slippage.volatility(k: float, len: int = 14) -> SlippageModel"
    ],
-   "examples": [
-    "let volatility_value = slippage.volatility(close)"
-   ],
    "id": "slippage.volatility"
   },
   {
@@ -15571,9 +14239,6 @@
    "summary": "In-sample and out-of-sample split of the backtest data.",
    "signatures": [
     "fn split(in_sample: pct = 70%, out_of_sample: pct = 30%, gap_bars: int = 0, mode: string = \"tail\") -> SplitSpec"
-   ],
-   "examples": [
-    "let split_value = split()"
    ],
    "id": "split"
   },
@@ -15588,9 +14253,6 @@
    "signatures": [
     "fn spread.by_session(table: array<SpreadSlot>, base: dist) -> SpreadModel"
    ],
-   "examples": [
-    "let sp = spread.by_session([{ from: \"21:00\", to: \"23:00\", mult: 3.0 }], dist.points(20))"
-   ],
    "id": "spread.by_session"
   },
   {
@@ -15603,9 +14265,6 @@
    "summary": "A constant spread.",
    "signatures": [
     "fn spread.fixed(value: dist) -> SpreadModel"
-   ],
-   "examples": [
-    "let sp = spread.fixed(dist.points(20))"
    ],
    "id": "spread.fixed"
   },
@@ -15620,9 +14279,6 @@
    "signatures": [
     "fn spread.from_data(fallback: dist) -> SpreadModel"
    ],
-   "examples": [
-    "let sp = spread.from_data(dist.points(20))"
-   ],
    "id": "spread.from_data"
   },
   {
@@ -15635,9 +14291,6 @@
    "summary": "base * (1 + k * (atr / sma(atr, 100) - 1)), at least base",
    "signatures": [
     "fn spread.volatility(base: dist, k: float, len: int = 14) -> SpreadModel"
-   ],
-   "examples": [
-    "let sp = spread.volatility(dist.points(15), 0.1)"
    ],
    "id": "spread.volatility"
   },
