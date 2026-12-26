@@ -119,6 +119,7 @@ Where:
 - `contract_size` comes from `symbol_info`.
 - `risk_pct` does **not** account for fees, slippage, or spread differences. Real deviation is covered by `max_slippage` and broker fees. The actual risk amount is stored in `position.initial_risk` after the fill.
 - `lots(x)` is the symbol's number of `qty`: lots for forex/CFD, contracts for futures, coins for crypto, shares for equities.
+- `risk_pct` and `equity_pct` take a percentage. A plain number would be a ratio (`1.0` = 100% of equity), so a numeric literal, an unlabeled `input` or any other unitless number is `GLT-E0801` (decision 1.131). Write `1%`, declare the input as `1%`, or multiply a percent number by `1%`.
 - `risk_pct` where `sl` is `na` at run time (expression lacks enough bars): rejected with `GLT-R2104`.
 
 ```glot

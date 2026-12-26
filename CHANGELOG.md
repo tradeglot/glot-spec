@@ -4,6 +4,7 @@ Versions are tagged `X.Y`, release candidates `X.Y-rcN`, drafts `X.Y-draft`. Eve
 
 ## Unreleased
 
+- Decision 1.131: a plain number in `risk_pct(...)` or `equity_pct(...)` is `GLT-E0801`. The signatures already ask for a percentage; `risk_pct(1.0)` means 100% of equity, not 1%. The input example in spec §8 and one line of the conversion examples now write `1%`. This can stop a program that ran before: one that wrote the ratio on purpose, `risk_pct(0.01)` or `risk_pct(risk / 100)`, must write `1%` or `risk * 1%`. Such programs did not match the signature, but the reference implementation accepted them, and its Pine converter wrote the `/ 100` form for a computed `default_qty_value`.
 - Text only: TradeGlot no longer offers signal export to FxBookCopy, so the standard library no longer names that button. When an application does offer signal export, each order still produces the same TGS-13 message; no syntax, name, default or error code changed.
 
 ## 1.0 (2026-12)

@@ -195,7 +195,7 @@ on_bar(M15) {
 - 22 original lines became 14 lines.
 - The "run only on a new bar" pattern (`static datetime last` + `iTime`) is recognized and converted to `on_bar(M15)`.
 - `iMA` + `CopyBuffer` + `ArraySetAsSeries` become `ta.ema` on a series (add `style = mt5` when MT5's warm-up numbers must match). The `[1]`/`[0]` indexes of the reversed array are translated correctly to closed bars.
-- **Size change:** `RiskLots = 0.10` is a fixed lot size (warning `GLT-W0301`). The converter can keep a faithful version with `lots(0.10)`, but proposes `risk_pct(1.0)` so the bot is portable across brokers. The user chooses in the comparison tool.
+- **Size change:** `RiskLots = 0.10` is a fixed lot size (warning `GLT-W0301`). The converter can keep a faithful version with `lots(0.10)`, but proposes `risk_pct(1%)` so the bot is portable across brokers. The user chooses in the comparison tool.
 - Compared with the Strategy Tester (every-tick mode, 2025): the trade list matches the `lots(0.10)` version exactly.
 - **Portability score** (spec §19, decision 1.78): the `risk_pct(1%)` version scores 85/100: size 30, SL by `dist.points` 20, symbols 15, no server time 10, no `compat` 10; it loses the 15 slippage points because it has neither a `risk` block nor `max_slippage`. The `lots(0.10)` version also loses the 30 size points and scores 55/100 (cannot export TGS-13).
 
